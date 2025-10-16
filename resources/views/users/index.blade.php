@@ -6,7 +6,7 @@
 
 @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
-<div class="container shadow p-2 mt-2 bg-body-tertiary rounded">
+<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
     <div class="input-group p-1">
         <!-- <p class="d-inline-flex mt-2"> -->
           <button class="btn btn-sm btn-outline-dark text-center" type="button" style="height: 2.5rem;" data-bs-toggle="collapse" data-bs-target="#collapseUsers" aria-expanded="false" aria-controls="collapseUsers">

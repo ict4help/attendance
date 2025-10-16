@@ -6,8 +6,8 @@
 
 @if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
-    <div class="container">
-        <div class="row">
+    <div class="shadow bg-body-tertiary rounded">
+        <div class="row p-3 justify-content-center">
             <div class="col-12">
                 <div id="calendar"></div>
                 @include('dashboard.dashadminhr.chart_shadow_adminhr_users')                                
@@ -38,8 +38,8 @@
 
 @elseif (Auth::user()->roleid == 'User')
     
-    <div class="container">
-        <div class="row">
+    <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+        <div class="row justify-content-center text-center">
             <div class="col-md-8">
                 <div id="calendar"></div>
             </div>
@@ -83,6 +83,84 @@
     });
 </script>
 
+<!-- Admin Charts -->
+<!-- https://www.chartjs.org/docs/latest/getting-started/ -->
+<script type="text/javascript">
+const ctx = document.getElementById('myChartUser');
+var usercount =  {{ Js::from($usercount) }};
+var username =  {{ Js::from($username) }};
+
+new Chart(ctx, {
+type: 'doughnut',
+data: {
+labels: usercount,
+datasets: [{
+label: '# Users ID',
+data: username,
+borderWidth: 1
+}]
+},
+options: {
+/*scales: {
+y: {
+beginAtZero: true
+}
+}*/
+}
+});
+</script>
+
+<script type="text/javascript">
+const ctx2 = document.getElementById('myChartLeave');
+var userleavecount =  {{ Js::from($userleavecount) }};
+var userleavename =  {{ Js::from($userleavename) }};
+
+new Chart(ctx2, {
+type: 'polarArea',
+data: {
+labels: userleavecount,
+datasets: [{
+label: '# Leave',
+data: userleavename,
+borderWidth: 1
+}]
+},
+options: {
+/*scales: {
+y: {
+beginAtZero: true
+}
+}*/
+}
+});
+</script>
+
+<script type="text/javascript">
+const ctx1 = document.getElementById('myChartHoliday');
+var holidayscountfreedaykey =  {{ Js::from($holidayscountfreedaykey) }};
+var holidayscountfreedayvalue =  {{ Js::from($holidayscountfreedayvalue) }};
+
+new Chart(ctx1, {
+type: 'bar',
+data: {
+labels: holidayscountfreedaykey,
+datasets: [{
+label: '# Holiday',
+data: holidayscountfreedayvalue,
+borderWidth: 1
+}]
+},
+options: {
+/*scales: {
+y: {
+beginAtZero: true
+}
+}*/
+}
+});
+</script>
+
+<!-- User Charts -->
 <!-- <script src="https://www.chartjs.org/docs/latest/getting-started"></script> -->
 <script type="text/javascript">
 const ctx1 = document.getElementById('myChartUserLeave');

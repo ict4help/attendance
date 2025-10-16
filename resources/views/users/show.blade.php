@@ -6,8 +6,8 @@
 
 @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
-<div class="container shadow p-2 mt-2 bg-body-tertiary rounded">
-    <div class="row p-3">
+<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+    <div class="row p-3 justify-content-center">
         <table class="table table-bordered table-striped col">
             <tr><th>{{ __('general.User_Name') }}</th>
             <td>{{ $users->name }}</td></tr>

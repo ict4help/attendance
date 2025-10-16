@@ -8,7 +8,7 @@ use Carbon\Carbon;
 
 @section('title', __('general.Leave'))
 
-<div class="container">
+<div class="">
     <div class="card shadow">
         <div class="card-header" style="background: #3F4E5E;">
             <div class="d-flex align-items-center gap-2 w-100">

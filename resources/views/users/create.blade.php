@@ -11,8 +11,8 @@
 
 <div class="text-center text-success fs-4">{{ __('general.User_Create') }}</div>
 
-<div class="container shadow p-2 mt-2 bg-body-tertiary rounded">
-  <div class="row p-3 justify-content-center">
+<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+    <div class="row justify-content-center">
 
     <div class="col-md-12 mb-3">
       <div class="card shadow p-2 bg-body-tertiary rounded">

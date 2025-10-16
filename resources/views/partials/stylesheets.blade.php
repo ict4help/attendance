@@ -46,4 +46,9 @@
         padding: 10px;
         border-radius: 10px;
     }
+
+    @media (max-width: 991.98px) {
+        .sidebar { display: none !important; }
+        .main-wrapper { margin-left: 0 !important; }
+    }
 </style>

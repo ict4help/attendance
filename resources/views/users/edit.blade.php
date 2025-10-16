@@ -12,7 +12,7 @@
 
 <div class="text-center text-success fs-4">{{ __('general.User_Edit') }}</div>
 
-<div class="container shadow p-2 mt-2 bg-body-tertiary rounded">
+<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
   <div class="row p-3 justify-content-center">
 
     <div class="col-md-12 mb-3">

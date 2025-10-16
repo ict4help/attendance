@@ -31,11 +31,12 @@ class DashboardsController extends Controller
             $userleave = DB::table('leaves')->select(DB::raw("COUNT(*) as count"), DB::raw('userid'))->groupBy('userid')->pluck('count', 'userid');
             $userleavecount = $userleave->keys();
             $userleavename = $userleave->values();
+            $userleavedate = $userleave->keys();
             $workdays = Holiday::orderBy('freeday', 'asc')->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->value('workday');
             $leavedatefroms = Leave::orderBy('id', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
             $leavedatetos = Leave::orderBy('id', 'desc')->whereYear('leavedateto', date('Y'))->whereMonth('leavedateto', date('m'))->get();
 
-            return view('dashboard.index', compact('attendances', 'usernames', 'usercount', 'username', 'holidayscount1', 'holidayscount', 'holidays', 'workdays', 'leavedatefroms', 'leavedatetos', 'holidayscountfreedaykey' , 'holidayscountfreedayvalue', 'userleavecount', 'userleavename'));
+            return view('dashboard.index', compact('attendances', 'usernames', 'usercount', 'username', 'holidayscount1', 'holidayscount', 'holidays', 'workdays', 'leavedatefroms', 'leavedatetos', 'holidayscountfreedaykey' , 'holidayscountfreedayvalue', 'userleavecount', 'userleavename', 'userleavedate'));
 
         }elseif (Auth::user()->roleid == 'Manager') {
             $attendances = Leave::orderBy('leavedatefromnr', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->where('leavestatus', __('general.Leave_Status_Approved'))->get();
@@ -155,6 +156,7 @@ class DashboardsController extends Controller
                 // 'end' => $leave->leavedateto,
                 'end' => \Carbon\Carbon::parse($leave->leavedateto ?? $leave->leavedateto)->addDay()->toDateString(),
                 'allDay' => true,
+                'url'   => route('leave.show', $leave->id),
                 'backgroundColor' => '#28a745',
                 'borderColor' => '#1e7e34',
             ];

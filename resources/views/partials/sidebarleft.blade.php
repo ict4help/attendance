@@ -1,44 +1,37 @@
-<div class="offcanvas offcanvas-start" data-bs-scroll="true" style="width: 14rem;" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
-  <div class="offcanvas-header">
-    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Menu</h5>
-    <a href="{{ route('setting.index') }}"type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></a>
-  </div>
-  <div class="offcanvas-body">
-    <div class="dropdown mt-2">
-      <a href="{{ route('dashboard.index') }}"class="btn btn-outline-secondary text-start" style="width: 12rem;" type="button">
-        <i class="bi bi-house start-0 px-2 fs-5"></i>{{ __('general.Dashboard') }}
-      </a><hr>
-    </div>
+<div class="p-3">
+    <img src="{{ route('uploadIcon.getIconDashboard', ['application_logo.png'])}}" style="width: 13rem; height: 100ph;"></img>
+    <h5 class="mb-3 text-center">Menu</h5>
+    <a href="{{ route('dashboard.index') }}" class="btn btn-outline-secondary text-start w-100 mb-2">
+        <i class="bi bi-house px-2 fs-5"></i>{{ __('general.Dashboard') }}
+    </a>
 
     @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
-    <div class="dropdown mt-2">
-      <a class="btn text-secondary text-start dropdown-toggle" style="width: 12rem;" type="button" data-bs-toggle="dropdown">
-        <i class="bi bi-people start-0 px-2 fs-5"></i>{{ __('general.Users') }}
-      </a>
-      <ul class="dropdown-menu" style="width: 12rem;">
-        <li><a class="dropdown-item text-center text-secondary" href="{{ route('user.index') }}">{{ __('general.View') }}</a></li>
-        <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item text-center text-secondary" href="{{ route('user.create') }}">{{ __('general.Create') }}</a><li>
-      </ul>
-    </div>
-    <div class="dropdown mt-2">
-      <a class="btn text-secondary text-start dropdown-toggle" style="width: 12rem;" type="button" data-bs-toggle="dropdown">
-        <i class="bi bi-building start-0 px-2 fs-5"></i>{{ __('general.Department') }}
-      </a>
-      <ul class="dropdown-menu" style="width: 12rem;">
-        <li><a class="dropdown-item text-center text-secondary" href="{{ route('department.index') }}">{{ __('general.View') }}</a></li>
-        <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item text-center text-secondary" href="{{ route('department.create') }}">{{ __('general.Create') }}</a><li>
-      </ul>
-    </div>
-    @else
+        <div class="dropdown mb-2">
+            <button class="btn text-secondary text-start dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-people px-2 fs-5"></i>{{ __('general.Users') }}
+            </button>
+            <ul class="dropdown-menu w-100">
+                <li><a class="dropdown-item text-center text-secondary" href="{{ route('user.index') }}">{{ __('general.View') }}</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-center text-secondary" href="{{ route('user.create') }}">{{ __('general.Create') }}</a></li>
+            </ul>
+        </div>
+
+        <div class="dropdown mb-2">
+            <button class="btn text-secondary text-start dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-building px-2 fs-5"></i>{{ __('general.Department') }}
+            </button>
+            <ul class="dropdown-menu w-100">
+                <li><a class="dropdown-item text-center text-secondary" href="{{ route('department.index') }}">{{ __('general.View') }}</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-center text-secondary" href="{{ route('department.create') }}">{{ __('general.Create') }}</a></li>
+            </ul>
+        </div>
     @endif
 
-    <div class="dropdown mt-2">
-      <a href="{{ route('holiday.index') }}"class="btn text-secondary text-start" style="width: 12rem;" type="button">
-        <i class="bi bi-flag start-0 px-2 fs-5"></i>{{ __('general.Holidays') }}
-      </a>
-    </div>
+    <a href="{{ route('holiday.index') }}" class="btn text-secondary text-start w-100 mb-2">
+        <i class="bi bi-flag px-2 fs-5"></i>{{ __('general.Holidays') }}
+    </a>
 
     @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
     <a class="btn text-secondary text-start"  href="{{ route('leavetype.index') }}" style="width: 12rem;" type="button">

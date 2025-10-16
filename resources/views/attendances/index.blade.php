@@ -9,7 +9,7 @@ use Carbon\Carbon;
 
 @section('title', __('general.Attendance'))
 
-<div class="container-fluid">
+<div class="">
     <div class="card shadow">
         <div class="card-header bg-success">
             <div class="d-flex align-items-center gap-2 w-100">
