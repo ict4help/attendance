@@ -1,0 +1,43 @@
+@extends('layouts.app')
+
+@section('content')
+
+<title>{{ __('general.Users') }}</title>
+
+@if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
+
+<div class="container shadow p-2 mt-2 bg-body-tertiary rounded">
+    <div class="row p-3">
+        <table class="table table-bordered table-striped col">
+            <tr><th>{{ __('general.User_Name') }}</th>
+            <td>{{ $users->name }}</td></tr>
+            <tr><th>{{ __('general.User_Code') }}</th>
+            <td>{{ $users->usercode }}</td></tr>
+            <tr><th>{{ __('general.User_Email') }}</th>
+            <td>{{ $users->email }}</td></tr>
+            <tr><th>{{ __('general.User_Role') }}</th>
+            <td>{{ $users->roleid }}</td></tr>
+            <tr><th>{{ __('general.User_Status') }}</th>
+            <td>{{ $users->userstatus }}</td></tr>
+            <tr><th>{{ __('general.Department') }}</th>
+            <td>{!! $users->userDepartment['depname'] ?? ''!!}</td></tr>
+        </table>
+
+        <div class="col text-center">
+            <div class="col shadow">
+                <img src="{{route('uploadIcon.getIconDashboard', ['user-256.ico'])}}"></img>
+            <!-- </div> -->
+        </div>
+        {{ $users->name }}
+        
+  </div>
+  <a href="{{ route('user.index') }}" class="btn btn-sm btn-success">{{ __('general.Back_To_List') }}</a>
+</div>
+
+@else
+    <div class="badge bg-dark col-md-12" style="height: 2rem;">
+      <h6>{{ __('general.Forbiden_Page_Access_User') }}</h6>
+    </div>
+@endif
+
+@stop

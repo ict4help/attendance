@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class FilesController extends Controller
+{
+    //
+    public static function getIconDashboard($filename) {
+
+        $path = './public/myfiles/icons/' .$filename;
+        //dd($path);
+
+        if (!file_exists($path)) {
+            abort(404, 'Logo not found.');
+        }
+
+        return response()->file($path);
+
+        // readfile($path);
+
+    }
+}

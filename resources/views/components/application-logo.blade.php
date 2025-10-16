@@ -1,0 +1,1 @@
+<img height="250" id="svg_2" width="250" x="10" y="10" src="myfiles/icons/application_logo.png" class="mx-auto d-block" alt="...">

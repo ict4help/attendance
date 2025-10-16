@@ -1,0 +1,108 @@
+@extends('layouts.app')
+
+@section('content')
+
+<title>{{ __('general.Leave') }}</title>
+
+@if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
+    <div class="badge bg-dark col-md-12" style="height: 2rem;">
+      <h6>{{ __('general.Forbiden_Page_Access_HR') }}</h6>
+    </div>
+@else
+
+<form enctype="multipart/form-data" method="POST" action="{{ route('leave.store') }}">
+        @csrf
+
+<div class="text-center text-success fs-4">{{ __('general.Leave_Create') }}</div>
+
+<div class="col-lg-4 offset-md-4 shadow p-2 mt-2 bg-body-tertiary rounded">
+
+    <div class="row">
+        <div class="col-6">
+            <div class="card mb-3 shadow p-1 bg-body-tertiary rounded">
+              <label class="input-group-text text-success" for="userId">{{ __('general.Employee') }}</label>
+              <input type="text" name="userid" id="userId" value="{{ $userlogin }}" class="form-control bg-secondary bg-opacity-25" aria-label="userId" readonly="true" required="true">
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card mb-3 shadow p-1 bg-body-tertiary rounded">
+              <label class="input-group-text text-success" for="leaveTypeId">{{ __('general.Leave_Type_Name') }}</label>
+              <select class="form-select" name="leavetypeid" id="leaveTypeId" aria-label="leaveTypeId" required="true">
+                <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
+                @foreach($leavetypesids as $leavetypesid) <option value="{{ $leavetypesid->id }}">{{ $leavetypesid->typename }}</option>@endforeach
+              </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-6">
+            <div class="card mb-3 shadow p-12 bg-body-tertiary rounded">
+              <label class="input-group-text text-success" for="leaveDateFrom">{{ __('general.Leave_From') }}</label>
+              <input type="date" name="leavedatefrom" id="leaveDateFrom" class="form-control" aria-label="leaveDateFrom" required="true">
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card mb-3 shadow p-1 bg-body-tertiary rounded">
+              <label class="input-group-text text-success" for="leaveDateTo">{{ __('general.Leave_To') }}</label>
+              <input type="date" name="leavedateto" id="leaveDateTo" class="form-control" aria-label="leaveDateTo" required="true">
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-3 shadow p-1 bg-body-tertiary rounded">
+              <label class="input-group-text text-success" for="reason">{{ __('general.Leave_Reason') }}</label>
+              <input type="text" name="reason" id="reason" class="form-control" aria-label="reason" required="true">
+            </div>
+        </div>
+    </div>
+
+    <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+    <a href="{{ route('leave.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
+    
+    <p class="d-inline-flex mt-2">
+      <button class="btn btn-sm btn-outline-dark text-center" type="button" style="width: 10rem;" data-bs-toggle="collapse" data-bs-target="#collapseLeaveCreate" aria-expanded="false" aria-controls="collapseLeaveCreate">
+        <img src="{{route('uploadIcon.getIconDashboard', ['importance-20.png'])}}" class="start-0 px-2"></img>{{ __('general.Good_To_Know') }}
+      </button>
+    </p>
+    <div class="collapse" id="collapseLeaveCreate">
+      <div class="card card-body">
+        {{ __('general.Leave_Day_From') }}
+      </div>
+    </div>
+
+</div>
+
+</form>
+
+@endif
+
+@stop
+
+@section('javascript')
+
+    <script>
+        window._token = '{{ csrf_token() }}';
+        window.route_mass_crud_entries_destroy = '{{ route('leave.mass_destroy') }}';
+    </script>
+
+    <script src="{{ url('public/quickadmin/js') }}/timepicker.js"></script>
+
+<script type="text/javascript">
+$('#leavedatefrom').datetimepicker({
+    dateFormat: "yy-mm-dd",
+    timeFormat:  "HH:mm:ss"
+});
+</script>
+<script type="text/javascript">
+$('#leavedateto').datetimepicker({
+    dateFormat: "yy-mm-dd",
+    timeFormat:  "HH:mm:ss"
+});
+</script>
+
+@endsection
