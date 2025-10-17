@@ -65,46 +65,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/leaverequestapproval{id}', [LeavesController::class, 'leaveRequestApproval'])->name('leave.leaveRequestApproval');
     Route::get('/requestShowAll', [LeavesController::class, 'requestShowAll'])->name('leave.requestShowAll');
 
-
     //LeaveType
     Route::resource('leavetype', 'App\Http\Controllers\LeaveTypesController');
     Route::post('leavetype_mass_destroy', [LeaveTypesController::class, 'massDestroy'])->name('leavetype.mass_destroy');
 
     //Attendance
-    Route::resource('attendance', 'App\Http\Controllers\AttendancesController');
+    Route::resource('attendance-main', 'App\Http\Controllers\AttendancesController');
     Route::post('attendance_mass_destroy', [AttendancesController::class, 'massDestroy'])->name('attendance.mass_destroy');
     Route::get('/attendanceall', [AttendancesController::class, 'showAll'])->name('attendance.showAll');
-
-    Route::get('/api', function () {
-        if (Auth::user()->roleid == "Admin" OR Auth::user()->roleid == "HR") {
-            $events = Leave::orderBy('leavedatefromnr', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->where('leavestatus', __('general.Leave_Status_Approved'))->select('id', 'userid', 'leavetypeid', 'leavedatefrom as start', 'leavedateto as end')->get();
-            foreach($events as $event) //keep event as variable otherwise will not work
-            {
-                $type = $event->leaveType['typename'];
-                $event->title = $event->id . ' - ' .$type;
-                //$event->title = $event->id . ' - ' .$event->leavetypeid;
-                //$event->url = url('dashboard/' . $event->id);
-                $event->url = url('leave/' . $event->id);
-            }
-            if ($events) {
-                return $events;
-            } else {}
-            
-        }else{
-            $events = Leave::where('userid', Auth::user()->id)->orderBy('leavedatefromnr', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->where('leavestatus', __('general.Leave_Status_Approved'))->select('id', 'userid', 'leavetypeid', 'leavedatefrom as start', 'leavedateto as end')->get();
-            foreach($events as $event) //keep event as variable otherwise will not work
-            {
-                $type = $event->leaveType['typename'];
-                $event->title = 'ID-' . $event->id . ' - ' .$type;
-                //$event->title = $event->id . ' - ' .$event->leavetypeid;
-                //$event->url = url('dashboard/' . $event->id);
-                $event->url = url('leave/' . $event->id);
-            }
-            if ($events) {
-                return $events;
-            } else {}
-        }
-    });
 
     //Reports
     Route::resource('report', 'App\Http\Controllers\ReportsController');

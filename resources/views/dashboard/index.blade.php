@@ -2,14 +2,14 @@
 
 @section('content')
 
-<title>{{ __('general.Dashboard') }}</title>
+@section('title', __('general.Dashboard'))
 
 @if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
-    <div class="shadow bg-body-tertiary rounded">
+    <!-- <div class="shadow bg-body-tertiary rounded"> -->
         <div class="row p-3 justify-content-center">
             <div class="col-12">
-                <div id="calendar"></div>
+                <div class="shadow" id="calendar"></div>
                 @include('dashboard.dashadminhr.chart_shadow_adminhr_users')                                
             </div>
 
@@ -22,10 +22,10 @@
 
 @elseif (Auth::user()->roleid == 'Manager')
 
-    <div class="container">
-        <div class="row">
+    <!-- <div class="container"> -->
+        <div class="row justify-content-center text-center">
             <div class="col-12">
-                <div id="calendar"></div><hr>
+                <div class="shadow" id="calendar"></div><hr>
                     @include('dashboard.dashmanager.chart_shadow_manager_users')              
             </div>
 
@@ -34,19 +34,17 @@
                 @include('dashboard.dashmanager.chart_table_manager_attendance')                
             </div>
         </div>
-    </div>
+    <!-- </div> -->
 
-@elseif (Auth::user()->roleid == 'User')
-    
-    <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
-        <div class="row justify-content-center text-center">
-            <div class="col-md-8">
-                <div id="calendar"></div>
-            </div>
-            <div class="col-md-4">
-                @include('dashboard.dashuser.chart_shadow_user_attendance')
-            </div>            
+@elseif (Auth::user()->roleid == 'User')    
+
+    <div class="row justify-content-center text-center">
+        <div class="col-6">
+            <div class="shadow" id="calendar"></div>
         </div>
+        <div class="col-6">
+            @include('dashboard.dashuser.chart_shadow_user_attendance')
+        </div>            
     </div>
 
 @else
@@ -87,16 +85,16 @@
 <!-- https://www.chartjs.org/docs/latest/getting-started/ -->
 <script type="text/javascript">
 const ctx = document.getElementById('myChartUser');
-var usercount =  {{ Js::from($usercount) }};
-var username =  {{ Js::from($username) }};
+var userleavecountadmin =  {{ Js::from($userleavecountadmin) }};
+var userleavename =  {{ Js::from($userleavename) }};
 
 new Chart(ctx, {
 type: 'doughnut',
 data: {
-labels: usercount,
+labels: userleavecountadmin,
 datasets: [{
 label: '# Users ID',
-data: username,
+data: userleavename,
 borderWidth: 1
 }]
 },
@@ -165,7 +163,7 @@ beginAtZero: true
 <script type="text/javascript">
 const ctx1 = document.getElementById('myChartUserLeave');
       var userleavedate =  {{ Js::from($userleavedate) }};
-      var userleavecount =  {{ Js::from($userleavecount) }};
+      var userleavecountuser =  {{ Js::from($userleavecountuser) }};
 
   new Chart(ctx1, {
     type: 'bar',
@@ -173,7 +171,7 @@ const ctx1 = document.getElementById('myChartUserLeave');
       labels: userleavedate,
       datasets: [{
         label: "{{ __('general.Leave_Status_Approved') }}",
-        data: userleavecount,
+        data: userleavecountuser,
         borderWidth: 1
       }]
     },

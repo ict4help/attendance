@@ -203,7 +203,7 @@ return [
     'Work_Days' => "WD",
     'Work_Days_Long' => "Work Days remained",
     'Working_Days_This_Month' => "Working Days This Month",
-    'Attendance_All_Description' => "You can see in the table only your approved requests for the current month. HR Role will see all the approved requests from all the users. Click on All to see all your Leave days, or Search by Year or Month.",
+    'Attendance_All_Description' => "You can see all your Leave approved days for the current month. HR Role will see all Leave approved days for all users. Click All to see your Leave approved days for the curent year, or Search by Year and Month.",
 
     //Reports
     'Reports' => "Reports",

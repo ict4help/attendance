@@ -67,10 +67,15 @@ class HolidaysController extends Controller
             $day = date('d', strtotime($dateparse));
             //dd($month);           
 
+            $daycheck = Holiday::where('year', $year)->where('month', $month)->where('day', $day)->value('day'); //check if exist record of day for the registered month
             $workdayscheck = Holiday::where('year', $year)->where('month', $month)->value('workday'); //check if exist record of workday for the registered month
-            //dd($workdayscheck);
+            // dd($daycheck);
 
-            if ($year == date('Y') AND $month == date('m') AND $workdayscheck == null) {
+            // We check if the day is already registered
+            if ($year == date('Y') AND $month == date('m') AND $day == $daycheck) {
+
+            // We check if the workday is already registered
+            }elseif ($year == date('Y') AND $month == date('m') AND $workdayscheck == null) {
 
                 $request = new Holiday;
 

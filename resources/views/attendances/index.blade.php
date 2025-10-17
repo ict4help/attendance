@@ -11,13 +11,13 @@ use Carbon\Carbon;
 
 <div class="">
     <div class="card shadow">
-        <div class="card-header bg-success">
+        <div class="card-header" style="background: #3F4E5E;">
             <div class="d-flex align-items-center gap-2 w-100">
                 <button class="btn btn-md btn-outline-warning text-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAttendance" aria-expanded="false" aria-controls="collapseAttendance">
                     <span><i class="bi bi-exclamation-circle-fill start-0 px-2 fs-6"></i></span>
                 </button>
-                <a href="{{ route('attendance.index') }}" class="btn btn-md btn-outline-warning">{{ __('general.All') }}</a>
-                <form enctype="multipart/form-data" method="GET" action="{{ route('attendance.index') }}" class="d-flex gap-1 m-0 ms-auto">
+                <a href="{{ route('attendance.showAll') }}" class="btn btn-md btn-outline-warning">{{ __('general.All') }}</a>
+                <form enctype="multipart/form-data" method="GET" action="{{ route('attendance-main.index') }}" class="d-flex gap-1 m-0 ms-auto">
                     @csrf
                     <input type="text" name="filteryear" id="filteryear" class="form-control text-center" placeholder="{{ __('general.Year') }} {{ date('Y') }}">
                     <input type="text" name="filtermonth" id="filtermonth" class="form-control text-center" placeholder="{{ __('general.Month') }} {{ date('m') }}">
@@ -29,84 +29,76 @@ use Carbon\Carbon;
             </div>
         </div>
         <div class="card-body">
-            <div class="p-3">
-                <div class="table-responsive">
-                    @php
-                        $filterYear = request('filteryear') ?: date('Y');
-                        $filterMonth = request('filtermonth') ?: date('m');
-                        $locale = app()->getLocale();
-                        // Get number of days in the month
-                        $daysInMonth = Carbon::create($filterYear, $filterMonth, 1)->daysInMonth;
-                    @endphp
-
-                    <div class="alert alert-secondary text-center fw-semibold" role="alert">
-                        <h3>
-                            {{ __('general.Attendance') }} 
-                            <span class="text-success">
-                                @if ($locale === 'ro')
-                                    ({{ str_pad($filterMonth, 2, '0', STR_PAD_LEFT) }} - {{ $filterYear }})
-                                @else
-                                    ({{ $filterYear }} - {{ str_pad($filterMonth, 2, '0', STR_PAD_LEFT) }})
-                                @endif
-                            </span>
-                        </h3>
-                    </div>                    
-                    <table class="table table-bordered align-middle text-center">
+            <div class="p-3">    
+                    <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start dt-select" style="width: 100%; font-size: 8px;">
                         <thead class="table-light">
                             <tr>
                                 <th>{{ __('general.Employee') }}</th>
+                                <th>{{ __('general.Year') }}</th>
+                                <th>{{ __('general.Month') }}</th>
                                 @for ($day = 1; $day <= 31; $day++)
                                     <th>{{ $day }}</th>
                                 @endfor
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($attendances as $attendance)
-                                <tr>
-                                    <td class="text-start fw-semibold">{{ $attendance->name }}</td>
+                            @foreach ($filterMonths as $filterMonth)
+                                @php
+                                    if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR') {
+                                        $attendances = Leave::whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
+                                    }
+                                    elseif(Auth::user()->roleid == 'Manager') {
+                                        $attendances = Leave::where('userdepid', Auth::user()->depid)->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
+                                    }
+                                    else {
+                                        $attendances = Leave::where('userid', Auth::user()->id)->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
+                                    }
+                                @endphp
+                                @foreach ($attendances as $attendance)
+                                    <tr>
+                                        <td class="text-start fw-semibold">{!! $attendance->leaveUserName['name'] !!}</td>
+                                        <td class="text-start fw-semibold">{{ $filterYear }}</td>
+                                        <td class="text-start fw-semibold">{{ $filterMonth }}</td>
 
-                                    @for ($day = 1; $day <= 31; $day++)
-                                        @php
-                                            // Skip invalid dates (e.g., 31 in February)
-                                            if (!checkdate($filterMonth, $day, $filterYear)) {
-                                                continue;
-                                            }
-                                            // Build the full date for this day
-                                            $date = Carbon::create($filterYear, $filterMonth, $day);
-                                            $isWeekend = $date->isWeekend(); // true if Saturday or Sunday
+                                        @for ($day = 1; $day <= 31; $day++)
+                                            @php
+                                                // Build the full date for this day
+                                                $date = Carbon::create($filterYear, $filterMonth, $day);
+                                                $isWeekend = $date->isWeekend(); // true if Saturday or Sunday
 
-                                            if ($isWeekend) {
-                                                $status = 'Weekend';
-                                            } else {
-                                                // Only query DB for weekdays
-                                                // Check if the user has an approved leave that includes this day
-                                                $onLeave = Leave::where('userid', $attendance->id)
-                                                    ->where('leavestatus', __('general.Leave_Status_Approved'))
-                                                    ->whereYear('leavedatefrom', $filterYear)
-                                                    ->whereMonth('leavedatefrom', $filterMonth)
-                                                    ->whereDate('leavedatefrom', '<=', $date->format('Y-m-d'))
-                                                    ->whereDate('leavedateto', '>=', $date->format('Y-m-d'))
-                                                    ->first();
+                                                if ($isWeekend) {
+                                                    $status = 'Weekend';
+                                                } else {
+                                                    // Only query DB for weekdays
+                                                    // Check if the user has an approved leave that includes this day
+                                                    $onLeave = Leave::where('userid', $attendance->leaveUserName['id'])
+                                                        ->where('leavestatus', __('general.Leave_Status_Approved'))
+                                                        ->whereYear('leavedatefrom', $filterYear)
+                                                        ->whereMonth('leavedatefrom', $filterMonth)
+                                                        ->whereDate('leavedatefrom', '<=', $date->format('Y-m-d'))
+                                                        ->whereDate('leavedateto', '>=', $date->format('Y-m-d'))
+                                                        ->first();
 
-                                                // Determine the status
-                                                $status = $onLeave->leavestatus ?? 'None';
-                                            }
-                                        @endphp
+                                                    // Determine the status
+                                                    $status = $onLeave->leavestatus ?? 'None';
+                                                }
+                                            @endphp
 
-                                        <td>
-                                            @switch($status)
-                                                @case(__('general.Leave_Status_Approved'))
-                                                    <span class="badge bg-danger">✘</span>
-                                                    @break
-                                                @case('Weekend')
-                                                    <span class="text-muted">-</span>
-                                                    @break
-                                                @default
-                                                    <span class="text-muted">✔</span>
-                                            @endswitch
-                                        </td>
-                                    @endfor
-                                </tr>
+                                            <td>
+                                                @switch($status)
+                                                    @case(__('general.Leave_Status_Approved'))
+                                                        <span class="badge bg-danger">✘</span>
+                                                        @break
+                                                    @case('Weekend')
+                                                        <span class="text-muted">-</span>
+                                                        @break
+                                                    @default
+                                                        <span class="text-muted">✔</span>
+                                                @endswitch
+                                            </td>
+                                        @endfor
+                                    </tr>
+                                @endforeach
                             @endforeach
                         </tbody>
                     </table>

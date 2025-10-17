@@ -29,21 +29,11 @@ use App\Models\Leave;
                             <td>{!! $attendance->leaveUserName['name'] ?? ''!!}</td>
                             <td>{{ $attendance->leavedatefrom }}</td>
                             <td>{{ $attendance->leavedateto }}</td>
-                            <!-- <td>{{ $attendance->returnjob }}</td> -->
-                            <td>
-                            <?php
-                            $attendancedatefrom1 = Carbon::parse($attendance->leavedatefrom);
-                            $freedays = $attendancedatefrom1->diffInDays($attendance->leavedateto) + 1;
-                            ?>
-                            {!! $freedays !!}
-                            </td>
+                            <td>{{ $attendance->leavedayscount }}</td>
                             <td>
                             <?php
                             $workdaysleave = Holiday::orderBy('id', 'desc')->whereYear('freeday', date('Y', strtotime($attendance->leavedatefrom)))->whereMonth('freeday', date('m', strtotime($attendance->leavedatefrom)))->value('workday');
-                            /*$workdaysleave = Holiday::orderBy('id', 'desc')->where('year', date('Y', strtotime($attendance->leavedatefrom)))->where('month', date('m', strtotime($attendance->leavedatefrom)))->value('workday');*/ // works too this code
-                            $freedaysleave = Leave::orderBy('id', 'desc')->where('userid', $attendance->userid)->whereYear('leavedatefrom', date('Y', strtotime($attendance->leavedatefrom)))->whereMonth('leavedatefrom', date('m', strtotime($attendance->leavedatefrom)))->sum('leavedayscount');
-                            $workdaysleaveremain = $workdaysleave - $freedaysleave;
-                            //dd($workdaysleaveremain);
+                            $workdaysleaveremain = $workdaysleave - $attendance->leavedayscount;
                             ?>                   
                             {!! $workdaysleaveremain !!}
                             </td>

@@ -9,7 +9,7 @@
 
 <div class="container">
     <div class="card shadow">
-        <div class="card-header bg-success">
+        <div class="card-header" style="background: #3F4E5E;">
             <div class="d-flex align-items-center gap-2 w-100">
                 <button class="btn btn-md btn-outline-warning text-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAttendance" aria-expanded="false" aria-controls="collapseAttendance">
                     <span><i class="bi bi-exclamation-circle-fill start-0 px-2 fs-6"></i></span>

@@ -21,32 +21,38 @@ class LeavesController extends Controller
     {
         //
         $count = DB::table('leaves')->count();
-        //$leaves = Leave::orderBy('id', 'desc')->get();
-        $filteryear = Request::get('filteryear');
-        $filtermonth = Request::get('filtermonth');
+        //$leaves = Leave::orderBy('id', 'desc')->get();   
 
-        if ($filteryear != null OR $filtermonth != null) {
-            $leaves = Leave::where('userid', Auth::user()->id)->orderBy('id', 'desc')->whereYear('leavedatefrom', date($filteryear))->orWhereMonth('leavedatefrom', date($filtermonth))->orderBy('id', 'desc')->get();
-        }else{
-            if (Auth::user()->roleid == "Admin" OR Auth::user()->roleid == "HR") {
-                $leaves = Leave::orderBy('id', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
-            }else{
-                $leaves = Leave::where('userid', Auth::user()->id)->orderBy('id', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
-            }
+        $filterYear = Request::get('filteryear') ?: date('Y');
+        // $filterMonth = Request::get('filtermonth') ?: date('Y');
+
+        // Define all months (fixed the '010', '011', '012' issue)
+        $filterMonthsArray = ['01' => '01', '02' => '02', '03' => '03', '04' => '04', '05' => '05', '06' => '06', '07' => '07', '08' => '08', '09' => '09', '10' => '10', '11' => '11', '12' => '12'];
+
+        // If month is selected, use only that one; otherwise, use all
+        if (Request::get('filtermonth')) {
+            $filterMonths = [Request::get('filtermonth')];
+        } else {
+            $filterMonths = array_keys($filterMonthsArray); // all 12 months
         }
 
         //dd($leaves);
 
-        return view('leaves.index', compact('count', 'leaves'));
+        return view('leaves.index', compact('count', 'filterYear', 'filterMonths'));
     }
 
     public function leaveAll()
     {
         //
-        $count = DB::table('leaves')->count();
-        $leaves = Leave::where('userid', Auth::user()->id)->orderBy('id', 'desc')->get();
+        $filterYear = date('Y');
+        // $filterMonths = [];
+        // $filterMonths = array(['01', '02']);
+        // $filterMonths = array('01' => '01', '02' => '02', '03' => '03', '04' => '04', '05' => '05', '06' => '06', '07' => '07', '08' => '08', '09' => '09', '10' => '10', '11' => '11', '12' => '12'); // Works too
+        $filterMonths = ['01' => '01', '02' => '02', '03' => '03', '04' => '04', '05' => '05', '06' => '06', '07' => '07', '08' => '08', '09' => '09', '10' => '10', '11' => '11', '12' => '12'];
 
-        return view('leaves.index', compact('count', 'leaves'));
+        // dd($attendances);
+
+        return view('leaves.index', compact('filterYear', 'filterMonths'));
     }
 
     public function requestShowAll()

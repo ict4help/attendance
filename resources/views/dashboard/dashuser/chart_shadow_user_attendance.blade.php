@@ -22,7 +22,7 @@
         <div class="card-body">                     
           <canvas id="myChartUserLeave"></canvas>
         </div>
-      </div>&nbsp;
+      </div>
     </div>
     
   </div>

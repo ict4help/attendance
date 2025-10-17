@@ -203,7 +203,7 @@ return [
     'Work_Days' => "ZM",
     'Work_Days_Long' => "Zile de munca ramase",
     'Working_Days_This_Month' => "Zile lucratoare luna asta",
-    'Attendance_All_Description' => "Poti vedea doar cererile tale aprobate de Manager pentru luna curenta. HR vor vedea toate cererile aprobate ale tuturor angajatilor. Apasati pe Tot pentru a vedea toate zilele libere aprobate sau apasati pe Cauta pentru a filtra pe Ani sau Luni.",
+    'Attendance_All_Description' => "Poti vedea cererile tale aprobate pentru luna curenta. HR vor vedea toate cererile aprobate ale tuturor angajatilor. Apasati pe Tot pentru a vedea toate cererile aprobate pe anul curent sau apasati pe Cauta pentru a filtra pe Ani si Luni.",
 
     //Reports
     'Reports' => "Rapoarte",

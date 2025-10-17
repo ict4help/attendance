@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Holiday;
 use App\Models\Leave;
 use App\Models\User;
+use Carbon\Carbon;
 use DB;
 use Auth;
 
@@ -19,7 +20,11 @@ class DashboardsController extends Controller
         //
         if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR') {
 
-            $attendances = Leave::orderBy('leavedatefromnr', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->where('leavestatus', __('general.Leave_Status_Approved'))->get();
+            //If your leave started last month but ends this month
+            $startOfMonth = Carbon::now()->startOfMonth();
+            $endOfMonth = Carbon::now()->endOfMonth();
+            $attendances = Leave::where('leavestatus', __('general.Leave_Status_Approved'))->where(function ($q) use ($startOfMonth, $endOfMonth) {$q->whereBetween('leavedatefrom', [$startOfMonth, $endOfMonth])->orWhereBetween('leavedateto', [$startOfMonth, $endOfMonth])->orWhere(function ($q2) use ($startOfMonth, $endOfMonth) {$q2->where('leavedatefrom', '<', $startOfMonth)->where('leavedateto', '>', $endOfMonth);});})->get();
+            // $attendances = Leave::where('leavestatus', __('general.Leave_Status_Approved'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('leavedatefromnr', 'desc')->get();
             $usernames = DB::table('users')->select(DB::raw('name'), DB::raw('id'))->groupBy('id')->pluck('id', 'name');
             $usercount = $usernames->keys();
             $username = $usernames->values();
@@ -29,17 +34,21 @@ class DashboardsController extends Controller
             $holidayscountfreedaykey = $holidayscount->keys();
             $holidayscountfreedayvalue = $holidayscount->values();
             $userleave = DB::table('leaves')->select(DB::raw("COUNT(*) as count"), DB::raw('userid'))->groupBy('userid')->pluck('count', 'userid');
-            $userleavecount = $userleave->keys();
+            $userleavecountadmin = $userleave->keys();
+            $userleavecountuser = $userleave->values();
+            $userleavecount = $userleave->values();
             $userleavename = $userleave->values();
             $userleavedate = $userleave->keys();
             $workdays = Holiday::orderBy('freeday', 'asc')->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->value('workday');
-            $leavedatefroms = Leave::orderBy('id', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
-            $leavedatetos = Leave::orderBy('id', 'desc')->whereYear('leavedateto', date('Y'))->whereMonth('leavedateto', date('m'))->get();
 
-            return view('dashboard.index', compact('attendances', 'usernames', 'usercount', 'username', 'holidayscount1', 'holidayscount', 'holidays', 'workdays', 'leavedatefroms', 'leavedatetos', 'holidayscountfreedaykey' , 'holidayscountfreedayvalue', 'userleavecount', 'userleavename', 'userleavedate'));
+            return view('dashboard.index', compact('attendances', 'usernames', 'usercount', 'username', 'holidayscount1', 'holidayscount', 'holidays', 'workdays', 'holidayscountfreedaykey' , 'holidayscountfreedayvalue', 'userleavecount', 'userleavecountadmin', 'userleavecountuser', 'userleavename', 'userleavedate'));
 
         }elseif (Auth::user()->roleid == 'Manager') {
-            $attendances = Leave::orderBy('leavedatefromnr', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->where('leavestatus', __('general.Leave_Status_Approved'))->get();
+            //If your leave started last month but ends this month
+            $startOfMonth = Carbon::now()->startOfMonth();
+            $endOfMonth = Carbon::now()->endOfMonth();
+            $attendances = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->where(function ($q) use ($startOfMonth, $endOfMonth) {$q->whereBetween('leavedatefrom', [$startOfMonth, $endOfMonth])->orWhereBetween('leavedateto', [$startOfMonth, $endOfMonth])->orWhere(function ($q2) use ($startOfMonth, $endOfMonth) {$q2->where('leavedatefrom', '<', $startOfMonth)->where('leavedateto', '>', $endOfMonth);});})->get();
+            // $attendances = Leave::where('leavestatus', __('general.Leave_Status_Approved'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('leavedatefromnr', 'desc')->get();
             $usernames = User::where('depid', Auth::user()->depid)->select(DB::raw('name'), DB::raw('id'))->groupBy('id')->pluck('id', 'name');
             $usercount = $usernames->keys();
             $username = $usernames->values();
@@ -51,24 +60,33 @@ class DashboardsController extends Controller
             $userleave = Leave::where('userdepid', Auth::user()->depid)->select(DB::raw("COUNT(*) as count"), DB::raw('userid'))->groupBy('userid')->pluck('count', 'userid');
             $userleavecount = $userleave->keys();
             $userleavename = $userleave->values();
+            $userleavedate = $userleave->keys();
             $workdays = Holiday::orderBy('freeday', 'asc')->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->value('workday');
-            $leavedatefroms = Leave::orderBy('id', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
-            $leavedatetos = Leave::orderBy('id', 'desc')->whereYear('leavedateto', date('Y'))->whereMonth('leavedateto', date('m'))->get();
 
-            return view('dashboard.index', compact('attendances', 'usernames', 'usercount', 'username', 'holidayscount1', 'holidayscount', 'holidays', 'workdays', 'leavedatefroms', 'leavedatetos', 'holidayscountfreedaykey' , 'holidayscountfreedayvalue', 'userleavecount', 'userleavename'));            
+            return view('dashboard.index', compact('attendances', 'usernames', 'usercount', 'username', 'holidayscount1', 'holidayscount', 'holidays', 'workdays', 'holidayscountfreedaykey' , 'holidayscountfreedayvalue', 'userleavecount', 'userleavename', 'userleavedate'));            
 
         }else{
-            $attendances = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->orderBy('leavedatefromnr', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
-            $holidayscount1 = Holiday::orderBy('id', 'desc')->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->count();
-            $userleave = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->select(DB::raw("COUNT(*) as count"), DB::raw('leavedatefrom'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->groupBy('leavedatefrom')->pluck('count', 'leavedatefrom');
+            //If your leave started last month but ends this month
+            $startOfMonth = Carbon::now()->startOfMonth();
+            $endOfMonth = Carbon::now()->endOfMonth();
+            $attendances = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->where(function ($q) use ($startOfMonth, $endOfMonth) {$q->whereBetween('leavedatefrom', [$startOfMonth, $endOfMonth])->orWhereBetween('leavedateto', [$startOfMonth, $endOfMonth])->orWhere(function ($q2) use ($startOfMonth, $endOfMonth) {$q2->where('leavedatefrom', '<', $startOfMonth)->where('leavedateto', '>', $endOfMonth);});})->get();
+            // $attendances = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
+            $holidayscount = DB::table('holidays')->select(DB::raw("COUNT(*) as count"), DB::raw('freeday'))->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->groupBy('freeday')->pluck('count', 'freeday');
+            $holidayscountfreedaykey = $holidayscount->keys();
+            $holidayscountfreedayvalue = $holidayscount->values();
+            // $userleave = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->select(DB::raw("COUNT(*) as count"), DB::raw('leavedatefrom'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->groupBy('leavedatefrom')->pluck('count', 'leavedatefrom');
+            //If your leave started last month but ends this month
+            // $userleave = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->select(DB::raw("COUNT(*) as count"), DB::raw('leavedatefrom'))->where(function ($q) use ($startOfMonth, $endOfMonth) {$q->whereBetween('leavedatefrom', [$startOfMonth, $endOfMonth])->orWhereBetween('leavedateto', [$startOfMonth, $endOfMonth])->orWhere(function ($q2) use ($startOfMonth, $endOfMonth) {$q2->where('leavedatefrom', '<', $startOfMonth)->where('leavedateto', '>', $endOfMonth);});})->groupBy('leavedatefrom')->pluck('count', 'leavedatefrom');
+            $userleave = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
             $userleavedate = $userleave->keys();
+            $userleavecountadmin = $userleave->values();
+            $userleavecountuser = $userleave->values();
             $userleavecount = $userleave->values();
-            $leavedatefroms = Leave::orderBy('id', 'desc')->where('userid', Auth::user()->id)->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
-            $leavedatetos = Leave::orderBy('id', 'desc')->where('userid', Auth::user()->id)->whereYear('leavedateto', date('Y'))->whereMonth('leavedateto', date('m'))->get();
+            $userleavename = $userleave->values();
 
-            // dd($attendances);
+            // dd($userleave);
 
-            return view('dashboard.index', compact('attendances', 'holidayscount1', 'userleavedate', 'userleavecount', 'leavedatefroms', 'leavedatetos'));
+            return view('dashboard.index', compact('attendances', 'userleavedate', 'userleavecount', 'userleavecountadmin', 'userleavecountuser', 'holidayscountfreedaykey', 'holidayscountfreedayvalue', 'userleavename'));
 
         }
 

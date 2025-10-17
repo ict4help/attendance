@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @php
+use App\Models\Leave;
 use Carbon\Carbon;
 @endphp
 
@@ -30,31 +31,7 @@ use Carbon\Carbon;
         </div>
 
         <div class="card-body ms-2">
-            @php
-                $filterYear = request('filteryear');
-                $filterMonth = request('filtermonth');
-                $locale = app()->getLocale();
-                // Get number of days in the month
-                $daysInMonth = Carbon::create($filterYear, $filterMonth, 1)->daysInMonth;
-            @endphp
-
-            <div class="row alert alert-secondary text-center fw-semibold" role="alert">
-                <h3>
-                    @if (!$filterYear)
-                        {{ __('general.Leaves') }} 
-                    @else
-                        {{ __('general.Leaves') }} 
-                        <span class="text-success">
-                            @if ($locale === 'ro')
-                                ({{ str_pad($filterMonth, 2, '0', STR_PAD_LEFT) }} - {{ $filterYear }})
-                            @else
-                                ({{ $filterYear }} - {{ str_pad($filterMonth, 2, '0', STR_PAD_LEFT) }})
-                            @endif
-                        </span>
-                    @endif
-                </h3>
-            </div>
-            <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($leaves) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
+            <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start dt-select" style="width: 100%; font-size: 14px;">
                 <thead>
                     <tr class="text-bg-secondary">
                         <th>{{ __('general.Employee') }}</th>
@@ -69,39 +46,49 @@ use Carbon\Carbon;
                 </thead>
                 
                 <tbody>
-                @if (count($leaves) > 0)
-                    @foreach ($leaves as $leave)
-                    
-                        <tr data-entry-id="{{ $leave->id }}">
-                            <td>{!! $leave->leaveUserName['name'] ?? ''!!}</td>
-                            <td>{!! $leave->leaveType['typename'] ?? ''!!}</td>
-                            <td>{{ $leave->leavestatus }}</td>
-                            <td>{{ \Illuminate\Support\Str::limit($leave->reason, 30) }}</td>
-                            <td>{{ $leave->leavedatefrom }}</td>
-                            <td>{{ $leave->leavedateto }}</td>
-                            @php
-                            $leavedayscountfrom = Carbon::parse($leave->leavedatefrom);
-                            $leavedateto = Carbon::parse($leave->leavedateto)->addSecond();
-                            $leavedayscount = $leavedayscountfrom->diffInDays($leavedateto);
-                            @endphp
-                            <td>{{ $leavedayscount }}</td>
-                            <td>
-                                @if (Auth::user()->roleid == "Admin" OR Auth::user()->roleid == "HR")
-                                N/A
-                                @else
-                                    <a href="{{ route('leave.show',[$leave->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></img></a>
-                                    <a href="{{ route('leave.edit',[$leave->id]) }}"  class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><i class="bi bi-pencil-square"></i></a>
-                                    <form method="POST" action="{{ route('leave.destroy',[$leave->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
-                                    @csrf
-                                    @method ('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><i class="bi bi-trash3-fill"></i></img></button>
-                                    </form>
-                                @endif
-                            </td>
-                        </tr>                                            
+                    @foreach ($filterMonths as $filterMonth)
+                        @php
+                            if ($filterYear != null OR $filterMonth != null) {
+                                $leaves = Leave::where('userid', Auth::user()->id)->orderBy('id', 'desc')->whereYear('leavedatefrom', date($filterYear))->orWhereMonth('leavedatefrom', date($filterMonth))->orderBy('id', 'desc')->get();
+                            }else{
+                                if (Auth::user()->roleid == "Admin" OR Auth::user()->roleid == "HR") {
+                                    $leaves = Leave::orderBy('id', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
+                                }else{
+                                    $leaves = Leave::where('userid', Auth::user()->id)->orderBy('id', 'desc')->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
+                                }
+                            }
+                        @endphp
+                        @foreach ($leaves as $leave)
+                        
+                            <tr data-entry-id="{{ $leave->id }}">
+                                <td>{!! $leave->leaveUserName['name'] ?? ''!!}</td>
+                                <td>{!! $leave->leaveType['typename'] ?? ''!!}</td>
+                                <td>{{ $leave->leavestatus }}</td>
+                                <td>{{ \Illuminate\Support\Str::limit($leave->reason, 30) }}</td>
+                                <td>{{ $leave->leavedatefrom }}</td>
+                                <td>{{ $leave->leavedateto }}</td>
+                                @php
+                                $leavedayscountfrom = Carbon::parse($leave->leavedatefrom);
+                                $leavedateto = Carbon::parse($leave->leavedateto)->addSecond();
+                                $leavedayscount = $leavedayscountfrom->diffInDays($leavedateto);
+                                @endphp
+                                <td>{{ $leavedayscount }}</td>
+                                <td>
+                                    @if (Auth::user()->roleid == "Admin" OR Auth::user()->roleid == "HR")
+                                    N/A
+                                    @else
+                                        <a href="{{ route('leave.show',[$leave->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></img></a>
+                                        <a href="{{ route('leave.edit',[$leave->id]) }}"  class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><i class="bi bi-pencil-square"></i></a>
+                                        <form method="POST" action="{{ route('leave.destroy',[$leave->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                        @csrf
+                                        @method ('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><i class="bi bi-trash3-fill"></i></img></button>
+                                        </form>
+                                    @endif
+                                </td>
+                            </tr>                                            
+                        @endforeach
                     @endforeach
-                    @else
-                    @endif
                 </tbody>
             </table>
         </div>
