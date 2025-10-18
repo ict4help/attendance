@@ -230,5 +230,9 @@ return [
     'Google_Analytic_Status' => "Analytic stare",
     'App_Maintenance' => "Aplicatie in constructie/intretinere",
     'App_Maintenance_Mode' => "Mod constructie/intretinere",
+    'Site_Logo_Info' => 'Inlocuiti fisierul <logo.png> cu cel nou de la adresa: serviceauto\public\myfiles\uploads\logo (pastrati numele si extensia logo.png)',
+    'Site_Logo' => 'Logo Site',
+    'Site_Favicon' => 'Favicon Site',
+    'Site_Favicon_Info' => 'Inlocuieste fisierul <favicon.ico> cu cel nou de la adresa: serviceauto\public (pastrati numele si extensia favicon.ico)',
 
 ];

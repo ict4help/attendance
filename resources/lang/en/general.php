@@ -230,5 +230,9 @@ return [
     'Google_Analytic_Status' => "Analytic Status",
     'App_Maintenance' => "App Maintenance",
     'App_Maintenance_Mode' => "Maintenance Mode",
+    'Site_Logo_Info' => 'To replace the company logo paste the new <logo.png> file to: serviceauto\public\myfiles\uploads\logo (keep the name and extension logo.png)',
+    'Site_Logo' => 'Site Logo',
+    'Site_Favicon' => 'Site Favicon',
+    'Site_Favicon_Info' => 'To replace the site favicon paste the new <favicon.ico> file to: serviceauto\public (keep the name and extension favicon.ico)',
 
 ];
