@@ -67,17 +67,7 @@ class SettingsController extends Controller
         $request = Setting::findOrFail($id);
 
         $request->appname = Request::get('appname');
-        $request->appstatus = Request::get('appstatus');
-        $request->googleanalytic = Request::get('googleanalytic');
-        $request->googleanalyticstatus = Request::get('googleanalyticstatus');
-
-        if($request->googleanalyticstatus == __('general.Enabled')) {
-            $request->googleanalyticstatusnr = '1';
-        }elseif($request->googleanalyticstatus == __('general.Disabled')) {
-            $request->googleanalyticstatusnr = '0';
-        }
-        //dd($request->googleanalyticstatusnr);
-        
+        $request->appstatus = Request::get('appstatus');        
         $request->updatedby = Auth::user()->id;
 
         $request->save();
@@ -91,5 +81,16 @@ class SettingsController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function toggleMaintenance(Request $request)
+    {
+        $setting = Setting::first();
+
+        // Toggle maintenance mode
+        $setting->appstatus = $setting->appstatus === 'Enabled' ? 'Disabled' : 'Enabled';
+        $setting->save();
+
+        return back()->with('success', 'Maintenance mode updated successfully!');
     }
 }

@@ -9,8 +9,10 @@ use AsyncAws\Core\Exception\Http\NetworkException;
 use AsyncAws\Core\Test\Http\SimpleMockedResponse;
 use AsyncAws\Core\Test\ResultMockFactory;
 use AsyncAws\S3\Result\HeadObjectOutput;
+use AsyncAws\S3\Result\ListObjectsV2Output;
 use AsyncAws\S3\Result\PutObjectOutput;
 use AsyncAws\S3\S3Client;
+use AsyncAws\S3\ValueObject\AwsObject;
 use AsyncAws\SimpleS3\SimpleS3Client;
 use Exception;
 use League\Flysystem\AdapterTestUtilities\FilesystemAdapterTestCase;
@@ -21,9 +23,12 @@ use League\Flysystem\FileAttributes;
 use League\Flysystem\FilesystemAdapter;
 use League\Flysystem\StorageAttributes;
 use League\Flysystem\UnableToCheckFileExistence;
+use League\Flysystem\UnableToDeleteDirectory;
 use League\Flysystem\UnableToDeleteFile;
+use League\Flysystem\UnableToListContents;
 use League\Flysystem\UnableToMoveFile;
 use League\Flysystem\UnableToRetrieveMetadata;
+use League\Flysystem\UnableToWriteFile;
 use League\Flysystem\Visibility;
 use function getenv;
 use function iterator_to_array;
@@ -206,6 +211,60 @@ class AsyncAwsS3AdapterTest extends FilesystemAdapterTestCase
     /**
      * @test
      */
+    public function delete_directory_replaces_special_characters_by_xml_entity_codes(): void
+    {
+        $this->runScenario(function () {
+            $directory = 'to-delete';
+            $object = sprintf('/%s/\'\"&<>.txt', $directory);
+
+            $adapter = $this->adapter();
+            $adapter->write(
+                $object,
+                '',
+                new Config()
+            );
+
+            $adapter->deleteDirectory($directory);
+
+            $this->assertFalse($adapter->fileExists($object));
+            $this->assertFalse($adapter->directoryExists($directory));
+        });
+    }
+
+    /**
+     * @test
+     */
+    public function delete_directory_throws_exception_if_object_key_can_not_be_escaped_correctly(): void
+    {
+        $listObjectsMock = $this->getMockBuilder(ListObjectsV2Output::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['getContents'])
+            ->getMock();
+
+        $listObjectsMock->expects(self::once())
+            ->method('getContents')
+            ->willReturn([new AwsObject(['Key' => "\x8F.txt"])]);
+
+        $s3Client = $this->getMockBuilder(S3Client::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['ListObjectsV2'])
+            ->getMock();
+
+        $s3Client->expects(self::once())
+            ->method('ListObjectsV2')
+            ->willReturn($listObjectsMock);
+
+        $filesystem = new AsyncAwsS3Adapter($s3Client, 'my-bucket');
+
+        $this->expectException(UnableToDeleteDirectory::class);
+        $this->expectExceptionMessageMatches('/htmlentities\(\) returned an empty string/');
+
+        $filesystem->deleteDirectory('directory/containing/objects/with/un-escapable/key');
+    }
+
+    /**
+     * @test
+     */
     public function fetching_unknown_mime_type_of_a_file(): void
     {
         $this->adapter();
@@ -327,6 +386,18 @@ class AsyncAwsS3AdapterTest extends FilesystemAdapterTestCase
     /**
      * @test
      */
+    public function failing_to_write_a_file(): void
+    {
+        $adapter = $this->adapter();
+        static::$stubS3Client->throwExceptionWhenExecutingCommand('PutObject');
+        $this->expectException(UnableToWriteFile::class);
+
+        $adapter->write('foo/bar.txt', 'contents', new Config());
+    }
+
+    /**
+     * @test
+     */
     public function moving_a_file_with_visibility(): void
     {
         $this->runScenario(function () {
@@ -375,6 +446,27 @@ class AsyncAwsS3AdapterTest extends FilesystemAdapterTestCase
     /**
      * @test
      */
+    public function copying_a_file_with_non_ascii_characters(): void
+    {
+        $this->runScenario(function () {
+            $adapter = $this->adapter();
+            $adapter->write(
+                'ıÇöü🤔.txt',
+                'contents to be copied',
+                new Config()
+            );
+
+            $adapter->copy('ıÇöü🤔.txt', 'ıÇöü🤔_copy.txt', new Config());
+
+            $this->assertTrue($adapter->fileExists('ıÇöü🤔.txt'));
+            $this->assertTrue($adapter->fileExists('ıÇöü🤔_copy.txt'));
+            $this->assertEquals('contents to be copied', $adapter->read('ıÇöü🤔_copy.txt'));
+        });
+    }
+
+    /**
+     * @test
+     */
     public function top_level_directory_excluded_from_listing(): void
     {
         $this->runScenario(function () {
@@ -390,6 +482,19 @@ class AsyncAwsS3AdapterTest extends FilesystemAdapterTestCase
             self::assertCount(0, $listing2);
             self::assertCount(1, $listing3);
         });
+    }
+
+    /**
+     * @test
+     */
+    public function failing_to_list_contents(): void
+    {
+        $adapter = $this->adapter();
+        static::$stubS3Client->throwExceptionWhenExecutingCommand('ListObjectsV2');
+
+        $this->expectException(UnableToListContents::class);
+
+        iterator_to_array($adapter->listContents('/path', false));
     }
 
     protected static function createFilesystemAdapter(): FilesystemAdapter

@@ -61,11 +61,11 @@ it('accepts a collection', function () {
             'Red',
             'Green',
             'Blue',
-        ])
+        ]),
     );
 
     expect($result)->toBe('Green');
-});
+})->skip(! depends_on_collection());
 
 it('accepts default values when the options are labels', function () {
     Prompt::fake([Key::ENTER]);
@@ -94,6 +94,22 @@ it('accepts default values when the options are keys with labels', function () {
             'blue' => 'Blue',
         ],
         default: 'green'
+    );
+
+    expect($result)->toBe('green');
+});
+
+it('transforms values', function () {
+    Prompt::fake([Key::DOWN, Key::ENTER]);
+
+    $result = select(
+        label: 'What is your favorite color?',
+        options: [
+            'Red',
+            'Green',
+            'Blue',
+        ],
+        transform: fn ($value) => strtolower($value),
     );
 
     expect($result)->toBe('green');
@@ -349,4 +365,21 @@ it('supports custom validation', function () {
     Prompt::assertOutputContains('Please choose green.');
 
     Prompt::validateUsing(fn () => null);
+});
+
+it('handles falsy default', function () {
+    Prompt::fake([Key::ENTER]);
+
+    $result = select(
+        label: 'How many stars would you like to give?',
+        options: [
+            '3',
+            '2',
+            '1',
+            '0',
+        ],
+        default: '0',
+    );
+
+    expect($result)->toBe('0');
 });

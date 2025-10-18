@@ -18,6 +18,10 @@ class DashboardsController extends Controller
     public function index()
     {
         //
+        $holidayscount = DB::table('holidays')->select(DB::raw("COUNT(*) as count"), DB::raw('freeday'))->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->groupBy('freeday')->pluck('count', 'freeday');
+        $holidayscountfreedaykey = $holidayscount->keys();
+        $holidayscountfreedayvalue = $holidayscount->values();
+
         if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR') {
 
             //If your leave started last month but ends this month
@@ -30,18 +34,14 @@ class DashboardsController extends Controller
             $username = $usernames->values();
             $holidayscount1 = Holiday::orderBy('id', 'desc')->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->count();
             $holidays = Holiday::orderBy('freeday', 'asc')->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->get();
-            $holidayscount = DB::table('holidays')->select(DB::raw("COUNT(*) as count"), DB::raw('freeday'))->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->groupBy('freeday')->pluck('count', 'freeday');
-            $holidayscountfreedaykey = $holidayscount->keys();
-            $holidayscountfreedayvalue = $holidayscount->values();
-            $userleave = DB::table('leaves')->select(DB::raw("COUNT(*) as count"), DB::raw('userid'))->groupBy('userid')->pluck('count', 'userid');
-            $userleavecountadmin = $userleave->keys();
+            $userleave = Leave::select(DB::raw("COUNT(*) as count"), DB::raw('userid'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->where('leavestatus', __('general.Leave_Status_Approved'))->groupBy('userid')->pluck('count', 'userid');
             $userleavecountuser = $userleave->values();
             $userleavecount = $userleave->values();
             $userleavename = $userleave->values();
             $userleavedate = $userleave->keys();
             $workdays = Holiday::orderBy('freeday', 'asc')->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->value('workday');
 
-            return view('dashboard.index', compact('attendances', 'usernames', 'usercount', 'username', 'holidayscount1', 'holidayscount', 'holidays', 'workdays', 'holidayscountfreedaykey' , 'holidayscountfreedayvalue', 'userleavecount', 'userleavecountadmin', 'userleavecountuser', 'userleavename', 'userleavedate'));
+            return view('dashboard.index', compact('attendances', 'usernames', 'usercount', 'username', 'holidayscount1', 'holidayscount', 'holidays', 'workdays', 'holidayscountfreedaykey' , 'holidayscountfreedayvalue', 'userleavecountuser', 'userleavecount', 'userleavename', 'userleavedate'));
 
         }elseif (Auth::user()->roleid == 'Manager') {
             //If your leave started last month but ends this month
@@ -54,10 +54,8 @@ class DashboardsController extends Controller
             $username = $usernames->values();
             $holidayscount1 = Holiday::orderBy('id', 'desc')->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->count();
             $holidays = Holiday::orderBy('freeday', 'asc')->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->get();
-            $holidayscount = DB::table('holidays')->select(DB::raw("COUNT(*) as count"), DB::raw('freeday'))->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->groupBy('freeday')->pluck('count', 'freeday');
-            $holidayscountfreedaykey = $holidayscount->keys();
-            $holidayscountfreedayvalue = $holidayscount->values();
-            $userleave = Leave::where('userdepid', Auth::user()->depid)->select(DB::raw("COUNT(*) as count"), DB::raw('userid'))->groupBy('userid')->pluck('count', 'userid');
+            
+            $userleave = Leave::where('userdepid', Auth::user()->depid)->select(DB::raw("COUNT(*) as count"), DB::raw('userid'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->where('leavestatus', __('general.Leave_Status_Approved'))->groupBy('userid')->pluck('count', 'userid');
             $userleavecount = $userleave->keys();
             $userleavename = $userleave->values();
             $userleavedate = $userleave->keys();
@@ -70,23 +68,15 @@ class DashboardsController extends Controller
             $startOfMonth = Carbon::now()->startOfMonth();
             $endOfMonth = Carbon::now()->endOfMonth();
             $attendances = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->where(function ($q) use ($startOfMonth, $endOfMonth) {$q->whereBetween('leavedatefrom', [$startOfMonth, $endOfMonth])->orWhereBetween('leavedateto', [$startOfMonth, $endOfMonth])->orWhere(function ($q2) use ($startOfMonth, $endOfMonth) {$q2->where('leavedatefrom', '<', $startOfMonth)->where('leavedateto', '>', $endOfMonth);});})->get();
-            // $attendances = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
-            $holidayscount = DB::table('holidays')->select(DB::raw("COUNT(*) as count"), DB::raw('freeday'))->whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->groupBy('freeday')->pluck('count', 'freeday');
-            $holidayscountfreedaykey = $holidayscount->keys();
-            $holidayscountfreedayvalue = $holidayscount->values();
-            // $userleave = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->select(DB::raw("COUNT(*) as count"), DB::raw('leavedatefrom'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->groupBy('leavedatefrom')->pluck('count', 'leavedatefrom');
-            //If your leave started last month but ends this month
-            // $userleave = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->select(DB::raw("COUNT(*) as count"), DB::raw('leavedatefrom'))->where(function ($q) use ($startOfMonth, $endOfMonth) {$q->whereBetween('leavedatefrom', [$startOfMonth, $endOfMonth])->orWhereBetween('leavedateto', [$startOfMonth, $endOfMonth])->orWhere(function ($q2) use ($startOfMonth, $endOfMonth) {$q2->where('leavedatefrom', '<', $startOfMonth)->where('leavedateto', '>', $endOfMonth);});})->groupBy('leavedatefrom')->pluck('count', 'leavedatefrom');
             $userleave = Leave::where('userid', Auth::user()->id)->where('leavestatus', __('general.Leave_Status_Approved'))->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->get();
             $userleavedate = $userleave->keys();
-            $userleavecountadmin = $userleave->values();
             $userleavecountuser = $userleave->values();
             $userleavecount = $userleave->values();
             $userleavename = $userleave->values();
 
             // dd($userleave);
 
-            return view('dashboard.index', compact('attendances', 'userleavedate', 'userleavecount', 'userleavecountadmin', 'userleavecountuser', 'holidayscountfreedaykey', 'holidayscountfreedayvalue', 'userleavename'));
+            return view('dashboard.index', compact('attendances', 'userleavedate', 'userleavecount', 'userleavecountuser', 'holidayscountfreedaykey', 'holidayscountfreedayvalue', 'userleavename'));
 
         }
 
@@ -167,6 +157,14 @@ class DashboardsController extends Controller
         }
 
         $events = $attendances->map(function ($leave) {
+            $colors = [
+                '#FF6384', // Red
+                '#36A2EB', // Blue
+                '#FFCE56', // Yellow
+                '#4BC0C0', // Teal
+                '#9966FF', // Purple
+                '#FF9F40', // Orange
+            ];
             return [
                 'title' => optional($leave->leaveUserName)->name . ' - ' . optional($leave->leaveType)->typename,
                 // 'start' => $leave->leavedatefrom,
@@ -175,8 +173,9 @@ class DashboardsController extends Controller
                 'end' => \Carbon\Carbon::parse($leave->leavedateto ?? $leave->leavedateto)->addDay()->toDateString(),
                 'allDay' => true,
                 'url'   => route('leave.show', $leave->id),
-                'backgroundColor' => '#28a745',
                 'borderColor' => '#1e7e34',
+                // 'backgroundColor' => '#28a745',
+                'backgroundColor'=> $colors[array_rand($colors)], // pick random color              
             ];
         });
 

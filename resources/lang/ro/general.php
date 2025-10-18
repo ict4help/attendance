@@ -79,6 +79,8 @@ return [
     'Created_By' => "Creat de",
     'Created_At' => "Creat pe",
     'Total' => "Total",
+    'Calendar' => "Calendar",
+    'Chart' => "Chart",
 
     //Registration and Login
     'One_Lower_Word_Only' => 'Numai un cuvant cu caractere mici',

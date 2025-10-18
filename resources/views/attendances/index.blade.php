@@ -30,7 +30,7 @@ use Carbon\Carbon;
         </div>
         <div class="card-body">
             <div class="p-3">    
-                    <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start dt-select" style="width: 100%; font-size: 8px;">
+                    <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start dt-select" style="width: 100%; font-size: 14px;">
                         <thead class="table-light">
                             <tr>
                                 <th>{{ __('general.Employee') }}</th>

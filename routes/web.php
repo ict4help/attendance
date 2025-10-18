@@ -34,6 +34,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/', [DashboardsController::class, 'index'])->name('dashboard');
 
+    Route::post('/admin/maintenance-toggle', [SettingsController::class, 'toggleMaintenance'])->name('admin.maintenance.toggle');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -74,13 +76,81 @@ Route::middleware('auth')->group(function () {
     Route::post('attendance_mass_destroy', [AttendancesController::class, 'massDestroy'])->name('attendance.mass_destroy');
     Route::get('/attendanceall', [AttendancesController::class, 'showAll'])->name('attendance.showAll');
 
-    //Reports
-    Route::resource('report', 'App\Http\Controllers\ReportsController');
-    Route::post('report_mass_destroy', [ReportsController::class, 'massDestroy'])->name('report.mass_destroy');
-
     //Settings
     Route::resource('setting', 'App\Http\Controllers\SettingsController');
     Route::post('setting_mass_destroy', [SettingsController::class, 'massDestroy'])->name('setting.mass_destroy');
+
+    //Artisan Commands
+    Route::resource('command', 'App\Http\Controllers\CommandsController');
+    Route::post('cacheclear', function () {
+        if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
+            Artisan::call('cache:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('cacheclear');
+    Route::post('configclear', function () {
+        if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
+            Artisan::call('config:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('configclear');
+    Route::post('viewclear', function () {
+        if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
+            Artisan::call('view:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('viewclear');
+    Route::post('composer-dump-autoload', function () {
+        if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
+            /*system('composer dump-autoload');
+            exec('composer dump-autoload');
+            passthru('composer dump-autoload');*/
+            // shell_exec('php artisan dump-autoload');
+            shell_exec('composer dump-autoload');
+            Artisan::call('optimize:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('composer-dump-autoload');
+    Route::post('routeclear', function () {
+        if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
+            Artisan::call('route:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('routeclear');
+    Route::post('keygenerate', function () {
+        if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
+            Artisan::call('key:generate');
+            Auth::guard('web')->logout();
+            //return view('auth.login')->with('success','Completed with success!');
+            return redirect('/');
+            //return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('keygenerate');
+
+    Route::post('runallcommands', function () {
+        if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
+            Artisan::call('cache:clear');
+            Artisan::call('config:clear');
+            Artisan::call('view:clear');
+            shell_exec('composer dump-autoload');
+            Artisan::call('optimize:clear');
+            return redirect()->back()->with('success','Completed with success!');
+        }else{
+            return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
+        }
+    })->middleware(['auth', 'verified'])->name('runallcommands');
 
 });
 

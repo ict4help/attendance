@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.30.0 - 2025-06-25
+
+### Changes
+
+- [MongoDB] Allow v2
+- [AsyncAWS] Encode/decode object identifiers
+- [GoogleCloudStorage] Add option to stream responses
+- [Local] Clear stat cache consistently
+- [SFTP] Add option to disconnect connections on destruction
+- [WebDAV] Deal with 405 case when trying to create a directory that already exists.
+
+## 3.29.1 - 2024-10-08
+
+### Fixes
+
+- Normalise path for checksum call
+
+## 3.29.0 - 2024-09-29
+
+### Changes
+
+- [FTP] Add error context from error messages
+- [SFTP] overwrite on move
+- [AWS S3] same path copy/move no-op
+- [Async S3] transform error to flysystem errors
+
 ## 3.28.0 - 2024-05-22
 
 ### Added

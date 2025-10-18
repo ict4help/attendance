@@ -41,77 +41,6 @@ class LeavesController extends Controller
         return view('leaves.index', compact('count', 'filterYear', 'filterMonths'));
     }
 
-    public function leaveAll()
-    {
-        //
-        $filterYear = date('Y');
-        // $filterMonths = [];
-        // $filterMonths = array(['01', '02']);
-        // $filterMonths = array('01' => '01', '02' => '02', '03' => '03', '04' => '04', '05' => '05', '06' => '06', '07' => '07', '08' => '08', '09' => '09', '10' => '10', '11' => '11', '12' => '12'); // Works too
-        $filterMonths = ['01' => '01', '02' => '02', '03' => '03', '04' => '04', '05' => '05', '06' => '06', '07' => '07', '08' => '08', '09' => '09', '10' => '10', '11' => '11', '12' => '12'];
-
-        // dd($attendances);
-
-        return view('leaves.index', compact('filterYear', 'filterMonths'));
-    }
-
-    public function requestShowAll()
-    {
-        //
-        $count = DB::table('leaves')->count();
-        $leaves = Leave::where('userdepid', Auth::user()->depid)->orderBy('id', 'desc')->get();
-
-        return view('leaves.leaverequest', compact('count', 'leaves'));
-    }
-
-    public function leaveRequest()
-    {
-        //
-        $count = DB::table('leaves')->count();
-        $filteryear = Request::get('filteryear');
-        $filtermonth = Request::get('filtermonth');
-
-        if(Auth::user()->roleid == 'Manager') {
-            /*if ($filteryear != null OR $filtermonth != null) {
-                $leaves = Leave::where('userdepid', Auth::user()->depid)->orderBy('id', 'desc')->whereYear('leavedatefrom', date($filteryear))->orWhereMonth('leavedatefrom', date($filtermonth))->orderBy('id', 'desc')->get();
-            }else{
-                $leaves = Leave::where('userdepid', Auth::user()->depid)->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('id', 'desc')->get();
-            }*/
-            //$leaves = Leave::where('userdepid', Auth::user()->depid)->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('id', 'desc')->get();
-
-            $leaves = Leave::where('userdepid', Auth::user()->depid)->orderBy('id', 'desc')->get();
-
-                return view('leaves.leaverequest', compact('count', 'leaves'));
-
-        }elseif(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR') {
-            if ($filteryear != null OR $filtermonth != null) {
-                $leaves = Leave::orderBy('id', 'desc')->whereYear('leavedatefrom', date($filteryear))->orWhereMonth('leavedatefrom', date($filtermonth))->orderBy('id', 'desc')->get();
-            }else{
-                $leaves = Leave::whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('id', 'desc')->get();
-            }
-                return view('leaves.leaverequest', compact('count', 'leaves'));
-        }else{
-            
-        }
-    }
-
-    public function leaveRequestApproval(Request $request, $id)
-    {
-        //
-        $request = Leave::findOrFail($id);
-        $leaves = Leave::orderBy('id', 'desc')->get();
-        //dd(Request::get('userstatus'));
-        $request->leavestatus = Request::get('leavestatus');
-        $request->approvedby = Auth::user()->usercode;
-        $request->approvedtime = Now();
-
-        $request->save();
-
-        //DB::table('leaves')->where('id', $id)->update(['leavestatus' => $leavestatus]);
-
-        return redirect()->route('leave.leaveRequest')->with('success', __('general.Updated_Successfully'));
-    }
-
     /**
      * Show the form for creating a new resource.
      */
@@ -331,5 +260,76 @@ class LeavesController extends Controller
         $leaves->delete();
 
         return redirect()->route('leave.index')->with('success', __('general.Deleted_Successfully'));
+    }
+
+    public function leaveAll()
+    {
+        //
+        $filterYear = date('Y');
+        // $filterMonths = [];
+        // $filterMonths = array(['01', '02']);
+        // $filterMonths = array('01' => '01', '02' => '02', '03' => '03', '04' => '04', '05' => '05', '06' => '06', '07' => '07', '08' => '08', '09' => '09', '10' => '10', '11' => '11', '12' => '12'); // Works too
+        $filterMonths = ['01' => '01', '02' => '02', '03' => '03', '04' => '04', '05' => '05', '06' => '06', '07' => '07', '08' => '08', '09' => '09', '10' => '10', '11' => '11', '12' => '12'];
+
+        // dd($attendances);
+
+        return view('leaves.index', compact('filterYear', 'filterMonths'));
+    }
+
+    public function requestShowAll()
+    {
+        //
+        $count = DB::table('leaves')->count();
+        $leaves = Leave::where('userdepid', Auth::user()->depid)->orderBy('id', 'desc')->get();
+
+        return view('leaves.leaverequest', compact('count', 'leaves'));
+    }
+
+    public function leaveRequest()
+    {
+        //
+        $count = DB::table('leaves')->count();
+        $filteryear = Request::get('filteryear');
+        $filtermonth = Request::get('filtermonth');
+
+        if(Auth::user()->roleid == 'Manager') {
+            /*if ($filteryear != null OR $filtermonth != null) {
+                $leaves = Leave::where('userdepid', Auth::user()->depid)->orderBy('id', 'desc')->whereYear('leavedatefrom', date($filteryear))->orWhereMonth('leavedatefrom', date($filtermonth))->orderBy('id', 'desc')->get();
+            }else{
+                $leaves = Leave::where('userdepid', Auth::user()->depid)->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('id', 'desc')->get();
+            }*/
+            //$leaves = Leave::where('userdepid', Auth::user()->depid)->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('id', 'desc')->get();
+
+            $leaves = Leave::where('userdepid', Auth::user()->depid)->orderBy('id', 'desc')->get();
+
+                return view('leaves.leaverequest', compact('count', 'leaves'));
+
+        }elseif(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR') {
+            if ($filteryear != null OR $filtermonth != null) {
+                $leaves = Leave::orderBy('id', 'desc')->whereYear('leavedatefrom', date($filteryear))->orWhereMonth('leavedatefrom', date($filtermonth))->orderBy('id', 'desc')->get();
+            }else{
+                $leaves = Leave::whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('id', 'desc')->get();
+            }
+                return view('leaves.leaverequest', compact('count', 'leaves'));
+        }else{
+            
+        }
+    }
+
+    public function leaveRequestApproval(Request $request, $id)
+    {
+        //
+        $request = Leave::findOrFail($id);
+        $leaves = Leave::orderBy('id', 'desc')->get();
+        //dd(Request::get('userstatus'));
+        $request->leavestatus = Request::get('leavestatus');
+        $request->approvedby = Auth::user()->usercode;
+        $request->approvedtime = Now();
+
+        $request->save();
+
+        //DB::table('leaves')->where('id', $id)->update(['leavestatus' => $leavestatus]);
+
+        return redirect()->route('leave.leaveRequest')->with('success', __('general.Updated_Successfully'));
     }
 }

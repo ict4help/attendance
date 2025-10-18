@@ -4,46 +4,72 @@
 
 @section('title', __('general.Dashboard'))
 
+<div class="row p-2 text-center fs-4">
+    {{ __('general.Dashboard') }}
+</div><hr>
+
 @if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
-    <!-- <div class="shadow bg-body-tertiary rounded"> -->
-        <div class="row p-3 justify-content-center">
-            <div class="col-12">
-                <div class="shadow" id="calendar"></div>
-                @include('dashboard.dashadminhr.chart_shadow_adminhr_users')                                
+    <div class="row p-3 justify-content-center">
+        
+        <div class="col-md-6 d-flex flex-column">
+            <div class="row p-2 text-center fs-4">
+                {{ __('general.Calendar') }}
+            </div><hr>
+            <div class="shadow mb-4 flex-grow-1 " id="calendar"></div>                               
+        </div>
+
+        <div class="col">
+            <div class="col-md-12">
+                @include('dashboard.chart_holidays')
             </div>
 
-            <div class="col-12">
-                @include('dashboard.chart_shadow_all_attendance')
-                @include('dashboard.dashadminhr.chart_table_adminhr_attendance')                
+            <div class="col-md-12">            
+                @include('dashboard.table_attendance')                
             </div>
         </div>
+
+        <div class="col-12">
+            @include('dashboard.chart_users_holiday_leave')                                
+        </div>
+        
     </div>
 
 @elseif (Auth::user()->roleid == 'Manager')
 
-    <!-- <div class="container"> -->
-        <div class="row justify-content-center text-center">
-            <div class="col-12">
-                <div class="shadow" id="calendar"></div><hr>
-                    @include('dashboard.dashmanager.chart_shadow_manager_users')              
+    <div class="row p-3 justify-content-center">
+        
+        <div class="col-md-6">
+            <div class="row p-2 text-center fs-4">
+                {{ __('general.Calendar') }}
+            </div><hr>
+            <div class="shadow mb-4" id="calendar"></div>                               
+        </div>
+
+        <div class="col">
+            <div class="col-md-12">
+                @include('dashboard.chart_holidays')
             </div>
 
-            <div class="col-12">
-                @include('dashboard.chart_shadow_all_attendance')
-                @include('dashboard.dashmanager.chart_table_manager_attendance')                
+            <div class="col-md-12">            
+                @include('dashboard.table_attendance')                
             </div>
         </div>
-    <!-- </div> -->
+
+        <div class="col-12">
+            @include('dashboard.chart_users_holiday_leave')                                
+        </div>
+        
+    </div>
 
 @elseif (Auth::user()->roleid == 'User')    
 
     <div class="row justify-content-center text-center">
         <div class="col-6">
-            <div class="shadow" id="calendar"></div>
+            <div class="shadow mb-4" id="calendar"></div>
         </div>
         <div class="col-6">
-            @include('dashboard.dashuser.chart_shadow_user_attendance')
+            @include('dashboard.table_attendance')
         </div>            
     </div>
 
@@ -53,6 +79,24 @@
 @endsection
 
 @section('javascript')
+
+<script type="text/javascript" >
+
+    $('#exampleAttendance').DataTable({
+        layout: {
+            topStart: {
+                buttons: ['copy', 'csv', 'excel', 'print', 'pageLength']
+            }
+        },
+        pageLength: 10, // Set default number of records per page
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]], // Dropdown options
+        scrollX: true,
+        responsive: true,
+        order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
+        //columnDefs: [{ width: '20%', targets: 0 }] //the width of an column (e.g. 0 is first one)
+
+    });
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.7/index.global.min.js"></script>
 <!-- <script src="{{ url('public/quickadmin/calendar') }}/fullcalendar@_6.1.17_index.global.min.js"></script> -->
@@ -72,7 +116,7 @@
             headerToolbar: {
                 left: 'prev,next today',
                 center: 'title',
-                right: 'dayGridMonth,timeGridWeek,listWeek'
+                right: 'dayGridYear,dayGridMonth,timeGridWeek'
             },
             events: "{{ url('/calendar-events') }}",
         });
@@ -81,55 +125,40 @@
     });
 </script>
 
+@if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 <!-- Admin Charts -->
 <!-- https://www.chartjs.org/docs/latest/getting-started/ -->
 <script type="text/javascript">
 const ctx = document.getElementById('myChartUser');
-var userleavecountadmin =  {{ Js::from($userleavecountadmin) }};
-var userleavename =  {{ Js::from($userleavename) }};
+var usercount =  {{ Js::from($usercount) }};
+var username =  {{ Js::from($username) }};
 
 new Chart(ctx, {
-type: 'doughnut',
-data: {
-labels: userleavecountadmin,
-datasets: [{
-label: '# Users ID',
-data: userleavename,
-borderWidth: 1
-}]
-},
-options: {
-/*scales: {
-y: {
-beginAtZero: true
-}
-}*/
-}
-});
-</script>
-
-<script type="text/javascript">
-const ctx2 = document.getElementById('myChartLeave');
-var userleavecount =  {{ Js::from($userleavecount) }};
-var userleavename =  {{ Js::from($userleavename) }};
-
-new Chart(ctx2, {
-type: 'polarArea',
-data: {
-labels: userleavecount,
-datasets: [{
-label: '# Leave',
-data: userleavename,
-borderWidth: 1
-}]
-},
-options: {
-/*scales: {
-y: {
-beginAtZero: true
-}
-}*/
-}
+    type: 'doughnut',
+    data: {
+        labels: usercount,
+        datasets: [{
+            label: '# Users ID',
+            data: username,
+            borderWidth: 1,
+            backgroundColor: [
+                '#FF6384', // Red
+                '#36A2EB', // Blue
+                '#FFCE56', // Yellow
+                '#4BC0C0', // Teal
+                '#9966FF', // Purple
+                '#FF9F40', // Orange
+                // Add more colors depending on number of bars
+            ]
+        }]
+    },
+    options: {
+        /*scales: {
+        y: {
+        beginAtZero: true
+        }
+        }*/
+    }
 });
 </script>
 
@@ -139,24 +168,69 @@ var holidayscountfreedaykey =  {{ Js::from($holidayscountfreedaykey) }};
 var holidayscountfreedayvalue =  {{ Js::from($holidayscountfreedayvalue) }};
 
 new Chart(ctx1, {
-type: 'bar',
-data: {
-labels: holidayscountfreedaykey,
-datasets: [{
-label: '# Holiday',
-data: holidayscountfreedayvalue,
-borderWidth: 1
-}]
-},
-options: {
-/*scales: {
-y: {
-beginAtZero: true
-}
-}*/
-}
+    type: 'bar',
+    data: {
+        labels: holidayscountfreedaykey,
+        datasets: [{
+            label: '# Holiday',
+            data: holidayscountfreedayvalue,
+            borderWidth: 1,
+            backgroundColor: [
+                '#FF6384', // Red
+                '#36A2EB', // Blue
+                '#FFCE56', // Yellow
+                '#4BC0C0', // Teal
+                '#9966FF', // Purple
+                '#FF9F40', // Orange
+                // Add more colors depending on number of bars
+            ]
+        }]
+    },
+    options: {
+    /*scales: {
+    y: {
+    beginAtZero: true
+    }
+    }*/
+    }
 });
 </script>
+
+<script type="text/javascript">
+const ctx2 = document.getElementById('myChartLeave');
+var userleavecount =  {{ Js::from($userleavecount) }};
+var userleavename =  {{ Js::from($userleavename) }};
+
+new Chart(ctx2, {
+    type: 'polarArea',
+    data: {
+        labels: userleavecount,
+        datasets: [{
+            label: '# Leave',
+            data: userleavename,
+            borderWidth: 1,
+            backgroundColor: [
+                '#FF6384', // Red
+                '#36A2EB', // Blue
+                '#FFCE56', // Yellow
+                '#4BC0C0', // Teal
+                '#9966FF', // Purple
+                '#FF9F40', // Orange
+                // Add more colors depending on number of bars
+            ]
+        }]
+    },
+    options: {
+        /*scales: {
+        y: {
+        beginAtZero: true
+        }
+        }*/
+    }
+});
+</script>
+
+@elseif (Auth::user()->roleid == 'User')
 
 <!-- User Charts -->
 <!-- <script src="https://www.chartjs.org/docs/latest/getting-started"></script> -->
@@ -165,14 +239,23 @@ const ctx1 = document.getElementById('myChartUserLeave');
       var userleavedate =  {{ Js::from($userleavedate) }};
       var userleavecountuser =  {{ Js::from($userleavecountuser) }};
 
-  new Chart(ctx1, {
+new Chart(ctx1, {
     type: 'bar',
     data: {
       labels: userleavedate,
       datasets: [{
         label: "{{ __('general.Leave_Status_Approved') }}",
         data: userleavecountuser,
-        borderWidth: 1
+        borderWidth: 1,
+        backgroundColor: [
+            '#FF6384', // Red
+            '#36A2EB', // Blue
+            '#FFCE56', // Yellow
+            '#4BC0C0', // Teal
+            '#9966FF', // Purple
+            '#FF9F40', // Orange
+            // Add more colors depending on number of bars
+        ]
       }]
     },
     options: {
@@ -182,6 +265,9 @@ const ctx1 = document.getElementById('myChartUserLeave');
         }
       }*/
     }
-  });
+});
+
 </script>
+@endif
+
 @endsection

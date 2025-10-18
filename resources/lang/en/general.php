@@ -79,6 +79,8 @@ return [
     'Created_By' => "Created By",
     'Created_At' => "Created At",
     'Total' => "Total",
+    'Calendar' => "Calendar",
+    'Chart' => "Chart",
 
     //Registration and Login
     'One_Lower_Word_Only' => 'One lowercase word only',

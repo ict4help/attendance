@@ -31,13 +31,7 @@
 
         <a class="btn text-secondary text-start"  href="{{ route('leavetype.index') }}" style="width: 12rem;" type="button">
           <i class="bi bi-briefcase start-0 px-2 fs-5"></i>{{ __('general.LeaveType') }}
-        </a>        
-
-        <div class="dropdown mt-2">
-          <a href="{{ route('report.index') }}"class="btn text-secondary text-start" style="width: 12rem;" type="button">
-            <i class="bi bi-file-earmark-ruled start-0 px-2 fs-5"></i>{{ __('general.Reports') }}
-          </a>
-        </div>
+        </a>
 
         <hr>
 

@@ -7,7 +7,7 @@
         </a>
     </div>
 
-    <nav class="navbar sticky-top bg-light border">
+    <nav class="navbar bg-light border">
         <div class="container-fluid">
           {{-- Sidebar toggle button (only visible on small screens) --}}
           @auth

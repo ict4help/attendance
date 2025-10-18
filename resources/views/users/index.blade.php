@@ -6,22 +6,23 @@
 
 @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
-<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
-    <div class="input-group p-1">
-        <!-- <p class="d-inline-flex mt-2"> -->
-          <button class="btn btn-sm btn-outline-dark text-center" type="button" style="height: 2.5rem;" data-bs-toggle="collapse" data-bs-target="#collapseUsers" aria-expanded="false" aria-controls="collapseUsers">
-            <img src="{{route('uploadIcon.getIconDashboard', ['importance-20.png'])}}" class="start-0 px-2"></img>
-          </button>
-        <!-- </p> -->
-        <div class="collapse" id="collapseUsers">
-          <div class="card card-body">
-            {{ __('general.User_HR_Description') }}
-          </div>
+<div class="card shadow">
+    <div class="card-header" style="background: #3F4E5E;">
+        <div class="d-flex align-items-center gap-2 w-100">
+            <button class="btn btn-sm btn-outline-warning text-center" type="button" style="height: 2.5rem;" data-bs-toggle="collapse" data-bs-target="#collapseUsers" aria-expanded="false" aria-controls="collapseUsers">
+                <span><i class="bi bi-exclamation-circle-fill start-0 px-2 fs-6"></i></span>
+            </button>
+            <a href="{{ route('user.create') }}" class="btn btn-sm btn-outline-warning input-group-text">{{ __('general.Create') }}</a>
+            <label class="form-control bg-transparent text-light text-center">{{ __('general.Users') }}</label>
+            <a href="{{ route('user.create') }}" class="btn btn-sm btn-outline-warning input-group-text">{{ __('general.Create') }}</a>
         </div>
-        <a href="{{ route('user.create') }}" class="btn btn-sm btn-outline-secondary input-group-text">{{ __('general.Create') }}</a>
-        <!-- <a class="bg-secondary text-light text-center mt-1">{{ __('general.Departments_View') }}</a> -->
-        <label class="form-control bg-secondary text-light text-center">{{ __('general.Users') }}</label>
-        <a href="{{ route('user.create') }}" class="btn btn-sm btn-outline-secondary input-group-text">{{ __('general.Create') }}</a>
+        <div class="collapse" id="collapseUsers">
+            <div class="card card-body">
+                {{ __('general.User_HR_Description') }}
+            </div>
+        </div>
+    </div>
+        
     </div><br>
 
     <div class="p-3">
@@ -52,14 +53,13 @@
                             <td>{!! $user->roleid !!}</td>
                             <td>{!! $user->userstatus !!}</td>
                             <td>
-                            <a href="{{ route('user.show',[$user->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.View') }}" style="width: auto;"><img src="{{route('uploadIcon.getIconDashboard', ['list-view-16.ico'])}}"></img></a>
-                            <a href="{{ route('user.edit',[$user->id]) }}" class="btn btn-sm btn-outline-secondary" style="width: auto;"><img src="{{route('uploadIcon.getIconDashboard', ['edit-property-16.ico'])}}"></img></a>
-                            <!-- <form method="delete" action="{{ route('user.destroy', $user->id) }}" style="display: inline;" onclick="return confirm('Please confirm you want to delete the user {{$user->name}} ?');"> -->
-                            <form method="POST" action="{{ route('user.destroy',[$user->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
-                            @csrf
-                            @method ('DELETE')
-                            <button class="btn btn-sm btn-outline-danger" type="submit" style="width: auto;"><img src="{{route('uploadIcon.getIconDashboard', ['delete-16.ico'])}}"></img></button>
-                            </form>
+                                <a href="{{ route('user.show',[$user->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.View') }}"><i class="bi bi-binoculars"></i></a>
+                                <a href="{{ route('user.edit',[$user->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Edit') }}"><i class="bi bi-pencil-square"></i></a>
+                                <form method="POST" action="{{ route('user.destroy',[$user->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                @csrf
+                                @method ('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Delete') }}"><i class="bi bi-trash3-fill"></i></button>
+                                </form>
                             </td>
                         </tr>                                            
                     @endforeach

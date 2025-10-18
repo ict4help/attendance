@@ -1,7 +1,6 @@
 parameters:
     scanFiles:
         - lazy/Carbon/MessageFormatter/MessageFormatterMapperStrongType.php
-        - lazy/Carbon/PHPStan/MacroStrongType.php
         - lazy/Carbon/TranslatorStrongType.php
         - lazy/Carbon/UnprotectedDatePeriod.php
         - tests/Fixtures/DateMalformedIntervalStringException.php
@@ -14,6 +13,10 @@ parameters:
     parallel:
         processTimeout: 300.0
     ignoreErrors:
+        - identifier: varTag.nativeType
+        - identifier: return.type
+          paths:
+              - tests/Carbon/TestingAidsTest.php
         - '#^Call to static method get\(\) on an unknown class Symfony\\Component\\Translation\\PluralizationRules\.$#'
         - '#^Call to an undefined static method#'
         - '#^Call to an undefined method Carbon\\Carbon(Immutable)?::floatDiffIn([A-Za-z]+)\(\)\.$#'
@@ -28,17 +31,10 @@ parameters:
         - '#should return (\S*)(static|\$this)\(Carbon\\CarbonImmutable\)(\|null)? but returns Carbon\\Carbon(Immutable|Interface)(\|null)?\.$#'
         - '#should return (\S*)\$this\(Carbon\\CarbonInterval\)(\|null)? but returns static\(Carbon\\CarbonInterval\)(\|null)?\.$#'
         - '#should return (\S*)static\(Carbon\\CarbonInterval\)(\|null)? but returns Carbon\\CarbonInterval(\|null)?\.$#'
-        - '#^Access to an undefined property DatePeriod::\$include_end_date\.$#'
-        - '#^Call to an undefined method DatePeriod::[a-zA-Z]+\(\)\.$#'
         - '#^Call to an undefined method DateInterval::(spec|optimize)\(\)\.$#'
         - '#^Property Carbon\\Carbon::\$timezone \(Carbon\\CarbonTimeZone\) does not accept string\.$#'
-        - '#^Method class@anonymous/tests/Carbon/TestingAidsTest\.php:\d+::modify\(\) should return class@anonymous/tests/Carbon/TestingAidsTest\.php:\d+ but returns \(DateTimeImmutable\|false\)\.$#'
         -
-            message: '#^Undefined variable: \$this$#'
-            paths:
-                - src/Carbon/Traits/Mixin.php
-        -
-            message: '#^Variable \$this in isset\(\) is never defined\.$#'
+            message: '#^Variable \$this in isset\(\) always exists and is not nullable\.$#'
             paths:
                 - src/Carbon/Traits/Mixin.php
         -
@@ -58,6 +54,19 @@ parameters:
             paths:
                 - tests/CarbonImmutable/GettersTest.php
         -
+            message: '#^Access to an undefined property Carbon\\CarbonInterval::\$tz_?[Nn]ame\.$#'
+            paths:
+                - tests/CarbonInterval/GettersTest.php
+                - tests/CarbonInterval/SettersTest.php
+        -
+            message: '#^Access to an undefined property Carbon\\CarbonPeriod::\$(include)?(Start|End)Date\.$#'
+            paths:
+                - tests/CarbonPeriod/GettersTest.php
+        -
+            message: '#^Access to protected property Carbon\\CarbonPeriod::\$endDate\.$#'
+            paths:
+                - tests/CarbonPeriod/GettersTest.php
+        -
             message: '#^Cannot access property \$locale on Carbon\\CarbonPeriod\|string\.$#'
             paths:
                 - tests/CarbonPeriod/GettersTest.php
@@ -73,11 +82,6 @@ parameters:
             message: '#^Parameter \$foo of anonymous function has invalid type Tests\\Factory\\FooBar\.#'
             paths:
                 - tests/Factory/CallbackTest.php
-        -
-            message: '#^Call to an undefined method Tests\\Carbon(Immutable)?\\MacroTest::diffInYears\(\)\.#'
-            paths:
-                - tests/Carbon/MacroTest.php
-                - tests/CarbonImmutable/MacroTest.php
         -
             message: '#^Call to an undefined method SubCarbon(Immutable)?::diffInDecades\(\)\.#'
             paths:

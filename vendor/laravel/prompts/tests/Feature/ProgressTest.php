@@ -16,33 +16,33 @@ it('renders a progress bar', function ($steps) {
     Prompt::assertStrippedOutputContains(<<<'OUTPUT'
      ┌ Adding States ───────────────────────────────────────────────┐
      │                                                              │
-     └───────────────────────────────────────────────────────── 0/4 ┘
+     └─────────────────────────────────────────────────────── 0 / 4 ┘
     OUTPUT);
 
     Prompt::assertStrippedOutputContains(<<<'OUTPUT'
      │ ███████████████                                              │
-     └───────────────────────────────────────────────────────── 1/4 ┘
+     └─────────────────────────────────────────────────────── 1 / 4 ┘
     OUTPUT);
 
     Prompt::assertStrippedOutputContains(<<<'OUTPUT'
      │ ██████████████████████████████                               │
-     └───────────────────────────────────────────────────────── 2/4 ┘
+     └─────────────────────────────────────────────────────── 2 / 4 ┘
     OUTPUT);
 
     Prompt::assertStrippedOutputContains(<<<'OUTPUT'
      │ █████████████████████████████████████████████                │
-     └───────────────────────────────────────────────────────── 3/4 ┘
+     └─────────────────────────────────────────────────────── 3 / 4 ┘
     OUTPUT);
 
     Prompt::assertStrippedOutputContains(<<<'OUTPUT'
      ┌ Adding States ───────────────────────────────────────────────┐
      │ ████████████████████████████████████████████████████████████ │
-     └───────────────────────────────────────────────────────── 4/4 ┘
+     └─────────────────────────────────────────────────────── 4 / 4 ┘
     OUTPUT);
 })->with([
     'array' => [['Alabama', 'Alaska', 'Arizona', 'Arkansas']],
-    'collection' => [collect(['Alabama', 'Alaska', 'Arizona', 'Arkansas'])],
     'integer' => [4],
+    ...depends_on_collection() ? ['collection' => [collect(['Alabama', 'Alaska', 'Arizona', 'Arkansas'])]] : [],
 ]);
 
 it('renders a progress bar without a label', function () {
@@ -60,7 +60,7 @@ it('renders a progress bar without a label', function () {
     Prompt::assertStrippedOutputContains(<<<'OUTPUT'
      ┌──────────────────────────────────────────────────────────────┐
      │                                                              │
-     └───────────────────────────────────────────────────────── 0/6 ┘
+     └─────────────────────────────────────────────────────── 0 / 6 ┘
     OUTPUT);
 });
 

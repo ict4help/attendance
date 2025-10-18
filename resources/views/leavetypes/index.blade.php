@@ -6,46 +6,36 @@
 
 @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
-<div class="container shadow p-2 mt-2 bg-body-tertiary rounded">
-    <div class="input-group p-1">
-        <a href="{{ route('leavetype.create') }}" class="btn btn-sm btn-outline-success input-group-text" style="height: 2.5rem;">{{ __('general.Create') }}</a>
-        <label class="form-control bg-success text-light text-center" style="height: 2.5rem;">{{ __('general.LeaveTypes') }}</label>
-        <a href="{{ route('leavetype.create') }}" class="btn btn-sm btn-outline-success input-group-text">{{ __('general.Create') }}</a>
-    </div><br>
+<div class="card shadow">
+    <div class="card-header" style="background: #3F4E5E;">
+        <div class="d-flex align-items-center gap-2 w-100">
+            <a href="{{ route('leavetype.create') }}" class="btn btn-sm btn-outline-warning input-group-text">{{ __('general.Create') }}</a>
+            <label class="form-control bg-transparent text-light text-center">{{ __('general.LeaveType_View') }}</label>
+            <a href="{{ route('leavetype.create') }}" class="btn btn-sm btn-outline-warning input-group-text">{{ __('general.Create') }}</a>
+        </div>
+    </div>
 
-    <div class="p-3">
-        <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($leavetypes) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
-            <thead>
-                <tr>
-                    <th>{{ __('general.Leave_Type_Name') }}</th>
-                    <th>{{__('general.Options') }}</th>
-                </tr>
-            </thead>
-            
-            <tbody>
-                @if (count($leavetypes) > 0)
-                    @foreach ($leavetypes as $leavetype)
-                    
-                        <tr data-entry-id="{{ $leavetype->id }}">
-                            <td>{!! $leavetype->typename !!}</td>
-                            <td>
-                            <a href="{{ route('leavetype.show',[$leavetype->id]) }}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.View') }}" style="width: auto;"><img src="{{route('uploadIcon.getIconDashboard', ['list-view-16.ico'])}}"></img></a>
-                            <a href="{{ route('leavetype.edit',[$leavetype->id]) }}" class="btn btn-sm btn-outline-success" style="width: auto;"><img src="{{route('uploadIcon.getIconDashboard', ['edit-property-16.ico'])}}"></img></a>
-                            <form method="POST" action="{{ route('leavetype.destroy',[$leavetype->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
-                            @csrf
-                            @method ('DELETE')
-                            <button class="btn btn-sm btn-outline-danger" type="submit" style="width: auto;"><img src="{{route('uploadIcon.getIconDashboard', ['delete-16.ico'])}}"></img></button>
-                            </form>
-                            </td>
-                        </tr>                                            
-                    @endforeach
-                @else
-                    <!-- <tr>
-                        <td colspan="4">{{ __('general.No_Entries_in_Table') }}</td>
-                    </tr> -->
-                @endif
-            </tbody>
-        </table>
+    <div class="input-group p-3 justify-content-center">
+        @if (count($leavetypes) > 0)
+            @foreach ($leavetypes as $leavetype)
+                <div class="card ms-3 mb-3 shadow p-2 bg-body-tertiary rounded">
+                    <div class="input-group">
+                        <label class="input-group-text text-success" for="typeName">{{ __('general.LeaveType') }}</label>
+                        <input type="text" name="typename" id="typeName" value="{{ $leavetype->typename }}" class="form-control" aria-label="typeName" disabled="true">
+                    </div>
+                    <div class="input-group p-1 mt-2">
+                        <a href="{{ route('leavetype.show',[$leavetype->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></a>
+                        <a href="{{ route('leavetype.edit',[$leavetype->id]) }}" class="btn btn-sm btn-outline-success ms-1" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Edit') }}"><i class="bi bi-pencil-square"></i></a>
+                        <form method="POST" action="{{ route('leavetype.destroy',[$leavetype->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                        @csrf
+                        @method ('DELETE')
+                            <button class="btn btn-sm btn-outline-danger ms-1" type="submit" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Delete') }}"><i class="bi bi-trash3-fill"></i></button>
+                        </form>
+                    </div>
+                </div>
+            @endforeach
+        @else
+        @endif
     </div>
 </div>
 

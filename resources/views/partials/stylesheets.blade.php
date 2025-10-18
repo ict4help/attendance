@@ -40,7 +40,10 @@
 	}
 
 	#calendar {
-        max-width: 900px;
+		width: 100%;
+	    height: 100%;
+        /*max-width: 900px;*/
+        /*min-height: 600px;*/
         margin: 0 auto;
         background: #f8f9fa;
         padding: 10px;
@@ -51,4 +54,5 @@
         .sidebar { display: none !important; }
         .main-wrapper { margin-left: 0 !important; }
     }
+    
 </style>
