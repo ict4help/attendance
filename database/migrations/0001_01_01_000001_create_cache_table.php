@@ -12,17 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('cache', function (Blueprint $table) {
-            $table->id()->primary();
-            $table->string('key');
+            $table->string('key', 100)->primary();
             $table->mediumText('value');
-            $table->integer('expiration');
+            $table->unsignedInteger('expiration');
         });
 
         Schema::create('cache_locks', function (Blueprint $table) {
-            $table->id()->primary();
-            $table->string('key');
+            $table->string('key', 100)->primary();
             $table->string('owner');
-            $table->integer('expiration');
+            $table->unsignedInteger('expiration');
         });
     }
 

@@ -68,7 +68,7 @@ class SettingsController extends Controller
 
         $request->appname = Request::get('appname');
         $request->appstatus = Request::get('appstatus');        
-        $request->updatedby = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 

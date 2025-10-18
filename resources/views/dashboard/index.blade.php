@@ -4,9 +4,9 @@
 
 @section('title', __('general.Dashboard'))
 
-<div class="row p-2 text-center fs-4">
+<!-- <div class="row p-2 text-center fs-4">
     {{ __('general.Dashboard') }}
-</div><hr>
+</div><hr> -->
 
 @if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 

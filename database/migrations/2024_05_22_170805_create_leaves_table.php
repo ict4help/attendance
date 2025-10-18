@@ -13,17 +13,19 @@ return new class extends Migration
     {
         Schema::create('leaves', function (Blueprint $table) {
             $table->id();
-            $table->string('userid', 4)->nullable();
-            $table->string('userdepid', 3)->nullable();
-            $table->string('leavetypeid', 3)->nullable();
-            $table->string('leavestatus', 10)->nullable();
-            $table->string('leavedatefrom', 20)->nullable();
-            $table->string('leavedatefromnr', 20)->nullable();
-            $table->string('leavedateto', 20)->nullable();
-            $table->string('leavedatetonr', 20)->nullable();
-            $table->string('reason', 45)->nullable();
-            $table->string('approvedby', 4)->nullable();
-            $table->string('approvedtime', 45)->nullable();
+            $table->unsignedInteger('userid');
+            $table->unsignedInteger('userdepid');
+            $table->unsignedInteger('leavetypeid');
+            $table->string('leavestatus', 10);
+            $table->string('leavedatefrom', 20);
+            $table->string('leavedatefromnr', 20);
+            $table->string('leavedateto', 20);
+            $table->string('leavedatetonr', 20);
+            $table->string('reason', 45);
+            $table->unsignedInteger('approvedby');
+            $table->string('approvedtime', 45);
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

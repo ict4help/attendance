@@ -12,8 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('departments', function (Blueprint $table) {
-            $table->id()->unique();
-            $table->string('depname', 45)->unique()->nullable();
+            $table->id();
+            $table->string('depname', 45)->unique();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
 
@@ -23,12 +25,18 @@ return new class extends Migration
                 [
                 'id' => '1',
                 'depname' => 'ICT',
-                'created_at' => Now()
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'id' => '2',
                 'depname' => 'HR',
-                'created_at' => Now()
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
             )
         );

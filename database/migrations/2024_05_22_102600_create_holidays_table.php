@@ -12,12 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('holidays', function (Blueprint $table) {
-            $table->id()->unique();
-            $table->string('freeday', 45)->unique()->nullable();
-            $table->string('year', 4)->nullable();
-            $table->string('month', 2)->nullable();
-            $table->string('day', 2)->nullable();
-            $table->string('workday', 2)->nullable();
+            $table->id();
+            $table->string('freeday', 45)->unique();
+            $table->unsignedInteger('year');
+            $table->unsignedInteger('month');
+            $table->unsignedInteger('day');
+            $table->string('workday', 2);
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

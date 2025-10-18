@@ -12,36 +12,36 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('jobs', function (Blueprint $table) {
-            $table->id()->primary();
-            $table->string('queue', 100)->index();
+            $table->id();
+            $table->string('queue', 45)->index();
             $table->longText('payload');
             $table->unsignedTinyInteger('attempts');
-            $table->unsignedInteger('reserved_at')->nullable();
-            $table->unsignedInteger('available_at');
-            $table->unsignedInteger('created_at');
+            $table->string('reserved_at')->nullable();
+            $table->string('available_at');
+            $table->string('created_at');
         });
 
         Schema::create('job_batches', function (Blueprint $table) {
-            $table->id()->primary();
+            $table->string('id', 10)->primary();
             $table->string('name');
-            $table->integer('total_jobs');
-            $table->integer('pending_jobs');
+            $table->unsignedInteger('total_jobs');
+            $table->unsignedInteger('pending_jobs');
             $table->integer('failed_jobs');
             $table->longText('failed_job_ids');
             $table->mediumText('options')->nullable();
-            $table->integer('cancelled_at')->nullable();
-            $table->integer('created_at');
-            $table->integer('finished_at')->nullable();
+            $table->string('cancelled_at')->nullable();
+            $table->string('created_at');
+            $table->string('finished_at')->nullable();
         });
 
         Schema::create('failed_jobs', function (Blueprint $table) {
-            $table->id()->primary();
+            $table->id();
             $table->string('uuid', 100)->unique();
             $table->text('connection');
-            $table->string('queue', 100);
+            $table->text('queue');
             $table->longText('payload');
             $table->longText('exception');
-            $table->timestamp('failed_at')->useCurrent();
+            $table->string('failed_at')->useCurrent();
         });
     }
 

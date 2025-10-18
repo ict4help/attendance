@@ -6,6 +6,7 @@ return [
     'Attendance_Management_System' => "Sistemul de management al prezentei angajatilor",
 
     //Menu
+    'Menu' => "Meniu",
     'Dashboard' => "Dashboard",
     'Users' => "Utilizatori",
     'View' => 'Vizualizeaza',

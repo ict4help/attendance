@@ -28,6 +28,7 @@ return array(
     'App\\Http\\Controllers\\SettingsController' => $baseDir . '/app/Http/Controllers/SettingsController.php',
     'App\\Http\\Controllers\\UsersController' => $baseDir . '/app/Http/Controllers/UsersController.php',
     'App\\Http\\Middleware\\LanguageMiddleware' => $baseDir . '/app/Http/Middleware/LanguageMiddleware.php',
+    'App\\Http\\Middleware\\MaintenanceMode' => $baseDir . '/app/Http/Middleware/MaintenanceMode.php',
     'App\\Http\\Requests\\Auth\\LoginRequest' => $baseDir . '/app/Http/Requests/Auth/LoginRequest.php',
     'App\\Http\\Requests\\ProfileUpdateRequest' => $baseDir . '/app/Http/Requests/ProfileUpdateRequest.php',
     'App\\Listeners\\SetLocaleAfterLogin' => $baseDir . '/app/Listeners/SetLocaleAfterLogin.php',

@@ -12,25 +12,23 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('settings', function (Blueprint $table) {
-            $table->id()->unique();
-            $table->string('appname', 45)->nullable();
-            $table->string('appstatus', 45)->nullable();
-            $table->longText('googleanalytic')->nullable();
-            $table->string('googleanalyticstatus', 45)->nullable();
-            $table->string('googleanalyticstatusnr', 2)->nullable();
-            $table->string('updatedby', 45)->nullable();
-
+            $table->id();
+            $table->string('appname', 45);
+            $table->string('appstatus', 45);
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
 
         // Insert some stuff
         DB::table('settings')->insert(
             array(
-                'appname' => 'Attendance',
+                'appname' => 'Attendance Management System [AMS]',
                 'appstatus' => 'Disabled',
-                'googleanalyticstatus' => 'Disabled',
-                'googleanalyticstatusnr' => '0',
-                'created_at' => Now()
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
             )
         );
     }

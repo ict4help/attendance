@@ -1,7 +1,7 @@
 <div class="p-3">
     <img src="{{ route('uploadIcon.getIconDashboard', ['application_logo.png'])}}" style="width: 13rem; height: 100ph;"></img>
     <hr>
-    <h5 class="mb-3 text-center">Menu</h5>
+    <!-- <h5 class="mb-3 text-center">{{ __('general.Menu') }}</h5> -->
     <a href="{{ route('dashboard.index') }}" class="btn btn-outline-secondary text-start w-100 mb-2">
         <i class="bi bi-house px-2 fs-5"></i>{{ __('general.Dashboard') }}
     </a>

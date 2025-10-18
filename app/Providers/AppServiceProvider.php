@@ -3,8 +3,9 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use App\Models\Setting;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
+use App\Models\Setting;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,9 +22,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
-        // Share maintenance status with all views
-        $appStatus = Setting::first()->appstatus ?? 'Disabled';
+        if (Schema::hasTable('settings')) {
+            $appStatus = Setting::first()->appstatus ?? 'Disabled';
+        } else {
+            $appStatus = 'Disabled'; // fallback value if migrating
+        }
+
         View::share('appMaintenanceStatus', $appStatus);
     }
 }

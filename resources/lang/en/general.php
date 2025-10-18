@@ -6,6 +6,7 @@ return [
     'Attendance_Management_System' => "Attendance Management System",
 
     //Menu
+    'Menu' => "Menu",
     'Dashboard' => "Dashboard",
     'Users' => "Users",
     'View' => 'View',

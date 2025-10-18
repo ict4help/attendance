@@ -20,9 +20,11 @@ return new class extends Migration
             $table->string('password');
             $table->string('userstatus', 45);
             $table->string('roleid', 45);
-            $table->string('depid', 45);
+            $table->unsignedInteger('depid');
             $table->string('language', 8);
-            $table->rememberToken();
+            $table->rememberToken()->nullable();
+            $table->unsignedInteger('created_by');
+            $table->string('updated_by', 4)->nullable();
             $table->timestamps();
         });
 
@@ -38,6 +40,10 @@ return new class extends Migration
                 'roleid' => 'Admin',
                 'depid' => '1',
                 'language' => 'en',
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'name' => 'HR',
@@ -48,6 +54,10 @@ return new class extends Migration
                 'roleid' => 'HR',
                 'depid' => '2',
                 'language' => 'en',
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'name' => 'Manager',
@@ -58,6 +68,10 @@ return new class extends Migration
                 'roleid' => 'Manager',
                 'depid' => '1',
                 'language' => 'en',
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'name' => 'User',
@@ -68,18 +82,22 @@ return new class extends Migration
                 'roleid' => 'User',
                 'depid' => '1',
                 'language' => 'en',
+                'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
             )
         );
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email', 45)->primary();
-            $table->string('token');
+            $table->string('token', 100);
             $table->timestamp('created_at')->nullable();
         });
 
         Schema::create('sessions', function (Blueprint $table) {
-            $table->string('id');
+            $table->string('id', 100)->primary();
             $table->foreignId('user_id')->nullable()->index();
             $table->string('ip_address', 45)->nullable();
             $table->text('user_agent')->nullable();

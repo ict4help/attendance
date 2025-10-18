@@ -15,38 +15,22 @@
         <!-- Scripts -->
         @include('partials.stylesheets')
 
-        @if(isset($appMaintenanceStatus) && $appMaintenanceStatus === 'Enabled' && Auth::check() && Auth::user()->roleid === 'Admin')
-            <div class="alert alert-warning d-flex justify-content-between align-items-center mb-0" style="border-radius:0;">
-                <span class="fw-bold">
-                    ⚠️ The site is currently in maintenance mode. Normal users cannot access the site.
-                </span>
-                <form method="POST" action="{{ route('admin.maintenance.toggle') }}" class="mb-0">
-                    @csrf
-                    <button type="submit" class="btn btn-sm btn-outline-{{ $appMaintenanceStatus === 'Enabled' ? 'danger' : 'success' }}">
-                        {{ $appMaintenanceStatus === 'Enabled' ? 'Disable' : 'Enable' }}
-                    </button>
-                </form>
-            </div>
-        @endif
-
     </head>
 
-    <body class="bg-light">
-
-        @include('partials.navigations') {{-- navbar with toggle button inside --}}
+    <body class="bg-light">        
 
         {{-- Left Sidebar (desktop only) --}}
         @auth
-        <div class="sidebar bg-light border-end position-fixed d-none d-lg-block" style="width: 14rem; height: 100vh; overflow-y: auto;">
+        <div class="sidebar shadow bg-light border-end fixed-top d-none d-lg-block" style="width: 15rem; height: 100vh; overflow-y: auto;">
             @include('partials.sidebarleft')
         </div>
         @endauth
 
         {{-- Offcanvas Sidebar (mobile only) --}}
         @auth
-        <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="offcanvasSidebar" aria-labelledby="offcanvasSidebarLabel">
+        <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="offcanvasSidebar" aria-labelledby="offcanvasSidebarLabel" style="width: 15rem;">
             <div class="offcanvas-header">
-                <h5 class="offcanvas-title" id="offcanvasSidebarLabel">{{ __('general.Menu') }}</h5>
+                <!-- <h5 class="offcanvas-title" id="offcanvasSidebarLabel">{{ __('general.Menu') }}</h5> -->
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
             </div>
             <div class="offcanvas-body p-0">
@@ -56,9 +40,28 @@
         @endauth
 
         {{-- Main Wrapper --}}
-        <div class="main-wrapper" style="@auth margin-left: 14rem; @endauth">
-            <div class="p-2">@include('partials.messagess')</div>
-            <div class="container-fluid p-3 bg-light">@yield('content')</div>
+        <div class="main-wrapper" style="@auth margin-left: 15rem; @endauth">
+            <div class="sticky-top">
+                @if(isset($appMaintenanceStatus) && $appMaintenanceStatus === 'Enabled' && Auth::check() && Auth::user()->roleid === 'Admin')
+                    <div class="alert alert-warning d-flex justify-content-between align-items-center mb-0" style="border-radius:0;">
+                        <span>
+                            ⚠️ The site is currently in maintenance mode. Only Admin can access the site.
+                        </span>
+                        <form method="POST" action="{{ route('admin.maintenance.toggle') }}" class="mb-0">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-{{ $appMaintenanceStatus === 'Enabled' ? 'danger' : 'success' }}">
+                                {{ $appMaintenanceStatus === 'Enabled' ? 'Disable Maintenance' : 'Enable Maintenance' }}
+                            </button>
+                        </form>
+                    </div>
+                @endif
+
+                @include('partials.navigations') {{-- navbar with toggle button inside --}}
+            </div>
+            <div class="p-3">
+                @include('partials.messagess')
+                <div class="bg-light">@yield('content')</div>
+            </div>
         </div>
 
         @include('partials.javascripts')

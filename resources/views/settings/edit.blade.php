@@ -40,12 +40,13 @@
 				</div>
             </div>
 				<input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
-			</form>
+			</form>			
 		</div>
-
 	</div>
-
 </div>
+
+@include('settings.logo')
+@include('settings.favicon')
 
 
 @else
