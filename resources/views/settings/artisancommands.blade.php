@@ -3,7 +3,7 @@
         <div class="card p-4 mb-4">
             <div class="h4 p-2 text-success text-center border-bottom border-danger d-flex justify-content-center align-items-center gap-3">
                 <span>Artisan Commands</span>
-                <form enctype="multipart/form-data" method="post" action="{{ route('cacheclear') }}" class="d-flex align-items-center mb-0">
+                <form enctype="multipart/form-data" method="post" action="{{ route('runallcommands') }}" class="d-flex align-items-center mb-0">
                     @csrf
                     <!-- <label class="me-2 mb-0" for="cacheClear"></label> -->
                     <button type="submit" class="btn btn-sm btn-success">Run All Commands</button>

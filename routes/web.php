@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\File;
 use App\Http\Controllers\LanguagesController;
 use App\Http\Controllers\DashboardsController;
 use App\Http\Controllers\UsersController;
@@ -140,13 +141,19 @@ Route::middleware('auth')->group(function () {
     })->middleware(['auth', 'verified'])->name('keygenerate');
 
     Route::post('runallcommands', function () {
-        if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
+        if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR') {
+            $laravelLogs = storage_path('logs/laravel.log');
             Artisan::call('cache:clear');
             Artisan::call('config:clear');
             Artisan::call('view:clear');
             shell_exec('composer dump-autoload');
             Artisan::call('optimize:clear');
-            return redirect()->back()->with('success','Completed with success!');
+            // Delete laravel.log if exists
+            if (File::exists($laravelLogs)) {
+                File::delete($laravelLogs);
+                // \Log::info('Deleted laravel.log');
+            }
+            return redirect()->back()->with('success','Completed with success1111!');
         }else{
             return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
         }
