@@ -66,13 +66,15 @@ class LeavesController extends Controller
 
         $request->userid = $userid;
         $request->userdepid = Auth::user()->depid;
-        $request->leavestatus = __('general.Leave_Status_Pending');
+        $request->leavestatus = 'Pending';
         $request->leavetypeid = Request::get('leavetypeid');
         $request->leavedatefrom = Request::get('leavedatefrom') .' ' . '00:00:00';
         $request->leavedatefromnr = strtotime($request->leavedatefrom);
         $request->leavedateto = Request::get('leavedateto') .' ' . '23:59:59';
         $request->leavedatetonr = strtotime($request->leavedateto);
         $request->reason = Request::get('reason');
+        $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         //we count how many holidays are between the time from Start to End
         $holidays = Holiday::whereYear('freeday', date('Y', strtotime($request->leavedatefrom)))->whereMonth('freeday', date('m', strtotime($request->leavedatefrom)))->whereDay('freeday', '>', date('d',strtotime($request->leavedatefrom)))->whereDay('freeday', '<', date('d',strtotime($request->leavedateto)))->count();
@@ -81,7 +83,7 @@ class LeavesController extends Controller
         $leavedayscountfrom = Carbon::parse($request->leavedatefrom);
         $leavedateto = Carbon::parse($request->leavedateto)->addSecond(); //return 1.9946254855 - so we add 1 second to round it
         $leavedayscount1 = $leavedayscountfrom->diffInDays($leavedateto);
-        $request->leavedayscount = $leavedayscount1 + 1 - $holidays;
+        $request->leavedayscount = $leavedayscount1 - $holidays;
         // dd($request->leavedayscount);
 
         $leavedatefromnr = strtotime($request->leavedatefrom);
@@ -147,7 +149,7 @@ class LeavesController extends Controller
         $leave = Leave::findOrFail($id);
         //dd($leaves->leavestatus);
 
-        if ($leave->leavestatus == __('general.Leave_Status_Approved') OR $leave->leavestatus == __('general.Leave_Status_Denied')) {
+        if ($leave->leavestatus == 'Approved' OR $leave->leavestatus == 'Denied') {
 
             return redirect()->back()->with('error', __('general.Leave_Update_Denied'));
 
@@ -169,15 +171,17 @@ class LeavesController extends Controller
         $leave = Leave::findOrFail($id);
 
         // This syntax work too using in_array()
-        // if (in_array($leave->leavestatus, [__('general.Leave_Status_Approved'), __('general.Leave_Status_Denied')])) {
+        // if (in_array($leave->leavestatus, ['Approved', 'Denied'])) {
         if ($leave->leavetypeid == Request::get('leavetypeid') OR $leave->reason == Request::get('reason')) {
             
             $userid = Auth::user()->id;
             $leave->userid = $userid;
             $leave->userdepid = Auth::user()->depid;
-            $leave->leavestatus = __('general.Leave_Status_Pending');
+            $leave->leavestatus = 'Pending';
             $leave->leavetypeid = Request::get('leavetypeid');
             $leave->reason = Request::get('reason');
+            $request->created_by = Auth::user()->id;
+            $request->updated_by = Auth::user()->id;
 
             $leave->save();
 
@@ -194,6 +198,8 @@ class LeavesController extends Controller
             $leave->leavedatefrom = Request::get('leavedatefrom');
             $leave->leavedateto = Request::get('leavedateto');
             $leave->reason = Request::get('reason');
+            $request->created_by = Auth::user()->id;
+            $request->updated_by = Auth::user()->id;
 
             $leavedatefromnr = strtotime($leave->leavedatefrom);
             $leavedatetonr = strtotime($leave->leavedateto);
@@ -206,7 +212,7 @@ class LeavesController extends Controller
             $leavedayscountfrom = Carbon::parse($leave->leavedatefrom);
             $leavedateto = Carbon::parse($leave->leavedateto)->addSecond(); //return 1.9946254855 - so we add 1 second to round it
             $leavedayscount1 = $leavedayscountfrom->diffInDays($leavedateto);
-            $leave->leavedayscount = $leavedayscount1 + 1 - $holidays;
+            $leave->leavedayscount = $leavedayscount1 - $holidays;
             //dd($leave->leavedayscount);
 
             $leave_time_exist = Leave::where('userid', $userid)->where('leavedatetonr', '>',  $leavedatefromnr)->where('leavedatefromnr', '<',  $leavedatetonr)->value('id');

@@ -10,6 +10,6 @@ class Company extends Model
     use HasFactory;
 
     protected $table = 'companies';
-    protected $fillable = ['compname'];
+    protected $fillable = ['compname', 'created_by', 'updated_by'];
 
 }

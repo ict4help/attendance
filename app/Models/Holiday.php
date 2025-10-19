@@ -10,5 +10,5 @@ class Holiday extends Model
     use HasFactory;
 
     protected $table = 'holidays';
-    protected $fillable = ['freeday', 'year', 'month', 'day', 'workday'];
+    protected $fillable = ['freeday', 'year', 'month', 'day', 'workday', 'created_by', 'updated_by'];
 }

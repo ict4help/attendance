@@ -12,7 +12,7 @@ class Leave extends Model
     use HasFactory;
 
     protected $table = 'leaves';
-    protected $fillable = ['userid', 'userdepid', 'leavestatus', 'leavetypeid', 'leavedatefrom', 'leavedatefromnr', 'leavedateto', 'leavedatetonr', 'leavedayscount', 'reason', 'approvedby', 'approvedtime'];
+    protected $fillable = ['userid', 'userdepid', 'leavestatus', 'leavetypeid', 'leavedatefrom', 'leavedatefromnr', 'leavedateto', 'leavedatetonr', 'leavedayscount', 'reason', 'approvedby', 'approvedtime', 'created_by', 'updated_by'];
 
     public function leaveUserName()
     {

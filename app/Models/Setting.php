@@ -10,6 +10,6 @@ class Setting extends Model
     use HasFactory;
 
     protected $table = 'settings';
-    protected $fillable = ['appname', 'appstatus', 'googleanalytic', 'googleanalyticstatus', 'googleanalyticstatusnr', 'updatedby'];
+    protected $fillable = ['appname', 'appstatus', 'googleanalytic', 'googleanalyticstatus', 'googleanalyticstatusnr', 'created_by', 'updated_by'];
 
 }

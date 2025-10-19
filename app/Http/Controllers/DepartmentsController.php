@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Request;
 use App\Models\Department;
 use DB;
+use Auth;
 
 class DepartmentsController extends Controller
 {
@@ -40,6 +41,8 @@ class DepartmentsController extends Controller
         $request = new Department;
 
         $request->depname = Request::get('depname');
+        $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 
@@ -85,6 +88,8 @@ class DepartmentsController extends Controller
         $request = Department::findOrFail($id);
 
         $request->depname = Request::get('depname');
+        $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 

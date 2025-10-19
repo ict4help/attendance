@@ -51,7 +51,6 @@ class UsersController extends Controller
                 'password' => ['required', Password::default()],
                 'roleid' => 'required',
                 'depid' => 'required',
-
             ]
         );
 
@@ -64,6 +63,8 @@ class UsersController extends Controller
         $request->roleid = Request::get('roleid');
         $request->userstatus = Request::get('userstatus');
         $request->depid = Request::get('depid');
+        $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 
@@ -89,7 +90,7 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        if (($user->name == 'Admin' AND $user->roleid == 'Admin') OR ($user->name == 'HR' AND $user->roleid == 'HR') OR ($user->name == 'Manager' AND $user->roleid == 'Manager') OR ($user->name == 'User' AND $user->roleid == 'User')) {
+        if (($user->name == 'Admin' AND $user->roleid == 'Admin') OR ($user->name == 'HR' AND $user->roleid == 'HR') OR ($user->name == 'Manager' AND $user->roleid == 'Manager') OR ($user->name == 'User' AND $user->roleid == 'User') OR ($user->name == 'System' AND $user->roleid == 'User')) {
 
             return redirect()->back()->with('error', __('general.Update_Admin_HR_Denied'));
 
@@ -117,6 +118,9 @@ class UsersController extends Controller
         $request->roleid = Request::get('roleid');
         $request->userstatus = Request::get('userstatus');
         $request->depid = Request::get('depid');
+        $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
+
         //dd($request->userstatus);
 
         $request->save();
@@ -132,7 +136,7 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        if (($user->name == 'Admin' AND $user->roleid == 'Admin') OR ($user->name == 'HR' AND $user->roleid == 'HR') OR ($user->name == 'Manager' AND $user->roleid == 'Manager') OR ($user->name == 'User' AND $user->roleid == 'User')) {
+        if (($user->name == 'Admin' AND $user->roleid == 'Admin') OR ($user->name == 'HR' AND $user->roleid == 'HR') OR ($user->name == 'Manager' AND $user->roleid == 'Manager') OR ($user->name == 'User' AND $user->roleid == 'User') OR ($user->name == 'System' AND $user->roleid == 'User')) {
             return redirect()->back()->with('error', __('general.Delete_Not_Allowed_Admin'));
 
         }else{

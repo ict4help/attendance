@@ -16,7 +16,7 @@
             <div class="row p-2 text-center fs-4">
                 {{ __('general.Calendar') }}
             </div><hr>
-            <div class="shadow mb-4 flex-grow-1 " id="calendar"></div>                               
+            <div class="shadow mb-4 flex-grow-1" id="calendar"></div>                               
         </div>
 
         <div class="col">
@@ -39,11 +39,11 @@
 
     <div class="row p-3 justify-content-center">
         
-        <div class="col-md-6">
+        <div class="col-md-6 d-flex flex-column">
             <div class="row p-2 text-center fs-4">
                 {{ __('general.Calendar') }}
             </div><hr>
-            <div class="shadow mb-4" id="calendar"></div>                               
+            <div class="shadow mb-4 flex-grow-1" id="calendar"></div>                               
         </div>
 
         <div class="col">
@@ -65,8 +65,8 @@
 @elseif (Auth::user()->roleid == 'User')    
 
     <div class="row justify-content-center text-center">
-        <div class="col-6">
-            <div class="shadow mb-4" id="calendar"></div>
+        <div class="col-6 d-flex flex-column">
+            <div class="shadow mb-4 flex-grow-1" id="calendar"></div>
         </div>
         <div class="col-6">
             @include('dashboard.table_attendance')
@@ -125,7 +125,7 @@
     });
 </script>
 
-@if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
+@if (Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR' OR Auth::user()->roleid == 'Manager')
 <!-- Admin Charts -->
 <!-- https://www.chartjs.org/docs/latest/getting-started/ -->
 <script type="text/javascript">
@@ -136,10 +136,10 @@ var username =  {{ Js::from($username) }};
 new Chart(ctx, {
     type: 'doughnut',
     data: {
-        labels: usercount,
+        labels: username,
         datasets: [{
             label: '# Users ID',
-            data: username,
+            data: usercount,
             borderWidth: 1,
             backgroundColor: [
                 '#FF6384', // Red
@@ -149,7 +149,7 @@ new Chart(ctx, {
                 '#9966FF', // Purple
                 '#FF9F40', // Orange
                 // Add more colors depending on number of bars
-            ]
+            ],
         }]
     },
     options: {
@@ -158,6 +158,21 @@ new Chart(ctx, {
         beginAtZero: true
         }
         }*/
+        onClick: (e, elements) => {
+            if (elements.length > 0) {
+                const index = elements[0].index;
+                const userId = usercount[index]; // Assuming usercount[] = user IDs
+                const url = "{{ route('user.show', ':id') }}".replace(':id', userId);
+                window.location.href = url;
+            }
+        },
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    label: (context) => `${context.label} (ID: ${usercount[context.dataIndex]})`
+                }
+            }
+        }
     }
 });
 </script>
@@ -187,11 +202,11 @@ new Chart(ctx1, {
         }]
     },
     options: {
-    /*scales: {
-    y: {
-    beginAtZero: true
-    }
-    }*/
+        /*scales: {
+        y: {
+        beginAtZero: true
+        }
+        }*/
     }
 });
 </script>
@@ -200,14 +215,15 @@ new Chart(ctx1, {
 const ctx2 = document.getElementById('myChartLeave');
 var userleavecount =  {{ Js::from($userleavecount) }};
 var userleavename =  {{ Js::from($userleavename) }};
+var userleaveid =  {{ Js::from($userleaveid) }};
 
 new Chart(ctx2, {
     type: 'polarArea',
     data: {
-        labels: userleavecount,
+        labels: userleavename,
         datasets: [{
             label: '# Leave',
-            data: userleavename,
+            data: userleavecount,
             borderWidth: 1,
             backgroundColor: [
                 '#FF6384', // Red
@@ -226,48 +242,26 @@ new Chart(ctx2, {
         beginAtZero: true
         }
         }*/
-    }
-});
-</script>
-
-@elseif (Auth::user()->roleid == 'User')
-
-<!-- User Charts -->
-<!-- <script src="https://www.chartjs.org/docs/latest/getting-started"></script> -->
-<script type="text/javascript">
-const ctx1 = document.getElementById('myChartUserLeave');
-      var userleavedate =  {{ Js::from($userleavedate) }};
-      var userleavecountuser =  {{ Js::from($userleavecountuser) }};
-
-new Chart(ctx1, {
-    type: 'bar',
-    data: {
-      labels: userleavedate,
-      datasets: [{
-        label: "{{ __('general.Leave_Status_Approved') }}",
-        data: userleavecountuser,
-        borderWidth: 1,
-        backgroundColor: [
-            '#FF6384', // Red
-            '#36A2EB', // Blue
-            '#FFCE56', // Yellow
-            '#4BC0C0', // Teal
-            '#9966FF', // Purple
-            '#FF9F40', // Orange
-            // Add more colors depending on number of bars
-        ]
-      }]
-    },
-    options: {
-      /*scales: {
-        y: {
-          beginAtZero: true
+        onClick: (e, elements) => {
+            if (elements.length > 0) {
+                const index = elements[0].index;
+                const userId = userleaveid[index]; // Assuming userleaveid[] = user IDs
+                const url = "{{ route('user.show', ':id') }}".replace(':id', userId);
+                window.location.href = url;
+            }
+        },
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    label: (context) => `${context.label} (ID: ${userleavecount[context.dataIndex]})`
+                }
+            }
         }
-      }*/
     }
 });
-
 </script>
+
+@else
 @endif
 
 @endsection

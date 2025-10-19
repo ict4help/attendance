@@ -45,13 +45,13 @@ use Carbon\Carbon;
                             @foreach ($filterMonths as $filterMonth)
                                 @php
                                     if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR') {
-                                        $attendances = Leave::whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
+                                        $attendances = Leave::where('leavestatus', 'Approved')->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
                                     }
                                     elseif(Auth::user()->roleid == 'Manager') {
-                                        $attendances = Leave::where('userdepid', Auth::user()->depid)->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
+                                        $attendances = Leave::where('userdepid', Auth::user()->depid)->where('leavestatus', 'Approved')->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
                                     }
                                     else {
-                                        $attendances = Leave::where('userid', Auth::user()->id)->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
+                                        $attendances = Leave::where('userid', Auth::user()->id)->where('leavestatus', 'Approved')->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
                                     }
                                 @endphp
                                 @foreach ($attendances as $attendance)
@@ -72,7 +72,7 @@ use Carbon\Carbon;
                                                     // Only query DB for weekdays
                                                     // Check if the user has an approved leave that includes this day
                                                     $onLeave = Leave::where('userid', $attendance->leaveUserName['id'])
-                                                        ->where('leavestatus', __('general.Leave_Status_Approved'))
+                                                        ->where('leavestatus', 'Approved')
                                                         ->whereYear('leavedatefrom', $filterYear)
                                                         ->whereMonth('leavedatefrom', $filterMonth)
                                                         ->whereDate('leavedatefrom', '<=', $date->format('Y-m-d'))
@@ -86,7 +86,7 @@ use Carbon\Carbon;
 
                                             <td>
                                                 @switch($status)
-                                                    @case(__('general.Leave_Status_Approved'))
+                                                    @case('Approved')
                                                         <span class="badge bg-danger">✘</span>
                                                         @break
                                                     @case('Weekend')

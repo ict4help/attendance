@@ -21,9 +21,10 @@ return new class extends Migration
             $table->string('leavedatefromnr', 20);
             $table->string('leavedateto', 20);
             $table->string('leavedatetonr', 20);
+            $table->unsignedInteger('leavedayscount');
             $table->string('reason', 45);
-            $table->unsignedInteger('approvedby');
-            $table->string('approvedtime', 45);
+            $table->unsignedInteger('approvedby')->nullable();
+            $table->string('approvedtime', 45)->nullable();
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();

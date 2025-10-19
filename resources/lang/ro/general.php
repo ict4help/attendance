@@ -30,8 +30,6 @@ return [
     'Log_In' => "Logare",
     'Log_Out' => 'Deconectare',
     'Profile' => 'Profil',
-    'Approved' => 'Aprobat',
-    'Denied' => 'Respins',
     'Save' => 'Salveaza',
     'Saved' => 'Salvat',
     'Submit' => 'Salveaza',
@@ -168,6 +166,9 @@ return [
     'Delete_Day_Work' => "Pentru a modifica Zile Lucratoare, trebuie Sterse toate inregistrarile de Zile Libere din luna respectiva si Create iar.",
 
     //Leave
+    'Pending' => "Asteptare",
+    'Approved' => "Aprobat",
+    'Denied' => "Respins",
     'Leave' => "Invoire",
     'Leaves' => "Invoiri",
     'Leave_View' => "Invoire | Vizualizare",
@@ -231,9 +232,9 @@ return [
     'Google_Analytic_Status' => "Analytic stare",
     'App_Maintenance' => "Aplicatie in constructie/intretinere",
     'App_Maintenance_Mode' => "Mod constructie/intretinere",
-    'Site_Logo_Info' => 'Inlocuiti fisierul <logo.png> cu cel nou de la adresa: serviceauto\public\myfiles\uploads\logo (pastrati numele si extensia logo.png)',
+    'Site_Logo_Info' => 'Inlocuiti fisierul <logo.png> cu cel nou de la adresa: attendance\public\myfiles\uploads\logo (pastrati numele si extensia logo.png)',
     'Site_Logo' => 'Logo Site',
     'Site_Favicon' => 'Favicon Site',
-    'Site_Favicon_Info' => 'Inlocuieste fisierul <favicon.ico> cu cel nou de la adresa: serviceauto\public (pastrati numele si extensia favicon.ico)',
+    'Site_Favicon_Info' => 'Inlocuieste fisierul <favicon.ico> cu cel nou de la adresa: attendance\public (pastrati numele si extensia favicon.ico)',
 
 ];

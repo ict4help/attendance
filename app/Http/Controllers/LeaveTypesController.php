@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Request;
 use App\Models\LeaveType;
 use DB;
+use Auth;
 
 class LeaveTypesController extends Controller
 {
@@ -39,6 +40,8 @@ class LeaveTypesController extends Controller
         $request = new LeaveType;
 
         $request->typename = Request::get('typename');
+        $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 
@@ -76,6 +79,8 @@ class LeaveTypesController extends Controller
         $request = LeaveType::findOrFail($id);
 
         $request->typename = Request::get('typename');
+        $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 

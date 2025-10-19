@@ -18,21 +18,21 @@
     <div class="col-md-12 mb-3">
       <div class="card shadow p-2 bg-body-tertiary rounded">
         <label class="input-group-text text-success" for="userName">{{ __('general.User_Name') }}</label>
-        <input type="text" name="name" value="{{ $user->name }}" id="userName" class="form-control" aria-label="userName" required="true">
+        <input type="text" minlength="3" maxlength="45" name="name" value="{{ $user->name }}" id="userName" class="form-control" aria-label="userName" required="true">
       </div>
     </div>
 
     <div class="col-md-2 mb-3">
       <div class="card shadow p-2 bg-body-tertiary rounded">
         <label class="input-group-text text-success" for="userCode">{{ __('general.User_Code') }}</label>
-        <input type="text" name="usercode" value="{{ $user->usercode }}" id="userCode" class="form-control" aria-label="userCode" required="true">
+        <input type="text" minlength="3" maxlength="10" name="usercode" value="{{ $user->usercode }}" id="userCode" class="form-control" aria-label="userCode" required="true">
       </div>
     </div>
 
     <div class="col-md-2 mb-3">
       <div class="card shadow p-2 bg-body-tertiary rounded">
         <label class="input-group-text text-success" for="userEmail">{{ __('general.User_Email') }}</label>
-        <input type="text" name="email" value="{{ $user->email }}" id="userEmail" class="form-control" aria-label="userEmail" required="true">
+        <input type="text" minlength="3" maxlength="45" name="email" value="{{ $user->email }}" id="userEmail" class="form-control" aria-label="userEmail" required="true">
         @if($errors->has('email'))<p class="help-block">{{ $errors->first('email') }}</p>@endif
       </div>
     </div>

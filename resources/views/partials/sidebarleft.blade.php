@@ -20,7 +20,7 @@
 
         <div class="dropdown mb-2">
             <button class="btn text-secondary text-start dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
-                <i class="bi bi-building px-2 fs-5"></i>{{ __('general.Department') }}
+                <i class="bi bi-building px-2 fs-5"></i>{{ __('general.Departments') }}
             </button>
             <ul class="dropdown-menu w-100">
                 <li><a class="dropdown-item text-center text-secondary" href="{{ route('department.index') }}">{{ __('general.View') }}</a></li>
@@ -30,7 +30,7 @@
         </div>
 
         <a class="btn text-secondary text-start"  href="{{ route('leavetype.index') }}" style="width: 12rem;" type="button">
-          <i class="bi bi-briefcase start-0 px-2 fs-5"></i>{{ __('general.LeaveType') }}
+          <i class="bi bi-briefcase start-0 px-2 fs-5"></i>{{ __('general.LeaveTypes') }}
         </a>
 
         <hr>
@@ -50,7 +50,7 @@
     @endif
 
     <a href="{{ route('leave.index') }}" class="btn text-secondary text-start" style="width: 12rem;" type="button">
-          <i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Leave') }}</a>
+          <i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Leaves') }}</a>
 
     <a href="{{ route('holiday.index') }}" class="btn text-secondary text-start w-100 mb-2">
         <i class="bi bi-flag px-2 fs-5"></i>{{ __('general.Holidays') }}

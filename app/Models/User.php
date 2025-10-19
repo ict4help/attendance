@@ -26,6 +26,8 @@ class User extends Authenticatable
         'userstatus',
         'depid',
         'language',
+        'created_by',
+        'updated_by',
     ];
 
     /**

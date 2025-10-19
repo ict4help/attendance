@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('usercode', 45)->unique();
-            $table->string('name', 100);
+            $table->string('usercode', 10)->unique();
+            $table->string('name', 45);
             $table->string('email', 45)->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->string('userstatus', 45);
-            $table->string('roleid', 45);
+            $table->string('userstatus', 10);
+            $table->string('roleid', 20);
             $table->unsignedInteger('depid');
             $table->string('language', 8);
             $table->rememberToken()->nullable();
@@ -33,57 +33,71 @@ return new class extends Migration
             array(
                 [
                 'name' => 'Admin',
-                'usercode' => '000',
+                'usercode' => '001',
                 'email' => 'admin@admin.com',
                 'password' => Hash::make('admin123456'),
                 'userstatus' => 'Enabled',
                 'roleid' => 'Admin',
                 'depid' => '1',
                 'language' => 'en',
-                'created_by' => '1',
-                'updated_by' => '1',
+                'created_by' => '5',
+                'updated_by' => '5',
                 'created_at' => Now(),
                 'updated_at' => Now(),
                 ],
                 [
                 'name' => 'HR',
-                'usercode' => '001',
+                'usercode' => '002',
                 'email' => 'hr@admin.com',
                 'password' => Hash::make('hr123456'),
                 'userstatus' => 'Enabled',
                 'roleid' => 'HR',
                 'depid' => '2',
                 'language' => 'en',
-                'created_by' => '1',
-                'updated_by' => '1',
+                'created_by' => '5',
+                'updated_by' => '5',
                 'created_at' => Now(),
                 'updated_at' => Now(),
                 ],
                 [
                 'name' => 'Manager',
-                'usercode' => '002',
+                'usercode' => '003',
                 'email' => 'manager@admin.com',
                 'password' => Hash::make('manager123456'),
                 'userstatus' => 'Enabled',
                 'roleid' => 'Manager',
                 'depid' => '1',
                 'language' => 'en',
-                'created_by' => '1',
-                'updated_by' => '1',
+                'created_by' => '5',
+                'updated_by' => '5',
                 'created_at' => Now(),
                 'updated_at' => Now(),
                 ],
                 [
                 'name' => 'User',
-                'usercode' => '003',
+                'usercode' => '004',
                 'email' => 'user@admin.com',
                 'password' => Hash::make('user123456'),
                 'userstatus' => 'Enabled',
                 'roleid' => 'User',
                 'depid' => '1',
                 'language' => 'en',
-                'created_by' => '1',
-                'updated_by' => '1',
+                'created_by' => '5',
+                'updated_by' => '5',
+                'created_at' => Now(),
+                'updated_at' => Now(),
+                ],
+                [
+                'name' => 'System',
+                'usercode' => '005',
+                'email' => 'system@admin.com',
+                'password' => Hash::make('system123456'),
+                'userstatus' => 'Enabled',
+                'roleid' => 'User',
+                'depid' => '1',
+                'language' => 'en',
+                'created_by' => '5',
+                'updated_by' => '5',
                 'created_at' => Now(),
                 'updated_at' => Now(),
                 ],

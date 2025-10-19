@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
+use Carbon\Carbon;
 use App\Models\Holiday;
 use DB;
-use Carbon\Carbon;
+use Auth;
 
 class HolidaysController extends Controller
 {
@@ -84,6 +85,8 @@ class HolidaysController extends Controller
                 $request->month = $month;
                 $request->day = $day;
                 $request->workday = $workday;
+                $request->created_by = Auth::user()->id;
+                $request->updated_by = Auth::user()->id;
 
                 $request->save();
 
@@ -96,6 +99,8 @@ class HolidaysController extends Controller
                 $request->month = $month;
                 $request->day = $day;
                 $request->workday = $workdayscheck;
+                $request->created_by = Auth::user()->id;
+                $request->updated_by = Auth::user()->id;
 
                 $request->save();
 

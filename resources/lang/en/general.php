@@ -30,8 +30,6 @@ return [
     'Log_In' => "Log in",
     'Log_Out' => 'Log Out',
     'Profile' => 'Profile',
-    'Approved' => 'Approved',
-    'Denied' => 'Denied',
     'Save' => 'Save',
     'Saved' => 'Saved',
     'Submit' => 'Save',
@@ -168,6 +166,9 @@ return [
     'Delete_Day_Work' => "To change the Work Days you have to Delete all Holidays records for the related month and Create again.",
 
     //Leave
+    'Pending' => "Pending",
+    'Approved' => "Approved",
+    'Denied' => "Denied",
     'Leave' => "Leave",
     'Leaves' => "Leave",
     'Leave_View' => "Leave | View",
@@ -231,9 +232,9 @@ return [
     'Google_Analytic_Status' => "Analytic Status",
     'App_Maintenance' => "App Maintenance",
     'App_Maintenance_Mode' => "Maintenance Mode",
-    'Site_Logo_Info' => 'To replace the company logo paste the new <logo.png> file to: serviceauto\public\myfiles\uploads\logo (keep the name and extension logo.png)',
+    'Site_Logo_Info' => 'To replace the company logo paste the new <logo.png> file to: attendance\public\myfiles\uploads\logo (keep the name and extension logo.png)',
     'Site_Logo' => 'Site Logo',
     'Site_Favicon' => 'Site Favicon',
-    'Site_Favicon_Info' => 'To replace the site favicon paste the new <favicon.ico> file to: serviceauto\public (keep the name and extension favicon.ico)',
+    'Site_Favicon_Info' => 'To replace the site favicon paste the new <favicon.ico> file to: attendance\public (keep the name and extension favicon.ico)',
 
 ];

@@ -25,8 +25,8 @@ return new class extends Migration
             array(
                 'appname' => 'Attendance Management System [AMS]',
                 'appstatus' => 'Disabled',
-                'created_by' => '1',
-                'updated_by' => '1',
+                'created_by' => '5',
+                'updated_by' => '5',
                 'created_at' => Now(),
                 'updated_at' => Now(),
             )
