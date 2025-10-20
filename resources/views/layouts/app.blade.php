@@ -17,11 +17,11 @@
 
     </head>
 
-    <body class="bg-light">        
+    <body style="background: #3F4E5E;">        
 
         {{-- Left Sidebar (desktop only) --}}
         @auth
-        <div class="sidebar shadow bg-light border-end fixed-top d-none d-lg-block" style="width: 15rem; height: 100vh; overflow-y: auto;">
+        <div class="sidebar shadow border-end fixed-top d-none d-lg-block" style="width: 15rem; height: 100vh; overflow-y: auto; background: #3F4E5E;">
             @include('partials.sidebarleft')
         </div>
         @endauth
@@ -60,7 +60,7 @@
             </div>
             <div class="p-3">
                 @include('partials.messagess')
-                <div class="bg-light">@yield('content')</div>
+                <div class="text-light" style="background: #3F4E5E;">@yield('content')</div>
             </div>
         </div>
 

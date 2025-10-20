@@ -8,7 +8,7 @@
 
     @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
         <div class="dropdown mb-2">
-            <button class="btn text-secondary text-start dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+            <button class="btn text-light text-start dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
                 <i class="bi bi-people px-2 fs-5"></i>{{ __('general.Users') }}
             </button>
             <ul class="dropdown-menu w-100">
@@ -19,7 +19,7 @@
         </div>
 
         <div class="dropdown mb-2">
-            <button class="btn text-secondary text-start dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+            <button class="btn text-light text-start dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
                 <i class="bi bi-building px-2 fs-5"></i>{{ __('general.Departments') }}
             </button>
             <ul class="dropdown-menu w-100">
@@ -29,41 +29,41 @@
             </ul>
         </div>
 
-        <a class="btn text-secondary text-start"  href="{{ route('leavetype.index') }}" style="width: 12rem;" type="button">
+        <a class="btn text-light text-start"  href="{{ route('leavetype.index') }}" style="width: 12rem;" type="button">
           <i class="bi bi-briefcase start-0 px-2 fs-5"></i>{{ __('general.LeaveTypes') }}
         </a>
 
         <hr>
 
         <div class="dropdown mt-2">
-            <a href="{{ route('setting.index') }}" class="btn text-secondary text-start" style="width: 12rem;" type="button">
+            <a href="{{ route('setting.index') }}" class="btn text-light text-start" style="width: 12rem;" type="button">
             <i class="bi bi-gear start-0 px-2 fs-5"></i>{{ __('general.Settings') }}</a>
         </div>
 
         <hr>
 
       @elseif(Auth::user()->roleid == 'Manager')        
-        <a class="btn text-secondary text-start"  href="{{ route('leave.leaveRequest') }}" style="width: 12rem;" type="button">
+        <a class="btn text-light text-start"  href="{{ route('leave.leaveRequest') }}" style="width: 12rem;" type="button">
           <i class="bi bi-envelope start-0 px-2 fs-5"></i>{{ __('general.Leave_Request') }}
         </a>
     @else 
     @endif
 
-    <a href="{{ route('leave.index') }}" class="btn text-secondary text-start" style="width: 12rem;" type="button">
+    <a href="{{ route('leave.index') }}" class="btn text-light text-start" style="width: 12rem;" type="button">
           <i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Leaves') }}</a>
 
-    <a href="{{ route('holiday.index') }}" class="btn text-secondary text-start w-100 mb-2">
+    <a href="{{ route('holiday.index') }}" class="btn text-light text-start w-100 mb-2">
         <i class="bi bi-flag px-2 fs-5"></i>{{ __('general.Holidays') }}
     </a>    
     
     <div class="dropdown mt-2">
-      <a href="{{ route('attendance-main.index') }}" class="btn text-secondary text-start" style="width: 12rem;" type="button">
+      <a href="{{ route('attendance-main.index') }}" class="btn text-light text-start" style="width: 12rem;" type="button">
         <i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Attendance') }}
       </a>
     </div>
 
     <div class="dropdown mt-2">
-      <a href="{{ url('documentation') }}"class="btn text-secondary text-start" style="width: 12rem;" type="button">
+      <a href="{{ url('documentation') }}"class="btn text-light text-start" style="width: 12rem;" type="button">
         <i class="bi bi-file-earmark-text start-0 px-2 fs-5"></i>{{ __('general.Documentation') }}
       </a>
     </div>

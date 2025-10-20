@@ -75,7 +75,6 @@ Route::middleware('auth')->group(function () {
     //Attendance
     Route::resource('attendance-main', 'App\Http\Controllers\AttendancesController');
     Route::post('attendance_mass_destroy', [AttendancesController::class, 'massDestroy'])->name('attendance.mass_destroy');
-    Route::get('/attendanceall', [AttendancesController::class, 'showAll'])->name('attendance.showAll');
 
     //Settings
     Route::resource('setting', 'App\Http\Controllers\SettingsController');
@@ -153,7 +152,7 @@ Route::middleware('auth')->group(function () {
                 File::delete($laravelLogs);
                 // \Log::info('Deleted laravel.log');
             }
-            return redirect()->back()->with('success','Completed with success1111!');
+            return redirect()->back()->with('success','Completed with success!');
         }else{
             return redirect()->back()->with('error','This command is prohibited! Only SuperAdmin is allowed!');
         }

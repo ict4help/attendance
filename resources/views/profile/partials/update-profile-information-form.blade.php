@@ -1,10 +1,10 @@
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
+        <h2 class="text-md font-medium text-dark">
             {{ __('general.Allinside_Profile_Update') }}
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
+        <p class="mt-1 mb-3 text-sm text-dark">
             {{ __('general.Allinside_Profile_Update_Text') }}
         </p>
     </header>

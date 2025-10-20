@@ -16,7 +16,6 @@ use Carbon\Carbon;
                 <button class="btn btn-md btn-outline-warning text-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAttendance" aria-expanded="false" aria-controls="collapseAttendance">
                     <span><i class="bi bi-exclamation-circle-fill start-0 px-2 fs-6"></i></span>
                 </button>
-                <a href="{{ route('attendance.showAll') }}" class="btn btn-md btn-outline-warning">{{ __('general.All') }}</a>
                 <form enctype="multipart/form-data" method="GET" action="{{ route('attendance-main.index') }}" class="d-flex gap-1 m-0 ms-auto">
                     @csrf
                     <input type="text" name="filteryear" id="filteryear" class="form-control text-center" placeholder="{{ __('general.Year') }} {{ date('Y') }}">
@@ -43,61 +42,52 @@ use Carbon\Carbon;
                         </thead>
                         <tbody>
                             @foreach ($filterMonths as $filterMonth)
-                                @php
-                                    if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR') {
-                                        $attendances = Leave::where('leavestatus', 'Approved')->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
-                                    }
-                                    elseif(Auth::user()->roleid == 'Manager') {
-                                        $attendances = Leave::where('userdepid', Auth::user()->depid)->where('leavestatus', 'Approved')->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
-                                    }
-                                    else {
-                                        $attendances = Leave::where('userid', Auth::user()->id)->where('leavestatus', 'Approved')->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
-                                    }
-                                @endphp
-                                @foreach ($attendances as $attendance)
-                                    <tr>
-                                        <td class="text-start fw-semibold">{!! $attendance->leaveUserName['name'] !!}</td>
-                                        <td class="text-start fw-semibold">{{ $filterYear }}</td>
-                                        <td class="text-start fw-semibold">{{ $filterMonth }}</td>
+                                @foreach ($allLeaves as $userid => $userLeaves)
+                                    @php
+                                        $user = $userLeaves->first()->leaveUserName;
+                                        $userName = $user->name ?? 'Unknown';
+                                        // Only show this user if they have at least one leave in the selected month
+                                        $monthLeaves = $userLeaves->filter(function($leave) use ($filterMonth) {
+                                            return $leave->leavedatefrom->month == $filterMonth;
+                                        });
+                                    @endphp
 
-                                        @for ($day = 1; $day <= 31; $day++)
-                                            @php
-                                                // Build the full date for this day
-                                                $date = Carbon::create($filterYear, $filterMonth, $day);
-                                                $isWeekend = $date->isWeekend(); // true if Saturday or Sunday
+                                    @if ($monthLeaves->isNotEmpty())
+                                        <tr>
+                                            <td class="text-start fw-semibold">{{ $userName }}</td>
+                                            <td class="text-start fw-semibold">{{ $filterYear }}</td>
+                                            <td class="text-start fw-semibold">{{ $filterMonth }}</td>
 
-                                                if ($isWeekend) {
-                                                    $status = 'Weekend';
-                                                } else {
-                                                    // Only query DB for weekdays
-                                                    // Check if the user has an approved leave that includes this day
-                                                    $onLeave = Leave::where('userid', $attendance->leaveUserName['id'])
-                                                        ->where('leavestatus', 'Approved')
-                                                        ->whereYear('leavedatefrom', $filterYear)
-                                                        ->whereMonth('leavedatefrom', $filterMonth)
-                                                        ->whereDate('leavedatefrom', '<=', $date->format('Y-m-d'))
-                                                        ->whereDate('leavedateto', '>=', $date->format('Y-m-d'))
-                                                        ->first();
+                                            @for ($day = 1; $day <= 31; $day++)
+                                                @php
+                                                    $date = Carbon::create($filterYear, $filterMonth, $day);
+                                                    $isWeekend = $date->isWeekend();
 
-                                                    // Determine the status
-                                                    $status = $onLeave->leavestatus ?? 'None';
-                                                }
-                                            @endphp
+                                                    if ($isWeekend) {
+                                                        $status = 'Weekend';
+                                                    } else {
+                                                        $onLeave = $monthLeaves->first(function ($leave) use ($date) {
+                                                            return $date->between($leave->leavedatefrom, $leave->leavedateto);
+                                                        });
+                                                        $status = $onLeave ? $onLeave->leavestatus : 'None';
+                                                    }
+                                                @endphp
 
-                                            <td>
-                                                @switch($status)
-                                                    @case('Approved')
-                                                        <span class="badge bg-danger">✘</span>
-                                                        @break
-                                                    @case('Weekend')
-                                                        <span class="text-muted">-</span>
-                                                        @break
-                                                    @default
-                                                        <span class="text-muted">✔</span>
-                                                @endswitch
-                                            </td>
-                                        @endfor
-                                    </tr>
+                                                <td>
+                                                    @switch($status)
+                                                        @case('Approved')
+                                                            <span class="badge bg-danger">✘</span>
+                                                            @break
+                                                        @case('Weekend')
+                                                            <span class="text-muted">-</span>
+                                                            @break
+                                                        @default
+                                                            <span class="text-muted">✔</span>
+                                                    @endswitch
+                                                </td>
+                                            @endfor
+                                        </tr>
+                                    @endif
                                 @endforeach
                             @endforeach
                         </tbody>

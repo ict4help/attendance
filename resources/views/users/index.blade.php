@@ -22,10 +22,8 @@
             </div>
         </div>
     </div>
-        
-    </div><br>
 
-    <div class="p-3">
+    <div class="card-body p-3">
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($users) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr>

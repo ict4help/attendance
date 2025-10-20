@@ -1,6 +1,6 @@
-<div class="row p-2 text-center fs-4">
+<div class="row p-2 text-center text-light fs-4">
     {{ __('general.Working_Days_This_Month') }}
-</div><hr>
+</div><hr style="color: white;">
 
 <div class="card shadow mb-3 p-3">
   <div class="input-group bg-secondary mb-3 p-1 rounded" style="height: 2rem;">

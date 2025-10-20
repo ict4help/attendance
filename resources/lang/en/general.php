@@ -21,7 +21,7 @@ return [
     'Documentation' => 'Documentation',
     'Good_To_Know' => 'Good to know!',
     'Good_To_Know_Text' => 'Some placeholder content for the collapse component. This panel is hidden by default but revealed when the user activates the relevant trigger.',
-    'Good_To_Know_Text_Admin_HR' => 'You are logged as Admin or HR. You should not use this account to record Leave, instead use an User Role account. Some pages have an information icon for more help.',
+    'Good_To_Know_Text_Admin_HR' => 'You are logged as Admin/HR. You should not use this account to record Leave, instead use an User Role account. Some pages have an information icon for more help.',
     'Good_To_Know_Text_Manager' => 'You are logged as Manager. Keep an eye on Requests to Approve or Deny them. Some pages have an information icon for more help.',
     'Good_To_Know_Text_User' => 'You are logged as User. Make requests using Leave menu. The approval status (only Approved ones) can be seen under Attendance menu. Some pages have an information icon for more help.',
 
