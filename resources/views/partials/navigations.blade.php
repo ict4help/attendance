@@ -32,7 +32,7 @@
             @else
                 <div class="dropdown">
                     <button class="btn btn-sm text-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                        <img src="{{ route('uploadIcon.getIconDashboard', ['user-20.png']) }}" class="px-2">
+                        <i class="bi bi-person"></i>
                         {{ Auth::user()->name }}
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">

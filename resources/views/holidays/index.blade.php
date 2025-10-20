@@ -32,12 +32,11 @@
                     </div>
                     @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
                     <div class="input-group mt-2 gap-2">
-                        <!-- <a href="{{ route('holiday.show',[$holiday->id]) }}" class="btn btn-sm btn-outline-info" style="width: auto;"><img src="{{route('uploadIcon.getIconDashboard', ['list-view-16.ico'])}}"></img></a> -->
-                        <a href="{{ route('holiday.edit',[$holiday->id]) }}" class="btn btn-sm btn-outline-success" style="width: auto;"><img src="{{route('uploadIcon.getIconDashboard', ['edit-property-16.ico'])}}"></img></a>
+                        <a href="{{ route('holiday.edit',[$holiday->id]) }}" class="btn btn-sm btn-outline-success ms-1" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Edit') }}"><i class="bi bi-pencil-square"></i></a>
                         <form method="POST" action="{{ route('holiday.destroy',[$holiday->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
                         @csrf
                         @method ('DELETE')
-                        <button class="btn btn-sm btn-outline-danger" type="submit" style="width: auto;"><img src="{{route('uploadIcon.getIconDashboard', ['delete-16.ico'])}}"></img></button>
+                        <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Delete') }}"><i class="bi bi-trash3-fill"></i></button>
                         </form>
                     </div>
                     @else
