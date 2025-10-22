@@ -21,7 +21,6 @@ use App\Models\Leave;
 
 Route::post('/language-switch', [LanguagesController::class, 'languageSwitch'])->name('language.switch');
 Route::get('/uploadIcon/{file}', 'App\Http\Controllers\FilesController@getIconDashboard')->name('uploadIcon.getIconDashboard');
-Route::get('/documentation', function () { return view('documentation');});
 
 /*Route::get('dashboard', function () {
     return view('dashboard');
@@ -34,6 +33,8 @@ Route::get('welcome', function () {
 Route::middleware('auth')->group(function () {
 
     Route::get('/', [DashboardsController::class, 'index'])->name('dashboard');
+
+    Route::get('/documentation', function () { return view('documentation');});
 
     Route::post('/admin/maintenance-toggle', [SettingsController::class, 'toggleMaintenance'])->name('admin.maintenance.toggle');
 
