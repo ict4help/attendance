@@ -9,7 +9,7 @@
 <form enctype="multipart/form-data" method="POST" action="{{ route('user.store') }}">
         @csrf
 
-<div class="text-center text-success fs-4">{{ __('general.User_Create') }}</div>
+<div class="text-center text-light fs-4">{{ __('general.User_Create') }}</div>
 
 <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
     <div class="row justify-content-center">

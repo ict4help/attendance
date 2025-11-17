@@ -9,7 +9,7 @@
                     <button type="submit" class="btn btn-sm btn-success">Run All Commands</button>
                 </form>
             </div>
-            <div class="row justify-content-center">
+            <div class="row justify-content-center text-dark">
                 <div class="col-sm-4 col-md-2 mb-4">
                     <form action="{{ route('cacheclear') }}" method="post" enctype="multipart/form-data">
                         @csrf

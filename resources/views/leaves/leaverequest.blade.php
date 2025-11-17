@@ -32,12 +32,14 @@ use Carbon\Carbon;
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($leaves) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr>
+                    <th>{{ __('general.ID') }}</th>
+                    <th>{{__('general.Options') }}</th>
                     <th>{{ __('general.Leave_User_Name') }}</th>
                     <th>{{ __('general.Leave_From') }}</th>
                     <th>{{ __('general.Leave_To') }}</th>
                     <th>{{ __('general.Total') }} {{ __('general.Days') }}</th>
                     <th>{{ __('general.Created_At') }}</th>
-                    <th>{{__('general.Options') }}</th>
+                    
                 </tr>
             </thead>
             
@@ -46,16 +48,7 @@ use Carbon\Carbon;
                     @foreach ($leaves as $leave)
                     
                         <tr data-entry-id="{{ $leave->id }}">
-                            <td>{!! $leave->leaveUserName['name'] ?? ''!!}</td>
-                            <td>{{ $leave->leavedatefrom }}</td>
-                            <td>{{ $leave->leavedateto }}</td>
-                            @php
-                            $leavedayscountfrom = Carbon::parse($leave->leavedatefrom);
-                            $leavedateto = Carbon::parse($leave->leavedateto)->addSecond();
-                            $leavedayscount = $leavedayscountfrom->diffInDays($leavedateto);
-                            @endphp
-                            <td>{{ $leavedayscount }}</td>
-                            <td>{{ $leave->created_at }}</td>
+                            <td>{{ $leave->id }}</td>
                             <td>
                             <form enctype="multipart/form-data" id="{{ $leave->id }}" method="POST" action="{{ route('leave.leaveRequestApproval', $leave->id) }}" style="display: inline;">
                             @csrf
@@ -78,6 +71,16 @@ use Carbon\Carbon;
                                 });
                             </script>
                             </td>
+                            <td>{!! $leave->leaveUserName['name'] ?? ''!!}</td>
+                            <td>{{ $leave->leavedatefrom }}</td>
+                            <td>{{ $leave->leavedateto }}</td>
+                            @php
+                            $leavedayscountfrom = Carbon::parse($leave->leavedatefrom);
+                            $leavedateto = Carbon::parse($leave->leavedateto)->addSecond();
+                            $leavedayscount = $leavedayscountfrom->diffInDays($leavedateto);
+                            @endphp
+                            <td>{{ $leavedayscount }}</td>
+                            <td>{{ $leave->created_at }}</td>                            
                         </tr>                                            
                     @endforeach
                 @else

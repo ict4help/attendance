@@ -18,7 +18,7 @@ use Carbon\Carbon;
     @csrf
     @method('PUT')
 
-<div class="text-center text-success fs-4">{{ __('general.Leave_Edit') }}</div>
+<div class="text-center text-light fs-4">{{ __('general.Leave_Edit') }}</div>
 
 <div class="col-lg-4 offset-md-4 shadow p-2 mt-2 bg-body-tertiary rounded">
 
@@ -72,14 +72,11 @@ use Carbon\Carbon;
 
     <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Update') }}">
     <a href="{{ route('leave.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
-    
-    <p class="d-inline-flex mt-2">
-      <button class="btn btn-sm btn-outline-dark text-center" type="button" style="width: 10rem;" data-bs-toggle="collapse" data-bs-target="#collapseLeaveEdit" aria-expanded="false" aria-controls="collapseLeaveEdit">
-        <img src="{{route('uploadIcon.getIconDashboard', ['importance-20.png'])}}" class="start-0 px-2"></img>{{ __('general.Good_To_Know') }}
-      </button>
-    </p>
+    <button class="btn btn-sm btn-dark text-center" type="button" style="width: 10rem;" data-bs-toggle="collapse" data-bs-target="#collapseLeaveEdit" aria-expanded="false" aria-controls="collapseLeaveEdit">
+        <i class="bi bi-info-square start-0 px-2 fs-5"></i>{{ __('general.Good_To_Know') }}
+    </button>
     <div class="collapse" id="collapseLeaveEdit">
-      <div class="card card-body">
+      <div class="card card-body text-dark">
         {{ __('general.Leave_Day_Update_Booked') }}
       </div>
     </div>

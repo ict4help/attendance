@@ -21,9 +21,9 @@ return [
     'Documentation' => 'Documentatie',
     'Good_To_Know' => 'Informatii!',
     'Good_To_Know_Text' => 'Un continut de substituent pentru componenta de restrangere. Acest panou este ascuns in mod implicit, dar este dezvaluit atunci cand utilizatorul activeaza declanșatorul relevant.',
-    'Good_To_Know_Text_Admin_HR' => 'Sunteti autentificat ca Admin/HR. Nu ar trebui sa utilizati acest cont pentru a înregistra Invoirile, ci sa utilizati un cont cu rol de Utilizator (User). Unele pagini mai au cate o iconita de Informare pentru mai mult ajutor.',
-    'Good_To_Know_Text_Manager' => 'Sunteti autentificat ca Manager. Urmariti solicitarile de aprobare sau respingere ale acestora la meniul Cereri. Starea de aprobare (doar cele Aprobate) poate fi vazute în meniul Prezenta. Unele pagini mai au cate o iconita de Informare pentru mai mult ajutor.',
-    'Good_To_Know_Text_User' => 'Sunteti autentificat ca Utilizator (User). Faceti cereri folosind meniul Invoire. Starea de aprobare (doar cele Aprobate) poate fi vazute în meniul Prezenta. Unele pagini mai au cate o iconita de Informare pentru mai mult ajutor.',
+    'Good_To_Know_Text_Admin_HR' => 'Sunteti autentificat ca Admin/HR. Nu ar trebui sa utilizati acest cont pentru a înregistra Invoirile, ci sa utilizati un cont cu rol de Utilizator (User). Unele pagini au cate o iconita de Informare pentru mai mult ajutor.',
+    'Good_To_Know_Text_Manager' => 'Sunteti autentificat ca Manager. Urmariti solicitarile de aprobare sau respingere ale acestora la meniul Cereri. Starea de aprobare (doar cele Aprobate) poate fi vazuta în meniul Prezenta. Unele pagini au cate o iconita de Informare pentru mai mult ajutor.',
+    'Good_To_Know_Text_User' => 'Sunteti autentificat ca Utilizator (User). Faceti cereri folosind meniul Invoiri. Starea de aprobare (doar cele Aprobate) poate fi vazuta în meniul Prezenta. Unele pagini au cate o iconita de Informare pentru mai mult ajutor.',
 
     //General
     'Login' => "Logare",
@@ -80,6 +80,7 @@ return [
     'Total' => "Total",
     'Calendar' => "Calendar",
     'Chart' => "Chart",
+    'ID' => "ID",
 
     //Registration and Login
     'One_Lower_Word_Only' => 'Numai un cuvant cu caractere mici',

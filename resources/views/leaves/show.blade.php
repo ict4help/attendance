@@ -4,7 +4,7 @@
 
 <title>{{ __('general.Leave') }}</title>
 
-<div class="text-center text-success fs-4">{{ __('general.Leave_View') }}</div>
+<div class="text-center text-light fs-4">{{ __('general.Leave_View') }}</div>
 
 <div class="col-lg-4 offset-md-4 shadow p-2 mt-2 bg-body-tertiary rounded">
 

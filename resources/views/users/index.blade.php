@@ -17,9 +17,7 @@
             <a href="{{ route('user.create') }}" class="btn btn-sm btn-outline-warning input-group-text">{{ __('general.Create') }}</a>
         </div>
         <div class="collapse" id="collapseUsers">
-            <div class="card card-body">
-                {{ __('general.User_HR_Description') }}
-            </div>
+            {{ __('general.User_HR_Description') }}
         </div>
     </div>
 

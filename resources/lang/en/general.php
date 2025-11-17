@@ -80,6 +80,7 @@ return [
     'Total' => "Total",
     'Calendar' => "Calendar",
     'Chart' => "Chart",
+    'ID' => "ID",
 
     //Registration and Login
     'One_Lower_Word_Only' => 'One lowercase word only',

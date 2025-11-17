@@ -2,7 +2,7 @@
     <img src="{{ route('uploadIcon.getIconDashboard', ['application_logo.png'])}}" style="width: 13rem; height: 100ph;"></img>
     <hr>
     <!-- <h5 class="mb-3 text-center">{{ __('general.Menu') }}</h5> -->
-    <a href="{{ route('dashboard.index') }}" class="btn btn-outline-secondary text-start w-100 mb-2">
+    <a href="{{ route('dashboard.index') }}" class="btn btn-secondary text-start w-100 mb-2">
         <i class="bi bi-house px-2 fs-5"></i>{{ __('general.Dashboard') }}
     </a>
 
@@ -71,7 +71,7 @@
     <hr>
 
     <p class="d-inline-flex mt-2">
-      <button class="btn btn-outline-dark text-start" type="button" style="width: 12rem;" data-bs-toggle="collapse" data-bs-target="#collapseNavOffconvas" aria-expanded="false" aria-controls="collapseNavOffconvas">
+      <button class="btn btn-dark text-start" type="button" style="width: 12rem;" data-bs-toggle="collapse" data-bs-target="#collapseNavOffconvas" aria-expanded="false" aria-controls="collapseNavOffconvas">
         <i class="bi bi-info-square start-0 px-2 fs-5"></i>{{ __('general.Good_To_Know') }}
       </button>
     </p>

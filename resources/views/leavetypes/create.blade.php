@@ -9,7 +9,7 @@
 <form enctype="multipart/form-data" method="POST" action="{{ route('leavetype.store') }}">
         @csrf
 
-<div class="text-center text-success fs-4">{{ __('general.LeaveType_Create') }}</div>
+<div class="text-center text-light fs-4">{{ __('general.LeaveType_Create') }}</div>
 
 <div class="col-lg-4 offset-md-4 shadow p-2 mt-2 bg-body-tertiary rounded">
 

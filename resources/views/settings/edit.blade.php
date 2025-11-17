@@ -27,6 +27,7 @@
 				    <label class="input-group mb-2 text-success" for="AppMaintenance">
 				        {{ __('general.App_Maintenance_Mode') }}
 				    </label>
+				    @if(Auth::user()->roleid == 'Admin')
 				    <select class="form-select" name="appstatus" id="AppMaintenance" required>
                         @php
                             $status1 = ['Enabled', 'Disabled'];
@@ -37,6 +38,9 @@
                             </option>
                         @endforeach            
                     </select>
+                    @else
+                    	<input type="text" name="appstatus" id="AppMaintenance" value="{{ $settings->appstatus }}" class="form-control" aria-label="AppMaintenance" readonly>
+                    @endif
 				</div>
             </div>
 				<input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">

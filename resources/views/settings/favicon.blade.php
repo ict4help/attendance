@@ -1,4 +1,4 @@
-<div class="card">
+<div class="card text-dark">
 	<div class="accordion-item">
 		<div class="card-header">
 			<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFavicon" aria-expanded="false" aria-controls="collapseFavicon">{{ __('general.Site_Favicon') }}</button>
