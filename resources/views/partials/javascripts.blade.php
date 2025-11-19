@@ -38,7 +38,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 <script type="text/javascript" src="{{ url('public/quickadmin/js/responsive') }}/3.0.2-responsive.bootstrap5.js"></script>
 
 <script src="{{ url('public/quickadmin/js') }}/bootstrap-datepicker-1.3.0.js"></script>
-<script type="text/javascript" src="{{ url('public/quickadmin/js') }}/timepicker.js"></script>
+<!-- <script type="text/javascript" src="{{ url('public/quickadmin/js') }}/timepicker.js"></script> -->
 
 <script type="text/javascript" >
 
@@ -62,12 +62,12 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 $('#example').DataTable();
 </script> -->
 
-<script>
+<!-- <script>
 $('.datepicker').datepicker({
     multidate: true,
     format: 'yyyy-mm-dd',
 });
-</script>
+</script> -->
 
 <script type="text/javascript">
     $(document).keypress(
@@ -78,7 +78,7 @@ $('.datepicker').datepicker({
 });
 </script>
 
-<script type="text/javascript">
+<!-- <script type="text/javascript">
 $('#leaveDateFrom').datetimepicker({
     dateFormat: "yy-mm-dd",
     timeFormat:  "HH:mm:ss"
@@ -90,7 +90,7 @@ $('#leaveDateTo').datetimepicker({
     dateFormat: "yy-mm-dd",
     timeFormat:  "HH:mm:ss"
 });
-</script>
+</script> -->
 
 @yield('javascript')
 @yield('javascripts')

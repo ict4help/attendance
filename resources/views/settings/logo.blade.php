@@ -1,12 +1,15 @@
-<div class="card text-dark">
-	<div class="accordion-item">
-		<div class="card-header">
-			<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSiteLogo" aria-expanded="false" aria-controls="collapseSiteLogo">{{ __('general.Site_Logo') }}</button>
-		</div>
-		<div id="collapseSiteLogo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-			<div class="accordion-body">
-				<input type="text" class="form-control" name="logoSite" value="{{ __('general.Site_Logo_Info') }}" disabled>
-			</div>
-		</div>
-	</div>
+<div id="site-logo" class="settings-panel">
+    <div class="card">
+        <div class="card-header">{{ __('general.Site_Logo') }} | {{ __('general.Setting') }}</div>
+        <div class="card-body">
+            <form method="POST" action="{{ route('setting.update', $setting->id) }}">
+                @csrf
+                @method('PUT')
+                <div class="mb-3">
+                    <label class="form-label" for="logoSite">{{ __('Logo') }}</label>
+                    <input type="text" class="form-control" name="logoSite" value="{{ __('general.Site_Logo_Info') }}" disabled>
+                </div>                            
+            </form>
+        </div>
+    </div>
 </div>

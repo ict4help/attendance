@@ -6,6 +6,11 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'App\\Console\\Commands\\CheckStockAlerts' => $baseDir . '/app/Console/Commands/CheckStockAlerts.php',
+    'App\\Console\\Commands\\CleanupUpdates' => $baseDir . '/app/Console/Commands/CleanupUpdates.php',
+    'App\\Console\\Commands\\RunArtisanCommands' => $baseDir . '/app/Console/Commands/RunArtisanCommands.php',
+    'App\\Helpers\\AppVersionHelper' => $baseDir . '/app/Helpers/AppVersionHelper.php',
+    'App\\Helpers\\LicenseHelper' => $baseDir . '/app/Helpers/LicenseHelper.php',
     'App\\Http\\Controllers\\AttendancesController' => $baseDir . '/app/Http/Controllers/AttendancesController.php',
     'App\\Http\\Controllers\\Auth\\AuthenticatedSessionController' => $baseDir . '/app/Http/Controllers/Auth/AuthenticatedSessionController.php',
     'App\\Http\\Controllers\\Auth\\ConfirmablePasswordController' => $baseDir . '/app/Http/Controllers/Auth/ConfirmablePasswordController.php',
@@ -39,6 +44,7 @@ return array(
     'App\\Models\\Leave' => $baseDir . '/app/Models/Leave.php',
     'App\\Models\\LeaveType' => $baseDir . '/app/Models/LeaveType.php',
     'App\\Models\\Setting' => $baseDir . '/app/Models/Setting.php',
+    'App\\Models\\Timezone' => $baseDir . '/app/Models/Timezone.php',
     'App\\Models\\User' => $baseDir . '/app/Models/User.php',
     'App\\Observers\\UserActionsObserver' => $baseDir . '/app/Observers/UserActionsObserver.php',
     'App\\Providers\\AppServiceProvider' => $baseDir . '/app/Providers/AppServiceProvider.php',

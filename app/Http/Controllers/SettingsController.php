@@ -4,7 +4,15 @@ namespace App\Http\Controllers;
 
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Artisan;
+use App\Helpers\AppVersionHelper;
+use App\Helpers\LicenseHelper;
+use ZipArchive;
 use App\Models\Setting;
+use App\Models\Timezone;
 use DB;
 use Auth;
 
@@ -53,24 +61,68 @@ class SettingsController extends Controller
     public function edit(string $id)
     {
         //
-        $settings = Setting::findOrFail($id);
+        $setting = Setting::findOrFail($id);
 
-        return view('settings.edit', compact('settings'));
+        $timezones = Timezone::all();
+        $appversion = Setting::value('appversion');
+
+        $updateLogFile = storage_path('logs/update.log');        
+
+        if (!file_exists($updateLogFile)) {
+            $updatelogs = ['N/A'];
+        } else {
+            // Read last 100 lines for performance
+            $updatelogs = array_reverse(array_filter(array_slice(file($updateLogFile), -100)));
+        }
+
+        $logFile = storage_path('logs/laravel.log');
+        $linesToShow = 100; // number of last lines to display
+
+        if (!File::exists($logFile)) {
+            $logs = 'No logs found.';
+        } else {
+            // Read all lines
+            $lines = file($logFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+
+            if (empty($lines)) {
+                $logs = 'No logs found.';
+            } else {
+                // Get the last $linesToShow lines
+                $lastLines = array_slice($lines, -$linesToShow);
+
+                // Reverse so latest lines are at the top
+                $lastLines = array_reverse($lastLines);
+
+                $logs = implode("\n", $lastLines);
+            }
+        }
+
+        return view('settings.edit', compact('setting', 'timezones', 'updatelogs', 'logs', 'appversion'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Setting $setting)
     {
         //
-        $request = Setting::findOrFail($id);
+        /*$request = Setting::findOrFail($id);
 
         $request->appname = Request::get('appname');
         $request->appstatus = Request::get('appstatus');        
         $request->updated_by = Auth::user()->id;
 
-        $request->save();
+        $request->save();*/
+
+        $data = $request::only(['appname', 'appstatus', 'license', 'licenseserverpath', 'imgheight', 'imgwidth', 'sitepath', 'cron_email', 'timezone', 'cronjobartisancommand', 'appversion']);
+
+        foreach ($data as $key => $value) {
+            if ($setting->$key != $value) {
+                $setting->$key = $value;
+            }
+        }
+
+        $setting->save();
 
         return redirect()->back()->with('success', __('general.Updated_Successfully'));
     }
@@ -92,5 +144,261 @@ class SettingsController extends Controller
         $setting->save();
 
         return back()->with('success', 'Maintenance mode updated successfully!');
+    }
+
+    public function licenseCheck()
+    {
+        $result = LicenseHelper::checkLicense();
+
+        $today = \Carbon\Carbon::today();
+        $endDate = isset($result['end_date']) ? \Carbon\Carbon::parse($result['end_date']) : null;
+
+        if ($endDate) {
+            $isExpired = $endDate->lt($today); // expired if endDate is before today
+            $diffInDays = $today->diffInDays($endDate);
+            $isExpiringSoon = !$isExpired && $endDate->gt($today) && $diffInDays <= 7;
+        } else {
+            // Handle missing end_date case here
+            $isExpired = false;
+            $isExpiringSoon = false;
+        }
+
+        if (!$result['valid']) {
+            \Log::debug('License is Invalid');
+            
+            return response()->json([
+                'status' => 'Inactive',
+                'message' => __('messages.license_invalid', [
+                    'status' => $result['status'] ?? 'Unknown',
+                    // 'message' => $result['message'] ?? 'License is not valid or expired.'
+                    'message' => $result['message'] ?? __('messages.license_invalid_default'),
+                    'expired' => null,
+                    'expiring_soon' => null,
+                ]),
+            ], 404);
+        }
+
+        return response()->json([
+            'status' => 'Active',
+            'license_key' => $result['license_key'] ?? null,
+            'message' => __('messages.license_active', ['license' => $result['license_key']]),
+            'end_date' => $result['end_date'] ?? null,
+            'expired' => $isExpired,
+            'expiring_soon' => $isExpiringSoon,
+        ]);
+    }
+
+    public function importUpdate(Request $request)
+    {
+        $license = LicenseHelper::checkLicense();
+        if (!$license['valid']) {
+            return back()->withErrors(['license' => '❌ License is not valid or inactive.']);
+        }
+
+        Request::validate([
+            'update_file' => 'required|file|mimes:zip|max:51200',
+        ]);
+
+        $zipFile = Request::file('update_file');
+        $zipPath = storage_path('app/updates/update.zip');
+        $extractPath = storage_path('app/updates/temp');
+        $backupPath = storage_path('app/updates/backup_' . date('Ymd_His') . '.zip');
+
+        try {
+            $currentVersion = AppVersionHelper::getAppVersion();
+
+            // Move uploaded zip to the storage path
+            // $zipFile->move(storage_path('app/updates'), 'update.zip');
+            $zipFile->move(dirname($zipPath), basename($zipPath));
+            $this->logUpdate("Update ZIP created $zipFile");
+
+            // BACKUP existing files that will be overwritten
+            $this->backupApp($backupPath, $zipPath);
+            $this->logUpdate("Backup created at $backupPath");
+
+            $zip = new ZipArchive;
+            if ($zip->open($zipPath) === TRUE) {
+
+                // Read version from version.txt
+                $versionInZip = $zip->getFromName('version.txt');
+                if (!$versionInZip) {
+                    throw new \Exception('version.txt missing from update package.');
+                }
+                $versionInZip = trim($versionInZip);
+
+                // Validate version format
+                if (!$this->validateVersionFormat($versionInZip)) {
+                    throw new \Exception("Invalid version format ($versionInZip). Expected format: x.y.z");
+                }
+
+                if (version_compare($versionInZip, $currentVersion, '<=')) {
+                    throw new \Exception("Update version ($versionInZip) is not newer than current version ($currentVersion).");
+                }
+
+                $zip->extractTo($extractPath);
+                $zip->close();
+            } else {
+                throw new \Exception('Failed to open the update ZIP file.');
+            }
+
+            \Illuminate\Support\Facades\File::copyDirectory($extractPath, base_path());
+
+            // Composer dump-autoload
+            exec('composer dump-autoload');
+
+            // Cleanup extracted files & update zip
+            \Illuminate\Support\Facades\File::deleteDirectory($extractPath);
+            \Illuminate\Support\Facades\File::delete($zipPath);
+
+            // Save new version in DB
+            $maxId = DB::table('settings')->max('id');
+            DB::table('settings')->where('id', $maxId)->update(
+                ['appversion' => $versionInZip]
+            );
+
+            $this->logUpdate("Update to version $versionInZip applied successfully.");
+
+            return back()->with('success', '✅ Update applied successfully.');
+
+        } catch (\Exception $e) {
+            $this->logUpdate("Update failed: " . $e->getMessage());
+
+            // Attempt rollback if backup exists
+            if (file_exists($backupPath)) {
+                try {
+                    $this->rollbackApp($backupPath, $currentVersion);
+                    $this->logUpdate("Rollback successful after failure.");
+                } catch (\Exception $rollbackEx) {
+                    $this->logUpdate("Rollback failed: " . $rollbackEx->getMessage());
+                    return back()->withErrors([
+                        'update_file' => '❌ Update failed AND rollback failed. Manual intervention required.',
+                    ]);
+                }
+            }
+
+            return back()->withErrors(['update_file' => '❌ Update failed: ' . $e->getMessage()]);
+        }
+    }
+
+    protected function backupApp(string $backupPath, string $updateZipPath)
+    {
+        $updateZip = new ZipArchive();
+
+        if ($updateZip->open($updateZipPath) !== true) {
+            throw new \Exception('Cannot open update ZIP.');
+        }
+
+        // Step 1: Collect all file paths from the update ZIP
+        $filesToBackup = [];
+        for ($i = 0; $i < $updateZip->numFiles; $i++) {
+            $zipEntry = $updateZip->getNameIndex($i);
+
+            // Skip directories
+            if (substr($zipEntry, -1) === '/') continue;
+
+            $filesToBackup[] = $zipEntry;
+        }
+
+        $updateZip->close();
+
+        // Step 2: Create backup ZIP
+        $zip = new ZipArchive();
+        if ($zip->open($backupPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            throw new \Exception('Cannot create backup ZIP.');
+        }
+
+        foreach ($filesToBackup as $relativePath) {
+            $fullPath = base_path($relativePath);
+
+            if (file_exists($fullPath)) {
+                $zip->addFile($fullPath, $relativePath);
+            }
+        }
+
+        $zip->close();
+    }
+
+    protected function rollbackApp(string $backupPath, string $versionToRestore)
+    {
+        $zip = new ZipArchive();
+        if ($zip->open($backupPath) === TRUE) {
+            $zip->extractTo(base_path());
+            $zip->close();
+
+            // Restore previous version in DB
+            $maxId = DB::table('settings')->max('id');
+            DB::table('settings')->where('id', $maxId)->update(
+                ['appversion' => $versionToRestore]
+            );
+
+        } else {
+            throw new \Exception('Cannot open backup ZIP for rollback.');
+        }
+    }
+
+    protected function validateVersionFormat(string $version): bool
+    {
+        return preg_match('/^\d+\.\d+\.\d+$/', $version) === 1;
+    }
+
+    protected function logUpdate(string $message)
+    {
+        $logFile = storage_path('logs/update.log');
+        $date = now()->toDateTimeString();
+        file_put_contents($logFile, "[$date] $message" . PHP_EOL, FILE_APPEND);
+    }
+
+    public function showUpdateLogs()
+    {
+        $logFile = storage_path('logs/update.log');
+
+        if (!file_exists($logFile)) {
+            $logs = ['No update logs found.'];
+        } else {
+            // Read last 100 lines for performance
+            $logs = array_reverse(array_filter(array_slice(file($logFile), -100)));
+        }
+
+        return view('settings.update-logs', compact('logs'));
+    }
+
+    public function runCleanup(Request $request)
+    {
+        Artisan::call('run:updatecleanup');
+        Artisan::call('run:artisancommands');
+
+        return back()->with('success', '✅ Cleanup completed successfully.');
+    }
+
+    public function downloadZip()
+    {
+        $version = \App\Helpers\AppVersionHelper::getRemoteVersion();
+        // dd($version);
+
+        if (!$version) {
+            abort(500, 'Could not determine remote version.');
+        }
+
+        $licenseServerPath = Setting::orderBy('id', 'desc')->value('licenseserverpath');
+        $licenseServerPath = rtrim($licenseServerPath, '/');
+
+        // This should point to the ZIP file, e.g., /updates/update_v1.2.3.zip
+        $zipUrl = $licenseServerPath . "/public/releases/attendance/update_attendance_{$version['latest_version']}.zip";
+
+        try {
+            $response = Http::timeout(15)->get($zipUrl);
+
+            if (!$response->successful()) {
+                abort(404, 'Update ZIP not found.');
+            }
+
+            $filename = "update_attendance_{$version['latest_version']}.zip";
+
+            return response($response->body(), 200)
+                ->header('Content-Type', 'application/zip')
+                ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        } catch (\Exception $e) {
+            abort(404, 'Failed to fetch update file.');
+        }
     }
 }

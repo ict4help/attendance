@@ -1,12 +1,11 @@
-<div class="card text-dark">
-	<div class="accordion-item">
-		<div class="card-header">
-			<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFavicon" aria-expanded="false" aria-controls="collapseFavicon">{{ __('general.Site_Favicon') }}</button>
-		</div>
-		<div id="collapseFavicon" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-			<div class="accordion-body">
-				<input type="text" class="form-control" name="logoSite" value="{{ __('general.Site_Favicon_Info') }}" disabled>
-			</div>
-		</div>
-	</div>
+<div id="site-favicon" class="settings-panel">
+    <div class="card">
+        <div class="card-header">{{ __('general.Site_Favicon') }} | {{ __('general.Setting') }}</div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label" for="siteFavicon">{{ __('Favicon') }}</label>
+                <input type="text" class="form-control" name="siteFavicon" value="{{ __('general.Site_Favicon_Info') }}" disabled>
+            </div>                            
+        </div>
+    </div>
 </div>

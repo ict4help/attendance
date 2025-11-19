@@ -560,6 +560,11 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
     );
 
     public static $classMap = array (
+        'App\\Console\\Commands\\CheckStockAlerts' => __DIR__ . '/../..' . '/app/Console/Commands/CheckStockAlerts.php',
+        'App\\Console\\Commands\\CleanupUpdates' => __DIR__ . '/../..' . '/app/Console/Commands/CleanupUpdates.php',
+        'App\\Console\\Commands\\RunArtisanCommands' => __DIR__ . '/../..' . '/app/Console/Commands/RunArtisanCommands.php',
+        'App\\Helpers\\AppVersionHelper' => __DIR__ . '/../..' . '/app/Helpers/AppVersionHelper.php',
+        'App\\Helpers\\LicenseHelper' => __DIR__ . '/../..' . '/app/Helpers/LicenseHelper.php',
         'App\\Http\\Controllers\\AttendancesController' => __DIR__ . '/../..' . '/app/Http/Controllers/AttendancesController.php',
         'App\\Http\\Controllers\\Auth\\AuthenticatedSessionController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/AuthenticatedSessionController.php',
         'App\\Http\\Controllers\\Auth\\ConfirmablePasswordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/ConfirmablePasswordController.php',
@@ -593,6 +598,7 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
         'App\\Models\\Leave' => __DIR__ . '/../..' . '/app/Models/Leave.php',
         'App\\Models\\LeaveType' => __DIR__ . '/../..' . '/app/Models/LeaveType.php',
         'App\\Models\\Setting' => __DIR__ . '/../..' . '/app/Models/Setting.php',
+        'App\\Models\\Timezone' => __DIR__ . '/../..' . '/app/Models/Timezone.php',
         'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
         'App\\Observers\\UserActionsObserver' => __DIR__ . '/../..' . '/app/Observers/UserActionsObserver.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
