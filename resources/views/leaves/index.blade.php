@@ -33,6 +33,7 @@ use Carbon\Carbon;
         <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start dt-select" style="width: 100%; font-size: 14px;">
             <thead>
                 <tr class="text-bg-secondary">
+                    <th>{{ __('general.ID') }}</th>
                     <th>{{ __('general.Employee') }}</th>
                     <th>{{ __('general.Leave_Type_Name') }}</th>
                     <th>{{ __('general.Leave_Status') }}</th>
@@ -60,6 +61,7 @@ use Carbon\Carbon;
                     @foreach ($leaves as $leave)
                     
                         <tr data-entry-id="{{ $leave->id }}">
+                            <td>{{ $leave->id }}</td>
                             <td>{!! $leave->leaveUserName['name'] ?? ''!!}</td>
                             <td>{!! $leave->leaveType['typename'] ?? ''!!}</td>
                             <td>{{ $leave->leavestatus }}</td>

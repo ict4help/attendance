@@ -38,7 +38,7 @@ return new class extends Migration
                 'licenseserverpath' => 'http://pms.allinsidemarket.eu',
                 'imgheight' => '50',
                 'imgwidth' => '180',
-                'sitepath' => 'https://allinsidemarket.eu',
+                'sitepath' => 'https://localhost.com',
                 'cron_email' => 'attendance@localhost.com',
                 'timezone' => 'UTC',
                 'cronjobartisancommand' => 'NO',
