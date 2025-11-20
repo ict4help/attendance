@@ -33,13 +33,11 @@
     <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
     <a href="{{ route('holiday.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
     
-    <p class="d-inline-flex mt-2">
-      <button class="btn btn-sm btn-outline-dark text-center" type="button" style="width: 10rem;" data-bs-toggle="collapse" data-bs-target="#collapseHolidaysEdit" aria-expanded="false" aria-controls="collapseHolidaysEdit">
-        <img src="{{route('uploadIcon.getIconDashboard', ['importance-20.png'])}}" class="start-0 px-2"></img>{{ __('general.Good_To_Know') }}
-      </button>
-    </p>
+    <button class="btn btn-sm btn-dark text-center" type="button" style="width: 10rem;" data-bs-toggle="collapse" data-bs-target="#collapseHolidaysEdit" aria-expanded="false" aria-controls="collapseHolidaysEdit">
+        <i class="bi bi-info-square start-0 px-2 fs-5"></i>{{ __('general.Good_To_Know') }}
+    </button>
     <div class="collapse" id="collapseHolidaysEdit">
-      <div class="card card-body">
+      <div class="card card-body text-dark">
         {{ __('general.Delete_Day_Work') }}
       </div>
     </div>

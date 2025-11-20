@@ -1,6 +1,6 @@
 <div id="site-logs" class="settings-panel">
     <div class="card">
-        <div class="card-header">{{ __('general.Application') }} | {{ __('general.Logs') }}</div>
+        <div class="card-header">{{ __('general.Logs') }} | {{ __('general.Setting') }}</div>
         <div class="card-body">
             <div class="mb-3">
                 <label class="form-label" for="logoSite">{{ __('Logs') }}</label>
