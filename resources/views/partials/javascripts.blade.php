@@ -62,12 +62,12 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 $('#example').DataTable();
 </script> -->
 
-<!-- <script>
+<script>
 $('.datepicker').datepicker({
     multidate: true,
     format: 'yyyy-mm-dd',
 });
-</script> -->
+</script>
 
 <script type="text/javascript">
     $(document).keypress(
