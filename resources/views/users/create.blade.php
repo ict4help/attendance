@@ -39,7 +39,7 @@
     <div class="col-md-2 mb-3">
       <div class="card shadow p-2 bg-body-tertiary rounded">
         <label class="input-group-text text-success" for="userPassword">{{ __('general.User_Password') }}</label>
-        <input type="password" name="password" id="userPassword" class="form-control" aria-label="userPassword" required="true">
+        <input type="password" name="password" minlength="6" maxlength="20" id="userPassword" class="form-control" aria-label="userPassword" required="true">
         @if($errors->has('password'))<p class="help-block">{{ $errors->first('password') }}</p>@endif
       </div>
     </div>

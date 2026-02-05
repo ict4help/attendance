@@ -28,7 +28,7 @@
 
         {{-- Offcanvas Sidebar (mobile only) --}}
         @auth
-        <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="offcanvasSidebar" aria-labelledby="offcanvasSidebarLabel" style="width: 15rem;">
+        <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="offcanvasSidebar" aria-labelledby="offcanvasSidebarLabel" style="width: 15rem; background: #3F4E5E;">
             <div class="offcanvas-header">
                 <!-- <h5 class="offcanvas-title" id="offcanvasSidebarLabel">{{ __('general.Menu') }}</h5> -->
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>

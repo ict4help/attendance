@@ -9,7 +9,7 @@
 @section('content')
 
 <div class="row">
-	<div class="col-2">
+	<div class="col-sm-3">
 		<div id="list-documentation" class="list-group">
 			@if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 			<a class="list-group-item list-group-item-action" href="#list-item-0">Introduction</a>
@@ -33,7 +33,7 @@
         	<a class="list-group-item list-group-item-action" href="#list-item-16">Developer Guide</a>
 		</div>
 	</div>
-	<div class="col-10">
+	<div class="col-sm-9">
 		<div data-bs-spy="scroll" data-bs-target="#list-documentation" data-bs-smooth-scroll="true" class="scrollspy-example scrollit" tabindex="0">
 			@if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 			<h4 id="list-item-0">Introduction</h4>
@@ -80,7 +80,7 @@
 			<h4 id="list-item-13">License</h4>
 			<ul>There are two types of licenses available:
 				<li><strong>Regular License:</strong></li>
-				<li>For software Updates used in a single end product where end user is charged for an yearly renewal.</li>
+				<li>For software Updates used in a single end product where end user is charged one timelife.</li>
 				<li><strong>Support License:</strong></li>
 				<li>For Updates & Support used in a single end product where end user is charged for an yearly renewal.</li>
 				<strong>
