@@ -16,10 +16,11 @@ use Carbon\Carbon;
                 <button class="btn btn-md btn-outline-warning text-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAttendance" aria-expanded="false" aria-controls="collapseAttendance">
                     <span><i class="bi bi-exclamation-circle-fill start-0 px-2 fs-6"></i></span>
                 </button>
+                <label class="form-control bg-transparent text-light text-center">{{ __('general.Attendance') }}</label>
                 <form enctype="multipart/form-data" method="GET" action="{{ route('attendance-main.index') }}" class="d-flex gap-1 m-0 ms-auto">
                     @csrf
-                    <input type="text" name="filteryear" id="filteryear" class="form-control text-center" placeholder="{{ __('general.Year') }} {{ date('Y') }}">
-                    <input type="text" name="filtermonth" id="filtermonth" class="form-control text-center" placeholder="{{ __('general.Month') }} {{ date('m') }}">
+                    <input type="text" name="filteryear" id="filteryear" class="form-control text-center" placeholder="{{ date('Y') }}" required>
+                    <input type="text" name="filtermonth" id="filtermonth" class="form-control text-center" placeholder="{{ date('m') }}">
                     <button class="btn btn-md btn-outline-warning" type="submit" style="width: auto;"><i class="bi bi-search"></i></button>
                 </form>
             </div>
@@ -49,7 +50,7 @@ use Carbon\Carbon;
 
                                 @foreach ($allLeaves as $userid => $userLeaves)
                                     @php
-                                        $user = $userLeaves->first()->leaveUserName;
+                                        $user = $userLeaves->first()->user;
                                         $userName = $user->name ?? 'Unknown';
 
                                         // Only leaves for this month

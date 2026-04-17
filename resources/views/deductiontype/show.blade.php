@@ -1,0 +1,81 @@
+@extends('layouts.app')
+
+@section('title', __('DeductionType | Create'))
+
+@section('content')
+
+@if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
+
+<form enctype="multipart/form-data" method="POST" action="{{ route('deductiontype.update', $deductiontype->id) }}">
+    @csrf
+    @method('PUT')
+        
+<div class="text-center text-light fs-4 mb-4">{{ __('general.DeductionType') }}</div><hr>
+    
+    <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+        <div class="row">
+
+            <div class="col-sm-12 mb-4">
+                <label class="form-label" for="deductionTypeName">{{ __('general.Name') }}</label>
+                <input type="text" name="name" value="{{ $deductiontype->name }}" id="deductionTypeName" class="form-control" aria-label="deductionTypeName" disabled placeholder="">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="input-group-text text-success" for="isTaxable">{{ __('general.IsTaxable') }}</label>
+                <select class="form-select" name="is_taxable" id="isTaxable" aria-label="isTaxable" disabled>
+                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
+                    @php
+                        $istaxables = ['YES', 'NO'];
+                    @endphp
+                    @foreach ($istaxables as $istaxable)
+                        <option value="{{ $istaxable }}" {{ $deductiontype->is_taxable === $istaxable ? 'selected' : '' }}>
+                            {{ __('general.' . $istaxable) }}
+                        </option>
+                    @endforeach            
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="input-group-text text-success" for="calcType">{{ __('general.CalcType') }}</label>
+                <select class="form-select" name="calc_type" id="calcType" aria-label="calcType" disabled>
+                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
+                    @php
+                        $calctypes = ['Fixed', 'Percentage'];
+                    @endphp
+                    @foreach ($calctypes as $calctype)
+                        <option value="{{ $calctype }}" {{ $deductiontype->calc_type === $calctype ? 'selected' : '' }}>
+                            {{ __('general.' . $calctype) }}
+                        </option>
+                    @endforeach            
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="input-group-text text-success" for="Status">{{ __('general.Status') }}</label>
+                <select class="form-select" name="status" id="Status" aria-label="Status" disabled>
+                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
+                    @php
+                        $status2 = ['Active', 'Inactive'];
+                    @endphp
+                    @foreach ($status2 as $status1)
+                        <option value="{{ $status1 }}" {{ $user->status === $status1 ? 'selected' : '' }}>
+                            {{ __('general.' . $status1) }}
+                        </option>
+                    @endforeach            
+                </select>
+            </div>
+
+            <div class="col-sm-12 mb-2">
+                <label class="input-group mb-1" for="deductionTypeNote">{{ __('general.Note') }}</label>
+                <textarea type="textarea" name="note" id="deductionTypeNote" rows="4" class="form-control" aria-label="deductionTypeNote" placeholder="150 char." disabled>{{ $deductiontype->note }}</textarea>
+            </div>
+        </div>
+            <a href="{{ route('deductiontype.index') }}" class="btn btn-sm btn-danger">{ __('general.Cancel') }}</a>
+    </div>
+
+@else
+    <div class="shadow p-2 mt-2 bg-body-secondary text-center rounded">
+    {{ __('Forbiden access') }}
+    </div>
+@endif
+@stop

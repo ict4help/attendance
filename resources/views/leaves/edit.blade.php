@@ -14,11 +14,11 @@ use Carbon\Carbon;
     </div>
 @else
 
+<div class="text-center text-light fs-4">{{ __('general.Leave_Edit') }}}</div><hr>
+
 <form enctype="multipart/form-data" method="POST" action="{{ route('leave.update', $leave->id) }}">
     @csrf
     @method('PUT')
-
-<div class="text-center text-light fs-4">{{ __('general.Leave_Edit') }}</div>
 
 <div class="col-lg-4 offset-md-4 shadow p-2 mt-2 bg-body-tertiary rounded">
 
@@ -26,7 +26,7 @@ use Carbon\Carbon;
         <div class="col-6">
             <div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
               <label class="input-group-text text-success" for="userId">{{ __('general.Employee') }}</label>
-              <input type="text" name="userid" id="userId" value="{!! $leave->leaveUserName['name'] ?? ''!!}" class="form-control" aria-label="userId" readonly="true">
+              <input type="text" name="userid" id="userId" value="{!! $leave->user['name'] ?? ''!!}" class="form-control" aria-label="userId" readonly="true">
             </div>
         </div>
 
@@ -49,14 +49,14 @@ use Carbon\Carbon;
         <div class="col-6">
             <div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
               <label class="input-group-text text-success" for="leaveDateFrom">{{ __('general.Leave_From') }}</label>
-              <input type="date" name="leavedatefrom" value="{{Carbon::parse($leave->leavedatefrom)->format('Y-m-d')}}" id="leaveDateFrom" class="form-control" aria-label="leaveDateFrom" value="{{ $leave->leavedatefrom }}" required="true">
+              <input type="date" name="leavedatefrom" value="{{Carbon::parse($leave->leavedatefrom)->format('Y-m-d')}}" id="leaveDateFrom" class="form-control" aria-label="leaveDateFrom" value="{{ $leave->leavedatefrom }}" required>
             </div>
         </div>
 
         <div class="col-6">
             <div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
               <label class="input-group-text text-success" for="leaveDateTo">{{ __('general.Leave_To') }}</label>
-              <input type="date" name="leavedateto" value="{{Carbon::parse($leave->leavedateto)->format('Y-m-d')}}" id="leaveDateTo" class="form-control" aria-label="leaveDateTo" value="{{ $leave->leavedateto }}" required="true">
+              <input type="date" name="leavedateto" value="{{Carbon::parse($leave->leavedateto)->format('Y-m-d')}}" id="leaveDateTo" class="form-control" aria-label="leaveDateTo" value="{{ $leave->leavedateto }}" required>
             </div>
         </div>
     </div>
@@ -65,7 +65,7 @@ use Carbon\Carbon;
         <div class="col-12">
             <div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
               <label class="input-group-text text-success" for="reason">{{ __('general.Leave_Reason') }}</label>
-              <input type="text" name="reason" id="reason" class="form-control" aria-label="reason" value="{{ $leave->reason }}" required="true">
+              <input type="text" name="reason" maxlength="45" id="reason" class="form-control" aria-label="reason" value="{{ $leave->reason }}" required placeholder="45 char.">
             </div>
         </div>
     </div>

@@ -41,6 +41,17 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
+        // Retrieve the user by email
+        $user = \App\Models\User::where('email', $this->input('email'))->first();
+
+        // Check if user exists and has an 'Enabled' status
+        if (!$user || $user->status !== 'Enabled') {
+            throw ValidationException::withMessages([
+                'email' => 'Your account is Disabled. Please contact support.',
+            ]);
+        }
+
+        // Attempt authentication
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 

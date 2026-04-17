@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
-            $table->string('depname', 45)->unique();
+            $table->string('name', 45)->unique();
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
@@ -24,17 +24,25 @@ return new class extends Migration
             array(
                 [
                 'id' => '1',
-                'depname' => 'ICT',
-                'created_by' => '5',
-                'updated_by' => '5',
+                'name' => 'ICT',
+                'created_by' => '2',
+                'updated_by' => '2',
                 'created_at' => Now(),
                 'updated_at' => Now(),
                 ],
                 [
                 'id' => '2',
-                'depname' => 'HR',
-                'created_by' => '5',
-                'updated_by' => '5',
+                'name' => 'HR',
+                'created_by' => '2',
+                'updated_by' => '2',
+                'created_at' => Now(),
+                'updated_at' => Now(),
+                ],
+                [
+                'id' => '3',
+                'name' => 'USER',
+                'created_by' => '2',
+                'updated_by' => '2',
                 'created_at' => Now(),
                 'updated_at' => Now(),
                 ],

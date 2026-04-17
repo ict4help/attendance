@@ -21,7 +21,7 @@ return [
     'Documentation' => 'Documentatie',
     'Good_To_Know' => 'Informatii!',
     'Good_To_Know_Text' => 'Un continut de substituent pentru componenta de restrangere. Acest panou este ascuns in mod implicit, dar este dezvaluit atunci cand utilizatorul activeaza declanșatorul relevant.',
-    'Good_To_Know_Text_Admin_HR' => 'Sunteti autentificat ca Admin/HR. Nu ar trebui sa utilizati acest cont pentru a înregistra Invoirile, ci sa utilizati un cont cu rol de Utilizator (User). Unele pagini au cate o iconita de Informare pentru mai mult ajutor.',
+    'Good_To_Know_Text_Admin' => 'Sunteti autentificat ca Admin. Nu ar trebui sa utilizati acest cont pentru a înregistra Invoirile, ci sa utilizati un cont cu rol de HR/User. Unele pagini au cate o iconita de Informare pentru mai mult ajutor.',
     'Good_To_Know_Text_Manager' => 'Sunteti autentificat ca Manager. Urmariti solicitarile de aprobare sau respingere ale acestora la meniul Cereri. Starea de aprobare (doar cele Aprobate) poate fi vazuta în meniul Prezenta. Unele pagini au cate o iconita de Informare pentru mai mult ajutor.',
     'Good_To_Know_Text_User' => 'Sunteti autentificat ca Utilizator (User). Faceti cereri folosind meniul Invoiri. Starea de aprobare (doar cele Aprobate) poate fi vazuta în meniul Prezenta. Unele pagini au cate o iconita de Informare pentru mai mult ajutor.',
 
@@ -37,7 +37,7 @@ return [
     'Submit' => 'Salveaza',
     'Update' => 'Actualizeaza',
     'Edit_Not_Allowed_Department' => 'Departamentele ICT si HR nu pot fi editate!',
-    'Cancel' => "Anulare",
+    'Cancel' => "Anuleaza",
     'Delete' => 'Sterge',
     'Delete_Confirm' => 'Sunteti sigur ca vreti sa stergeti?',
     'Delete_Not_Allowed_Admin' => 'Utilizatorul nu poate fi sters!',
@@ -68,8 +68,9 @@ return [
     'All' => 'Tot',
     'Count' => 'Nr.',
     'Days' => 'Zile',
-    'Forbiden_Page_Access_User' => 'Accesul interzis pe pagina. Contactati HR.',
+    'Forbiden_Page_Access_User' => 'Accesul interzis pe pagina. Contactati Admin.',
     'Forbiden_Page_Access_HR' => 'Userii cu Rolul de Admin sau HR nu pot Vedea, Crea or Modifica aceasta pagina.',
+    'Forbiden_Page_Edit' => 'Accesul interzis pe pagina. Inregistrarea nu a fost adaugata de tine.',
     'Saturdays_Sundays' => 'Sambetele si Duminicile...',
     'Password_Updated_Successfully' => 'Parola a fost modificata cu succes!',
     'Send_Password_Reset_Link' => "Trimite link-ul de resetare a parolei",
@@ -83,6 +84,22 @@ return [
     'Calendar' => "Calendar",
     'Chart' => "Chart",
     'ID' => "ID",
+    'Active' => "Activ",
+    'Inactive' => "Inactiv",
+    'Note' => "Nota",
+    'Notes' => "Note",
+    'Terms' => "Termeni",
+    'Type' => "Tipul",
+    'Number' => "Numar",
+    'Created_By' => "Creat de",
+    'Updated_By' => "Actializat de",
+    'Overview' => "Vizualizare",
+    'Other' => "Alte",
+    'Details' => "Detalii",
+    'Amount' => "Valoare",
+    'Date' => "Data",
+    'Forbiden_Action' => 'Actiune interzisa!',
+    'Value' => 'Valoare',
 
     //Registration and Login
     'One_Lower_Word_Only' => 'Numai un cuvant cu caractere mici',
@@ -92,7 +109,7 @@ return [
     'Selection' => "Selecteaza...",
     'Email' => "Email",
     'Password' => "Parola",
-    'User_Status' => "Stare",
+    'Status' => "Stare",
     'Remember_Me' => "Tine-ma minte",
     'Forgot_Your_Password' => "Ai uitat parola?",
     'Forgot_Your_Password_Text' => "Ati uitat parola? Nici o problema. Doar spuneti-ne adresa dvs. de e-mail si va vom trimite prin e-mail un link de resetare a parolei care va va permite sa alegeti una noua.",
@@ -119,7 +136,6 @@ return [
     'Current_Password' => "Parola actuala",
     'New_Password' => "Noua parola",
     'Confirm_Password' => "Confirma parola",
-    'User_Role' => "Rol",
     'Reset_Password' => "Reseteaza parola",
     'Allinside_Account_Deletion_Information' => "Informatii stergere cont",
     'Delete_Account' => "Sterge contul",
@@ -144,11 +160,11 @@ return [
     'User_Code' => "Cod angajat",
     'User_Email' => "Email",
     'User_Password' => "Parola",
-    'User_Role' => "Rol",
-    'User_Role_Admin' => "Rol",
+    'Role' => "Rol",
     'User_Satus' => "Stare",
     'User_HR_Description' => "Utilizatorii de Resurse Umane care se ocupa de aceasta aplicatie este de preferat sa aiba 2 conturi, unul ca angajat cu Rol de User și unul cu Rol de HR.",
-    'Update_Admin_HR_Denied' => "Utilizatorul nu poate fi editat!",
+    'Update_Admin_System_Denied' => "Utilizatorul nu poate fi editat!",
+    'Vacation' => 'Concediu',
 
     //Department
     'Department' => "Departament",
@@ -196,11 +212,12 @@ return [
     'Leave_Update_Denied' => "Invoirea este deja aprobata si nu mai poate fi editata!",
 
     //LeaveType
-    'LeaveType' => "Tipul invoirii",
-    'LeaveTypes' => "Tipurile invoirii",
+    'LeaveType' => "Invoire Tip",
+    'LeaveTypes' => "Invoire Tipuri",
     'LeaveType_View' => "Tipul invoirii | Vizualizare",
     'LeaveType_Create' => "Tipul invoirii | Creare",
     'LeaveType_Edit' => "Tipul invoirii | Editare",
+    'IsPaid' => "Este platit",
 
     //Attendance
     'Attendance' => "Prezenta",
@@ -272,5 +289,113 @@ return [
     'Update' => "Actualizare",
     'Updates' => "Actualizari",
     'Logs' => "Inregistrari",
+
+    //Company
+    'Company' => 'Companie',
+    'CAS' => 'CAS',
+    'CASS' => 'CASS',
+    'TAX' => 'IMPOZIT',
+    'VAT' => 'VAT',
+    'CUI' => 'CUI',
+    'CIF' => 'CIF',
+    'Phone_Number' => 'Telefon Nr.',
+    'City' => 'Oras',
+    'ZIP' => 'ZIP',
+    'County/Area' => 'Judet',
+    'Address' => 'Adresa',
+    'Bank_Name' => 'Banca Nume',
+    'Bank_Account' => 'Bank Cont',
+    'Website' => 'Website',
+    'Meal_Ticket' => 'Tichete de masa',
+
+    //Country
+    'Country' => 'Tara',
+    'Countries' => 'Tari',
+    'Code_Short' => 'Cod scurt',
+    'Code_Long' => 'Cod lung',
+    'Short_Name' => 'Nume scurt',
+    'Long_Name' => 'Nume lung',
+    'Code_CAEN' => 'Cod CAEN',
+    'Phone_Prefix' => 'Prefix telefon',
+    'URL_Suffix' => 'Sufix URL',
+
+    //Currency
+    'Currency' => 'Moneda',
+    'Currency_Symbol' => 'Moneda Symbol',
+    'Currency_Name' => 'Moneda Nume',
+
+    //Contract
+    'Contract' => 'Contract',
+    'Contracts' => 'Contracte',
+    'Salary' => 'Salariu',
+    'Pay_Per_Hour' => 'Plata pe ora',
+    'Overtime_Rate' => 'Rata orelor suplimentare',
+    'Fixed' => 'Determinat',
+    'Indefinite' => 'Nedeterminat',
+    'Start_Date' => 'Data inceput',
+    'End_Date' => 'Data terminat',  
+
+    //Payroll
+    'Payroll' => 'Salarizare',
+    'Generate' => 'Genereaza',
+    'Worked_Days' => 'Zile lucrate',
+    'Paid_Leave' => 'Invoiri platite',
+    'Unpaid_Leave' => 'Invoiri neplatite',
+    'Brut' => 'Brut',
+    'Total_Tax' => 'Total Taxe',
+    'Net' => 'Net',
+    'Payslip' => 'Fluturas',
+
+    //Other
+    'IsTaxable' => 'Taxabil',
+    'CalcType' => 'Tipul de calcul',
+    'Fixed' => 'Fix',
+    'Percentage' => 'Procent',
+
+    //Expense
+    'Expense' => 'Cheltuiala',
+    'Expenses' => 'Cheltuieli',
+    'Expenses_HR_Dep_Only' => 'Cheltuieli ale dep. HR',
+    'Expenses_No_Deductible' => 'Nu sunt deductibile. Nu apar in Status de Plata',
+
+    //Expense Type
+    'ExpenseType' => 'Cheltuiala Tip',
+    'ExpenseTypes' => 'Cheltuieli Tipuri',
+
+    //Benefit
+    'Benefit' => 'Beneficiu',
+    'Benefits' => 'Beneficii',
+
+    //Benefit Type
+    'BenefitType' => 'Beneficiu Tip',
+    'BenefitTypes' => 'Beneficiu Tipuri',
+    'BenefitType_Info' => 'Avantaje oferite de companie',
+    'BenefitType_Placeholder' => 'Abonament medical, Transport, Pensie privata',
+
+    //Deduction
+    'Deduction' => 'Deduction',
+    'Deductions' => 'Deductions',
+
+    //Deduction Type
+    'DeductionType' => 'Deduction Type',
+    'DeductionTypes' => 'Deduction Types',
+
+    //Earning
+    'Earning' => 'Castig',
+    'Earnings' => 'Castiguri',    
+
+    //Earning Type
+    'EarningType' => 'Castig Tip',
+    'EarningTypes' => 'Castig Tipuri',
+    'EarningType_Info' => 'Bani castigati direct de angajat',
+    'EarningType_Placeholder' => 'Bonusuri, Comisioane, Indemnizatii, Diurne...',
+
+    //Tax
+    'Tax' => 'Taxa',
+    'Taxes' => 'Taxe',
+
+    //Tax Type
+    'TaxType' => 'Taxa Tip',
+    'TaxTypes' => 'Taxa Tipuri',
 
 ];

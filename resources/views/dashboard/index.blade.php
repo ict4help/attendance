@@ -64,12 +64,15 @@
 
 @elseif (Auth::user()->roleid == 'User')    
 
-    <div class="row justify-content-center text-center">
-        <div class="col-6 d-flex flex-column">
+    <div class="row justify-content-center">
+        <div class="p-2 fs-4">
+            {{ __('general.Leaves_This_Month') }}
+        </div><hr>
+        <div class="col-md-6 mb-4">
             <div class="shadow mb-4 flex-grow-1" id="calendar"></div>
         </div>
-        <div class="col-6">
-            @include('dashboard.table_attendance')
+        <div class="col-md-6">
+                @include('dashboard.table_attendance')
         </div>            
     </div>
 
@@ -88,7 +91,7 @@
                 buttons: ['copy', 'csv', 'excel', 'print', 'pageLength']
             }
         },
-        pageLength: 10, // Set default number of records per page
+        pageLength: 20, // Set default number of records per page
         lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]], // Dropdown options
         scrollX: true,
         responsive: true,

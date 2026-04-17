@@ -17,7 +17,7 @@
             <!-- <x-input-label for="update_password_current_password" :value="__('general.Current_Password')" />
             <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" /> -->
             <label class="input-group-text text-success" for="update_password_current_password">{{ __('general.Current_Password') }}</label>
-            <input type="password" name="current_password" id="update_password_current_password" class="form-control" required="true">
+            <input type="password" name="current_password" id="update_password_current_password" class="form-control" required>
             <x-input-error :messages="$errors->update_password_current_password->get('current_password')" class="mt-2" />
         </div>
 
@@ -25,7 +25,7 @@
             <!-- <x-input-label for="update_password_password" :value="__('general.New_Password')" />
             <x-text-input id="update_password_password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" /> -->
             <label class="input-group-text text-success" for="update_password_password">{{ __('general.New_Password') }}</label>
-            <input type="password" name="password" id="update_password_password" class="form-control" aria-label="update_password_password" required="true">
+            <input type="password" name="password" id="update_password_password" class="form-control" aria-label="update_password_password" required placeholder="min. 6, max. 20">
             <x-input-error :messages="$errors->update_password_password->get('password')" class="mt-2" />
         </div>
 
@@ -33,7 +33,7 @@
             <!-- <x-input-label for="update_password_password_confirmation" :value="__('general.Confirm_Password')" />
             <x-text-input type="password" id="update_password_password_confirmation" name="password_confirmation" class="mt-1 block w-full" autocomplete="new-password" /> -->
             <label class="input-group-text text-success" for="update_password_password_confirmation">{{ __('general.Confirm_Password') }}</label>
-            <input type="password" name="password_confirmation" id="update_password_password_confirmation" class="form-control" aria-label="update_password_password_confirmation" required="true">
+            <input type="password" name="password_confirmation" id="update_password_password_confirmation" class="form-control" aria-label="update_password_password_confirmation" required>
             <x-input-error :messages="$errors->update_password_password_confirmation->get('password_confirmation')" class="mt-2" />
         </div>
 

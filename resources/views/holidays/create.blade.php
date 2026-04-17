@@ -9,7 +9,7 @@
 <form enctype="multipart/form-data" method="POST" action="{{ route('holiday.store') }}">
         @csrf
 
-<div class="text-center text-light fs-4">{{ __('general.Holiday_Create') }}</div>
+<div class="text-center text-light fs-4">{{ __('general.Holiday_Create') }}</div><hr>
 
 <div class="col-md-4 offset-md-4 shadow p-2 mt-2 bg-body-tertiary rounded">
 
@@ -17,14 +17,14 @@
         <div class="col-6">
             <div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
               <label class="input-group-text text-success" for="freeDay">{{ __('general.Holidays') }}</label>
-              <input type="text" name="freeday" id="freeDay" class="form-control datepicker" aria-label="freeDay" required="true" placeholder="{{ __('general.Saturdays_Sundays') }}">
+              <input type="text" name="freeday" id="freeDay" class="form-control datepicker" aria-label="freeDay" required placeholder="{{ __('general.Saturdays_Sundays') }}">
             </div>
         </div>
     
         <div class="col-6">
             <div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
               <label class="input-group-text text-success" for="workDay">{{ __('general.Working_Days') }}</label>
-              <input type="text" name="workday" id="workDay" class="form-control" aria-label="workDay" required="true" placeholder="20, 21, 22...">
+              <input type="text" name="workday" id="workDay" class="form-control" aria-label="workDay" required placeholder="20, 21, 22...">
             </div>
         </div>
     </div>

@@ -10,13 +10,25 @@
         @csrf
         @method('PUT')
 
-<div class="text-center text-light fs-4">{{ __('general.LeaveType_Create') }}</div>
+<div class="text-center text-light fs-4">{{ __('general.LeaveType_Create') }}</div><hr>
 
 <div class="col-lg-4 offset-md-4 shadow p-2 mt-2 bg-body-tertiary rounded">
 
-    <div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
-      <label class="input-group-text text-success" for="typeName">{{ __('general.LeaveType') }}</label>
-      <input type="text" name="typename" id="typeName" class="form-control" aria-label="typeName" value="{{ $leavetypes->typename }}" required="true">
+    <div class="col-sm-12 mb-4">
+        <label class="form-label" for="typeName">{{ __('general.Name') }}</label>
+        <input type="text" name="typename" id="typeName" class="form-control" aria-label="typeName" value="{{ $leavetypes->typename }}" required>
+    </div>
+
+    <div class="col-sm-12 mb-4">
+        <label class="form-label" for="isPaid">{{ __('general.IsPaid') }}</label>
+        <select class="form-select" name="ispaid" id="isPaid" aria-label="isPaid" required>
+            @php
+                $ispaids = ['YES', 'NO'];
+            @endphp
+            @foreach ($ispaids as $ispaid)
+                <option value="{{ $ispaid }}" {{ $leavetypes->ispaid === $ispaid ? 'selected' : '' }}>{{ __('general.' . $ispaid) }}</option>
+            @endforeach            
+        </select>
     </div>
 
     <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">

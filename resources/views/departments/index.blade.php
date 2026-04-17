@@ -20,8 +20,8 @@
             @foreach ($departments as $department)
                 <div class="card ms-3 mb-3 shadow p-2 bg-body-tertiary rounded">
                     <div class="input-group">
-                        <label class="input-group-text text-success" for="depName">{{ __('general.Department') }}</label>
-                        <input type="text" name="appname" id="depName" value="{{ $department->depname }}" class="form-control" aria-label="depName" disabled="true">
+                        <label class="input-group-text text-success" for="name">{{ __('general.Name') }}</label>
+                        <input type="text" name="appname" id="name" value="{{ $department->name }}" class="form-control" aria-label="name" disabled>
                     </div>
                     <div class="input-group p-1 mt-2">
                         <a href="{{ route('department.show',[$department->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></a>

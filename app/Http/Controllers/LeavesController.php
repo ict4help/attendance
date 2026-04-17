@@ -20,7 +20,7 @@ class LeavesController extends Controller
     public function index()
     {
         //
-        $count = DB::table('leaves')->count();
+        $count = Leave::count();
         //$leaves = Leave::orderBy('id', 'desc')->get();   
 
         $filterYear = Request::get('filteryear') ?: date('Y');
@@ -96,15 +96,6 @@ class LeavesController extends Controller
         $timenow = date(strtotime("yesterday"));
         //dd($timenow);
 
-        //we check the Leave to be on the same month - no Leave on different years or months
-        /*$checkyearfrom = date('Y', strtotime($request->leavedatefrom));
-        $checkyearto = date('Y', strtotime($request->leavedateto));
-        $checkyear = $checkyearto - $checkyearfrom;
-        $checkmonthfrom = date('m', strtotime($request->leavedatefrom));
-        $checkmonthto = date('m', strtotime($request->leavedateto));
-        $checkmonth = $checkmonthto - $checkmonthfrom;*/
-        //dd($checkyearfrom);
-
          // we check if the time selected is in the past
         if($leavedatefromnr < $timenow OR $leavedatetonr < $timenow OR $leavedatefromnr > $leavedatetonr) {
 
@@ -147,18 +138,25 @@ class LeavesController extends Controller
     {
         //
         $leave = Leave::findOrFail($id);
-        //dd($leaves->leavestatus);
+        // dd($leave);
 
-        if ($leave->leavestatus == 'Approved' OR $leave->leavestatus == 'Denied') {
+        if ($leave->created_by != auth()->id()) {
 
-            return redirect()->back()->with('error', __('general.Leave_Update_Denied'));
+            return redirect()->back()->with('error', __('general.Forbiden_Page_Edit'));
 
         }else{
 
-            $leaveuserids = User::orderBy('id', 'desc')->get();
-            $leavetypesids = LeaveType::orderBy('id', 'desc')->get();
+            if ($leave->leavestatus == 'Approved' OR $leave->leavestatus == 'Denied') {
 
-            return view('leaves.edit', compact('leave', 'leaveuserids', 'leavetypesids'));            
+                return redirect()->back()->with('error', __('general.Leave_Update_Denied'));
+
+            }else{
+
+                $leaveuserids = User::orderBy('id', 'desc')->get();
+                $leavetypesids = LeaveType::orderBy('id', 'desc')->get();
+
+                return view('leaves.edit', compact('leave', 'leaveuserids', 'leavetypesids'));            
+            }
         }
     }
 
@@ -299,12 +297,6 @@ class LeavesController extends Controller
         $filtermonth = Request::get('filtermonth');
 
         if(Auth::user()->roleid == 'Manager') {
-            /*if ($filteryear != null OR $filtermonth != null) {
-                $leaves = Leave::where('userdepid', Auth::user()->depid)->orderBy('id', 'desc')->whereYear('leavedatefrom', date($filteryear))->orWhereMonth('leavedatefrom', date($filtermonth))->orderBy('id', 'desc')->get();
-            }else{
-                $leaves = Leave::where('userdepid', Auth::user()->depid)->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('id', 'desc')->get();
-            }*/
-            //$leaves = Leave::where('userdepid', Auth::user()->depid)->whereYear('leavedatefrom', date('Y'))->whereMonth('leavedatefrom', date('m'))->orderBy('id', 'desc')->get();
 
             $leaves = Leave::where('userdepid', Auth::user()->depid)->orderBy('id', 'desc')->get();
 
@@ -327,7 +319,7 @@ class LeavesController extends Controller
         //
         $request = Leave::findOrFail($id);
         $leaves = Leave::orderBy('id', 'desc')->get();
-        //dd(Request::get('userstatus'));
+        //dd(Request::get('status'));
         $request->leavestatus = Request::get('leavestatus');
         $request->approvedby = Auth::user()->usercode;
         $request->approvedtime = Now();

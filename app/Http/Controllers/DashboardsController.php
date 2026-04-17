@@ -168,7 +168,7 @@ class DashboardsController extends Controller
                 '#FF9F40', // Orange
             ];
             return [
-                'title' => optional($leave->leaveUserName)->name . ' - ' . optional($leave->leaveType)->typename,
+                'title' => optional($leave->user)->name . ' - ' . optional($leave->leaveType)->typename,
                 // 'start' => $leave->leavedatefrom,
                 'start' => \Carbon\Carbon::parse($leave->leavedatefrom ?? $leave->leavedatefrom)->addDay()->toDateString(),
                 // 'end' => $leave->leavedateto,

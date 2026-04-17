@@ -20,6 +20,17 @@
 	
 @endif
 
+@if (session('erroroops'))
+    <script src="{{ url('public/quickadmin/js') }}/sweetalert2_11.js"></script>
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: "{!! session('erroroops') !!}"
+        });
+    </script>
+@endif
+
 @if(session('errorhigh'))
 	<div class="container alert alert-danger text-center"><br><br><br>
 		{{session('errorhigh')}}

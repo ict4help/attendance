@@ -21,7 +21,7 @@ return [
     'Documentation' => 'Documentation',
     'Good_To_Know' => 'Good to know!',
     'Good_To_Know_Text' => 'Some placeholder content for the collapse component. This panel is hidden by default but revealed when the user activates the relevant trigger.',
-    'Good_To_Know_Text_Admin_HR' => 'You are logged as Admin/HR. You should not use this account to record Leave, instead use an User Role account. Some pages have an information icon for more help.',
+    'Good_To_Know_Text_Admin' => 'You are logged as Admin. You should not use this account to record Leave, instead use an HR Role account. Some pages have an information icon for more help.',
     'Good_To_Know_Text_Manager' => 'You are logged as Manager. Keep an eye on Requests to Approve or Deny them. Some pages have an information icon for more help.',
     'Good_To_Know_Text_User' => 'You are logged as User. Make requests using Leave menu. The approval status (only Approved ones) can be seen under Attendance menu. Some pages have an information icon for more help.',
 
@@ -68,8 +68,9 @@ return [
     'All' => 'All',
     'Count' => 'Count',
     'Days' => 'Days',
-    'Forbiden_Page_Access_User' => 'Forbiden access on this page. Contact the HR.',
+    'Forbiden_Page_Access_User' => 'Forbiden access on this page. Contact Admin.',
     'Forbiden_Page_Access_HR' => 'The Users with Admin or HR Role cannot View, Create or Edit this page.',
+    'Forbiden_Page_Edit' => 'Forbiden access on this page. The record is not created by you.',
     'Saturdays_Sundays' => 'Saturdays and Sundays...',
     'Password_Updated_Successfully' => 'The Password was updated with success!',
     'Send_Password_Reset_Link' => "Send Password Reset Link",
@@ -83,6 +84,22 @@ return [
     'Calendar' => "Calendar",
     'Chart' => "Chart",
     'ID' => "ID",
+    'Active' => "Active",
+    'Inactive' => "Inactive",
+    'Note' => "Note",
+    'Notes' => "Notes",
+    'Terms' => "Terms",
+    'Type' => "Type",
+    'Number' => "Number",
+    'Created_By' => "Created By",
+    'Updated_By' => "Updated By",
+    'Overview' => "Overview",
+    'Other' => "Other",
+    'Details' => "Details",
+    'Amount' => "Amount",
+    'Date' => "Date",
+    'Forbiden_Action' => 'Forbiden Action',
+    'Value' => 'Value',
 
     //Registration and Login
     'One_Lower_Word_Only' => 'One lowercase word only',
@@ -92,7 +109,7 @@ return [
     'Selection' => "Pick a selection...",
     'Email' => "Email",
     'Password' => "Password",
-    'User_Status' => "Status",
+    'Status' => "Status",
     'Remember_Me' => "Remember Me",
     'Forgot_Your_Password' => "Forgot your password?",
     'Forgot_Your_Password_Text' => "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.",
@@ -120,7 +137,7 @@ return [
     'New_Password' => "New Password",
     'Confirm_Password' => "Confirm Password",
     'Confirm_Password_Match' => "Confirm Password",
-    'User_Role' => "Role",
+    'Role' => "Role",
     'Reset_Password' => "Reset Password",
     'Allinside_Account_Deletion_Information' => "Account Deletion Information",
     'Delete_Account' => "Delete Account",
@@ -145,10 +162,11 @@ return [
     'User_Code' => "User Code",
     'User_Email' => "Email",
     'User_Password' => "Password",
-    'User_Role' => "Role",
+    'Role' => "Role",
     'User_Satus' => "Status",
     'User_HR_Description' => "HR users who handle this Application should have 2 accounts, one as Employee with User Role and one with HR Role.",
-    'Update_Admin_HR_Denied' => "The user cannot be edited!",
+    'Update_Admin_System_Denied' => "The user cannot be edited!",
+    'Vacation' => 'Vacation',
 
     //Department
     'Department' => "Department",
@@ -201,6 +219,7 @@ return [
     'LeaveType_View' => "Leave Type | View",
     'LeaveType_Create' => "Leave Type | Create",
     'LeaveType_Edit' => "Leave Type | Edit",
+    'IsPaid' => "Is Paid",
 
     //Attendance
     'Attendance' => "Attendance",
@@ -265,5 +284,114 @@ return [
     'Update' => "Update",
     'Updates' => "Updates",
     'Logs' => "Logs",
+
+    //Company
+    'Company' => 'Company',
+    'CAS' => 'Social Security TAX',
+    'CASS' => 'Health Insurance TAX',
+    'TAX' => 'Income TAX',
+    'VAT' => 'VAT',
+    'CUI' => 'CUI',
+    'CIF' => 'CIF',
+    'Phone_Number' => 'Phone Number',
+    'City' => 'City',
+    'ZIP' => 'ZIP',
+    'County/Area' => 'County/Area',
+    'Address' => 'Address',
+    'Bank_Name' => 'Bank Name',
+    'Bank_Account' => 'Bank Account',
+    'Website' => 'Website',
+    'Meal_Ticket' => 'Meal Tickets',
+
+    //Country
+    'Country' => 'Country',
+    'Countries' => 'Countries',
+    'Code_Short' => 'Code Short',
+    'Code_Long' => 'Code Long',
+    'Short_Name' => 'Short Name',
+    'Long_Name' => 'Long Name',
+    'Code_CAEN' => 'Code CAEN',
+    'Phone_Prefix' => 'Phone Prefix',
+    'URL_Suffix' => 'URL Suffix',
+
+    //Currency
+    'Currency' => 'Currency',
+    'Currency_Symbol' => 'Currency Symbol',
+    'Currency_Name' => 'Currency Name',
+
+    //Contract
+    'Contract' => 'Contract',
+    'Contracts' => 'Contracts',
+    'Salary' => 'Salary',
+    'Pay_Per_Hour' => 'Pay Per Hour',
+    'Overtime_Rate' => 'Overtime Rate',
+    'Fixed' => 'Fixed',
+    'Indefinite' => 'Indefinite',
+    'Start_Date' => 'Start Date',
+    'End_Date' => 'End Date',
+
+    //Payroll
+    'Payroll' => 'Payroll',
+    'Generate' => 'Generate',
+    'Worked_Days' => 'Worked Days',
+    'Paid_Leave' => 'Paid Leave',
+    'Unpaid_Leave' => 'Unpaid Leave',
+    'Brut' => 'Brut',
+    'Total_Tax' => 'Total Taxes',
+    'Net' => 'Net',
+    'Payslip' => 'Payslip',
+
+    //Other
+    'IsTaxable' => 'Is Taxable',
+    'CalcType' => 'Calculation Type',
+    'Fixed' => 'Fixed',
+    'Percentage' => 'Percentage',
+
+    //Expense
+    'Expense' => 'Expense',
+    'Expenses' => 'Expenses',
+    'Expenses_HR_Dep_Only' => 'HR Dep Expenses Only',
+    'Expenses_No_Deductible' => 'Expenses No Deductible. Not Seen In Payroll',
+
+    //Expense Type
+    'ExpenseType' => 'Expense Type',
+    'ExpenseTypes' => 'Expense Types',
+
+    //Benefit
+    'Benefit' => 'Benefit',
+    'Benefits' => 'Benefits',
+
+    //Benefit Type
+    'BenefitType' => 'Benefit Type',
+    'BenefitTypes' => 'Benefit Types',
+    'BenefitType_Info' => 'Advantages offered by the Company',
+    'BenefitType_Placeholder' => 'Medical Subscription, Transportation, Private Pension...',
+
+    //Deduction
+    'Deduction' => 'Deduction',
+    'Deductions' => 'Deductions',
+
+    //Deduction Type
+    'DeductionType' => 'Deduction Type',
+    'DeductionTypes' => 'Deduction Types',
+
+    //Earning
+    'Earning' => 'Earning',
+    'Earnings' => 'Earnings',    
+    
+
+    //Earning Type
+    'EarningType' => 'Earning Type',
+    'EarningTypes' => 'Earning Types',
+    'EarningType_Info' => 'Money earned directly by the Employee',
+    'EarningType_Placeholder' => 'Bonuses, Commissions, Allowances, Daily Allowances...',
+
+    //Tax
+    'Tax' => 'Tax',
+    'Taxes' => 'Taxes',
+
+    //Tax Type
+    'TaxType' => 'Tax Type',
+    'TaxTypes' => 'Tax Types',
 
 ];

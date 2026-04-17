@@ -12,6 +12,7 @@
             <span><i class="bi bi-exclamation-circle-fill start-0 px-2 fs-6"></i></span>
             </button>
             <a href="{{ route('holiday.showAll') }}" class="btn btn-md btn-outline-warning">{{ __('general.All') }}</a>
+            <label class="form-control bg-transparent text-light text-center">{{ __('general.Holidays') }}</label>
             <form enctype="multipart/form-data" method="GET" action="{{ route('holiday.index') }}" class="d-flex gap-1 m-0 ms-auto" style="display: inline;">
             @csrf
                 <input type="text" name="filteryear" id="filteryear" class="form-control text-center" placeholder="{{ __('general.Example') }} {{ date('Y') }}">
@@ -28,7 +29,7 @@
             @foreach ($holidays as $holiday)
                 <div class="card mb-3 shadow p-2 bg-body-tertiary rounded ms-2" style="width: 10.5rem;">
                     <div class="input-group">
-                        <input type="text" name="freeday" id="freeDay" value="{{ $holiday->freeday }}" class="form-control" aria-label="freeDay" disabled="true"><span class="badge text-bg-secondary">{{ $holiday->workday }}</span>
+                        <input type="text" name="freeday" id="freeDay" value="{{ $holiday->freeday }}" class="form-control" aria-label="freeDay" disabled><span class="badge text-bg-secondary">{{ $holiday->workday }}</span>
                     </div>
                     @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
                     <div class="input-group mt-2 gap-2">

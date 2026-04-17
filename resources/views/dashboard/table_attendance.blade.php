@@ -4,14 +4,14 @@
     use App\Models\Leave;
 @endphp
 
-<div class="row p-2 text-center fs-4">
+<!-- <div class="row p-2 text-center fs-4">
     {{ __('general.Leaves_This_Month') }}
-</div><hr>
+</div><hr> -->
 
-<div class="card shadow mb-3 p-3">
-    <div class="input-group bg-secondary mb-3 p-1 rounded" style="height: 2rem;">
+<div class="card shadow text-dark mb-3 p-3">
+    <!-- <div class="input-group bg-secondary mb-3 p-1 rounded" style="height: 2rem;">
         <span class="badge p-1 fs-6">{{ __('general.Attendance') }} - {{ __('general.Leaves_This_Month') }}</span>
-    </div>
+    </div> -->
     <div class="p-3">
         <div class="table-responsive">
             <table id="exampleAttendance" class="table table-bordered table-hover table-condensed table-responsive {{ count($attendances) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%; font-size: 14px;">
@@ -31,7 +31,7 @@
                         @foreach ($attendances as $attendance)
                         
                             <tr data-entry-id="{{ $attendance->id }}">
-                                <td>{!! $attendance->leaveUserName['name'] ?? ''!!}</td>
+                                <td>{!! $attendance->user['name'] ?? ''!!}</td>
                                 <td>{{ $attendance->leavedatefrom }}</td>
                                 <td>{{ $attendance->leavedateto }}</td>
                                 <td>{{ $attendance->leavedayscount }}</td>

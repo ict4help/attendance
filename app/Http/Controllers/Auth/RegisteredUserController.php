@@ -40,12 +40,12 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'userstatus' => 'Disabled',
+            'status' => 'Disabled',
             'roleid' => 'User',
-            'depid' => '1',
+            'depid' => '3',
             'language' => 'en',
-            'created_by' => '5',
-            'updated_by' => '5',
+            'created_by' => '2',
+            'updated_by' => '2',
         ]);
 
         event(new Registered($user));

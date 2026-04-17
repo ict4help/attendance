@@ -16,12 +16,16 @@
                 <td>{{ $users->usercode }}</td></tr>
                 <tr><th>{{ __('general.User_Email') }}</th>
                 <td>{{ $users->email }}</td></tr>
-                <tr><th>{{ __('general.User_Role') }}</th>
-                <td>{{ $users->roleid }}</td></tr>
-                <tr><th>{{ __('general.User_Status') }}</th>
-                <td>{{ $users->userstatus }}</td></tr>
                 <tr><th>{{ __('general.Department') }}</th>
-                <td>{!! $users->userDepartment['depname'] ?? ''!!}</td>
+                <td>{!! $users->departments['name'] ?? ''!!}</td>
+                <tr><th>{{ __('general.Salary') }}</th>
+                <td>{{ $users->salary }}</td></tr>
+                <tr><th>{{ __('general.Vacation') }}</th>
+                <td>{{ $users->vacation }}</td></tr>
+                <tr><th>{{ __('general.Role') }}</th>
+                <td>{{ $users->roleid }}</td></tr>
+                <tr><th>{{ __('general.Status') }}</th>
+                <td>{{ __('general.' . $users->status) }}</td></tr>                
             </tr>
         </table>
 

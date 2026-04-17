@@ -32,12 +32,22 @@ class Leave extends Model
         'updated_at'    => 'datetime',
     ];
 
-    public function leaveUserName()
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
+    public function scopeDepartment($query)
+    {
+        return $query->where('userdepid', auth()->user()->depid);
+    }
+
+    public function user()
     {
         return $this->belongsTo(User::class, 'userid');
     }
 
-    public function leaveType()
+    public function type()
     {
         return $this->belongsTo(LeaveType::class, 'leavetypeid');
     }

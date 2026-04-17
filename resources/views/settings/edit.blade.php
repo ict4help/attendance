@@ -4,7 +4,7 @@
 
 <title>{{ __('general.Setting') }}</title>
 
-@if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
+@if(Auth::user()->roleid == 'Admin')
 
 <div class="fs-4">{{ __('general.Settings') }}</div><hr>
 
@@ -23,7 +23,7 @@
 						<div class="col-md-6 mb-4">
 		                	<div class="card text-start text-success p-2">
 			                    <label class="input-group mb-2" for="appName">{{ __('general.App_Name') }}</label>
-			                    <input type="text" name="appname" id="appName" value="{{ $setting->appname }}" class="form-control" aria-label="appName" required="true">
+			                    <input type="text" name="appname" id="appName" value="{{ $setting->appname }}" class="form-control" aria-label="appName" required>
 					        </div>
 					    </div>
 
@@ -32,7 +32,6 @@
 							    <label class="input-group mb-2 text-success" for="AppMaintenance">
 							        {{ __('general.App_Maintenance_Mode') }}
 							    </label>
-							    @if(Auth::user()->roleid == 'Admin')
 							    <select class="form-select" name="appstatus" id="AppMaintenance" required>
 			                        @php
 			                            $status1 = ['Enabled', 'Disabled'];
@@ -43,9 +42,6 @@
 			                            </option>
 			                        @endforeach            
 			                    </select>
-			                    @else
-			                    	<input type="text" name="appstatus" id="AppMaintenance" value="{{ $setting->appstatus }}" class="form-control" aria-label="AppMaintenance" readonly>
-			                    @endif
 				            </div>
 				        </div>
 				    </div>

@@ -14,6 +14,8 @@ use Carbon\Carbon;
     </div>
 @else
 
+<div class="text-center text-light fs-4">{{ __('general.Leave_Request') }}</div><hr>
+
 <div class="card shadow">
     <div class="card-header" style="background: #3F4E5E;">
         <div class="d-flex align-items-center gap-2 w-100">
@@ -35,6 +37,7 @@ use Carbon\Carbon;
                     <th>{{ __('general.ID') }}</th>
                     <th>{{__('general.Options') }}</th>
                     <th>{{ __('general.Leave_User_Name') }}</th>
+                    <th>{{ __('general.LeaveType') }}</th>
                     <th>{{ __('general.Leave_From') }}</th>
                     <th>{{ __('general.Leave_To') }}</th>
                     <th>{{ __('general.Total') }} {{ __('general.Days') }}</th>
@@ -48,7 +51,13 @@ use Carbon\Carbon;
                     @foreach ($leaves as $leave)
                     
                         <tr data-entry-id="{{ $leave->id }}">
-                            <td>{{ $leave->id }}</td>
+                            @if($leave->leavestatus == 'Pending')
+                                <td class="bg-warning">{{ $leave->id }}</td>
+                            @elseif($leave->leavestatus == 'Denied')
+                                <td class="bg-danger">{{ $leave->id }}</td>
+                            @else
+                                <td>{{ $leave->id }}</td>                                
+                            @endif
                             <td>
                             <form enctype="multipart/form-data" id="{{ $leave->id }}" method="POST" action="{{ route('leave.leaveRequestApproval', $leave->id) }}" style="display: inline;">
                             @csrf
@@ -71,7 +80,8 @@ use Carbon\Carbon;
                                 });
                             </script>
                             </td>
-                            <td>{!! $leave->leaveUserName['name'] ?? ''!!}</td>
+                            <td>{!! $leave->user['name'] ?? ''!!}</td>
+                            <td>{!! $leave->type['typename'] ?? ''!!}</td>
                             <td>{{ $leave->leavedatefrom }}</td>
                             <td>{{ $leave->leavedateto }}</td>
                             @php

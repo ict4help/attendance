@@ -40,6 +40,7 @@ class LeaveTypesController extends Controller
         $request = new LeaveType;
 
         $request->typename = Request::get('typename');
+        $request->ispaid = Request::get('ispaid');
         $request->created_by = Auth::user()->id;
         $request->updated_by = Auth::user()->id;
 
@@ -79,6 +80,7 @@ class LeaveTypesController extends Controller
         $request = LeaveType::findOrFail($id);
 
         $request->typename = Request::get('typename');
+        $request->ispaid = Request::get('ispaid');
         $request->created_by = Auth::user()->id;
         $request->updated_by = Auth::user()->id;
 

@@ -40,7 +40,7 @@ class DepartmentsController extends Controller
         //
         $request = new Department;
 
-        $request->depname = Request::get('depname');
+        $request->name = Request::get('name');
         $request->created_by = Auth::user()->id;
         $request->updated_by = Auth::user()->id;
 
@@ -68,7 +68,7 @@ class DepartmentsController extends Controller
         //
         $departments = Department::findOrFail($id);
 
-        if ($departments->depname == 'ICT' OR $departments->depname == 'HR') {
+        if ($departments->name == 'ICT' OR $departments->name == 'HR') {
 
             return redirect()->back()->with('error', __('general.Edit_Not_Allowed_Department'));
 
@@ -87,7 +87,7 @@ class DepartmentsController extends Controller
         //
         $request = Department::findOrFail($id);
 
-        $request->depname = Request::get('depname');
+        $request->name = Request::get('name');
         $request->created_by = Auth::user()->id;
         $request->updated_by = Auth::user()->id;
 
@@ -104,7 +104,7 @@ class DepartmentsController extends Controller
         //
         $department = Department::findOrFail($id);
 
-        if ($department->depname == 'ICT' OR $department->depname == 'HR') {
+        if ($department->name == 'ICT' OR $department->name == 'HR' OR $department->name == 'USER') {
             return redirect()->back()->with('error', __('general.Delete_Not_Allowed_Department'));
 
         }else{

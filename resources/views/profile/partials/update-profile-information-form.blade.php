@@ -21,19 +21,19 @@
             <!-- <x-input-label for="name" :value="__('general.Name')" />
             <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" /> -->
             <label class="input-group-text text-success" for="userName">{{ __('general.Name') }}</label>
-            <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" class="form-control" aria-label="userName" disabled="true">
+            <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" class="form-control" aria-label="userName" disabled>
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
 
         <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
             <label class="input-group-text text-success" for="depID">{{ __('general.Department') }}</label>
-            <input type="text" name="depid" id="depID" value="{{ old('depid', $user->userDepartment['depname']) }}" class="form-control" aria-label="depID" disabled="true">
+            <input type="text" name="depid" id="depID" value="{{ old('depid', $user->departments['name']) }}" class="form-control" aria-label="depID" disabled>
             <x-input-error :messages="$errors->userCode->get('depid')" class="mt-2" />
         </div>
 
         <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
             <label class="input-group-text text-success" for="roleId">{{ __('general.User_Code') }}</label>
-            <input type="text" name="usercode" id="userCode" value="{{ old('usercode', $user->usercode) }}" class="form-control" aria-label="userCode" disabled="true">
+            <input type="text" name="usercode" id="userCode" value="{{ old('usercode', $user->usercode) }}" class="form-control" aria-label="userCode" disabled>
             <x-input-error :messages="$errors->userCode->get('roleid')" class="mt-2" />
         </div>
 
@@ -41,7 +41,7 @@
             <!-- <x-input-label for="email" :value="__('general.Email')" />
             <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" /> -->
             <label class="input-group-text text-success" for="userEmail">{{ __('general.Email') }}</label>
-            <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" class="form-control" aria-label="userEmail" disabled="true">
+            <input type="text" name="email" id="email" value="{{ old('email', $user->email) }}" class="form-control" aria-label="userEmail" disabled>
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
@@ -64,17 +64,17 @@
         </div>
 
         <!-- <div>
-            <x-input-label for="userstatus" :value="__('general.User_Status')" />
-            <x-text-input id="userstatus" class="block mt-1 w-full" type="text" name="userstatus" :value="old('userstatus', $user->userstatus)" disabled="true" required autofocus autocomplete="userstatus" />
-            <x-input-error :messages="$errors->get('userstatus')" class="mt-2" />
+            <x-input-label for="status" :value="__('general.Status')" />
+            <x-text-input id="status" class="block mt-1 w-full" type="text" name="status" :value="old('status', $user->status)" disabled required autofocus autocomplete="status" />
+            <x-input-error :messages="$errors->get('status')" class="mt-2" />
         </div> -->
 
         <div class="input-group mb-3 shadow p-2 bg-body-tertiary rounded">
-            <label class="input-group-text text-success" for="userStatus">{{ __('general.User_Status') }}</label>
-            <input type="text" name="userstatus" id="userstatus" value="{{ old('userstatus', $user->userstatus) }}" class="form-control" aria-label="userStatus" disabled="true">
+            <label class="input-group-text text-success" for="status">{{ __('general.Status') }}</label>
+            <input type="text" name="status" id="status" value="{{ old('status', $user->status) }}" class="form-control" aria-label="status" disabled>
 
-            <label class="input-group-text text-success" for="roleId">{{ __('general.User_Role') }}</label>
-            <input type="text" name="roleid" id="roleid" value="{{ old('roleid', $user->roleid) }}" class="form-control" aria-label="roleId" disabled="true">
+            <label class="input-group-text text-success" for="roleId">{{ __('general.Role') }}</label>
+            <input type="text" name="roleid" id="roleid" value="{{ old('roleid', $user->roleid) }}" class="form-control" aria-label="roleId" disabled>
             <x-input-error :messages="$errors->roleId->get('roleid')" class="mt-2" />
         </div>        
 

@@ -10,5 +10,5 @@ class LeaveType extends Model
     use HasFactory;
 
     protected $table = 'leave_types';
-    protected $fillable = ['typename', 'created_by', 'updated_by'];
+    protected $fillable = ['typename', 'ispaid', 'created_by', 'updated_by'];
 }

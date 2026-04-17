@@ -4,8 +4,6 @@
 
 <title>{{ __('general.LeaveType_View') }}</title>
 
-@if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
-
 <div class="card shadow">
     <div class="card-header" style="background: #3F4E5E;">
         <div class="d-flex align-items-center gap-2 w-100">
@@ -20,8 +18,12 @@
             @foreach ($leavetypes as $leavetype)
                 <div class="card ms-3 mb-3 shadow p-2 bg-body-tertiary rounded">
                     <div class="input-group">
-                        <label class="input-group-text text-success" for="typeName">{{ __('general.LeaveType') }}</label>
-                        <input type="text" name="typename" id="typeName" value="{{ $leavetype->typename }}" class="form-control" aria-label="typeName" disabled="true">
+                        <label class="input-group-text text-success" for="typeName">{{ __('general.Name') }}</label>
+                        <input type="text" name="typename" id="typeName" value="{{ $leavetype->typename }}" class="form-control" aria-label="typeName" disabled>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-group-text text-success" for="isPaid">{{ __('general.IsPaid') }}</label>
+                        <input type="text" name="ispaid" id="isPaid" value="{{ __('general.' . $leavetype->ispaid) }}" class="form-control" aria-label="isPaid" disabled>
                     </div>
                     <div class="input-group p-1 mt-2">
                         <a href="{{ route('leavetype.show',[$leavetype->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></a>
@@ -38,12 +40,6 @@
         @endif
     </div>
 </div>
-
-@else
-    <div class="badge bg-dark col-md-12" style="height: 2rem;">
-      <h6>{{ __('general.Forbiden_Page_Access_User') }}</h6>
-    </div>
-@endif
 
 @stop
 

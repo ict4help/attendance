@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 use App\Models\User;
+use App\Models\Department;
 use App\Models\Leave;
 use DB;
 use Auth;
@@ -19,7 +20,7 @@ class UsersController extends Controller
     public function index()
     {
         //
-        $count = DB::table('users')->count();
+        $count = User::count();
         $users = User::orderBy('id', 'desc')->get();
 
         return view('users.index', compact('count', 'users'));
@@ -31,8 +32,8 @@ class UsersController extends Controller
     public function create()
     {
         //
-        $departments = DB::table('departments')->orderBy('id', 'desc')->get();
-        //$relations = [ 'departments' => DB::table('departments')->pluck('depname', 'id')->prepend('Please select', ''), ];
+        $departments = Department::where('id', '!=', 1)->orderBy('id', 'desc')->get();
+        //$relations = [ 'departments' => DB::table('departments')->pluck('name', 'id')->prepend('Please select', ''), ];
 
         return view('users.create', compact('departments'));
     }
@@ -51,6 +52,8 @@ class UsersController extends Controller
                 'password' => ['required', Password::default()],
                 'roleid' => 'required',
                 'depid' => 'required',
+                'salary' => 'required',
+                'vacation' => 'vacation',
             ]
         );
 
@@ -61,7 +64,7 @@ class UsersController extends Controller
         $request->email = Request::get('email');
         $request->password = Request::get('password');
         $request->roleid = Request::get('roleid');
-        $request->userstatus = Request::get('userstatus');
+        $request->status = Request::get('status');
         $request->depid = Request::get('depid');
         $request->created_by = Auth::user()->id;
         $request->updated_by = Auth::user()->id;
@@ -90,14 +93,14 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        if (($user->name == 'Admin' AND $user->roleid == 'Admin') OR ($user->name == 'HR' AND $user->roleid == 'HR') OR ($user->name == 'Manager' AND $user->roleid == 'Manager') OR ($user->name == 'User' AND $user->roleid == 'User') OR ($user->name == 'System' AND $user->roleid == 'User')) {
+        if (($user->name == 'Admin' AND $user->roleid == 'Admin') OR ($user->name == 'System' AND $user->email == 'system@admin.com')) {
 
-            return redirect()->back()->with('error', __('general.Update_Admin_HR_Denied'));
+            return redirect()->back()->with('error', __('general.Update_Admin_System_Denied'));
 
         }else{
 
-            $departments = DB::table('departments')->orderBy('id', 'desc')->get();
-            //$relations = [ 'departments' => DB::table('departments')->pluck('depname', 'id')->prepend('Please select', ''), ];
+            $departments = Department::where('id', '!=', 1)->orderBy('id', 'desc')->get();
+            //$relations = [ 'departments' => DB::table('departments')->pluck('name', 'id')->prepend('Please select', ''), ];
 
             return view('users.edit', compact('user', 'departments'));
         }
@@ -110,20 +113,37 @@ class UsersController extends Controller
     {
         //
         $request = User::findOrFail($id);
+        $passwordcheck = Request::get('password');
 
-        $request->usercode = Request::get('usercode');
-        $request->name = Request::get('name');
-        $request->email = Request::get('email');
-        $request->password = Request::get('password');
-        $request->roleid = Request::get('roleid');
-        $request->userstatus = Request::get('userstatus');
-        $request->depid = Request::get('depid');
-        $request->created_by = Auth::user()->id;
-        $request->updated_by = Auth::user()->id;
+        if ($passwordcheck) {
+            $request->usercode = Request::get('usercode');
+            $request->name = Request::get('name');
+            $request->email = Request::get('email');
+            $request->password = Request::get('password');
+            $request->roleid = Request::get('roleid');
+            $request->status = Request::get('status');
+            $request->depid = Request::get('depid');
+            $request->salary = Request::get('salary');
+            $request->vacation = Request::get('vacation');
+            $request->created_by = Auth::user()->id;
+            $request->updated_by = Auth::user()->id;
 
-        //dd($request->userstatus);
+            $request->save();
+        }else{
+            $request->usercode = Request::get('usercode');
+            $request->name = Request::get('name');
+            $request->email = Request::get('email');
+            // $request->password = Request::get('password');
+            $request->roleid = Request::get('roleid');
+            $request->status = Request::get('status');
+            $request->depid = Request::get('depid');
+            $request->salary = Request::get('salary');
+            $request->vacation = Request::get('vacation');
+            $request->created_by = Auth::user()->id;
+            $request->updated_by = Auth::user()->id;
 
-        $request->save();
+            $request->save();
+        }
  
         return redirect()->route('user.index')->with('success', __('general.Updated_Successfully'));
     }
@@ -136,7 +156,7 @@ class UsersController extends Controller
         //
         $user = User::findOrFail($id);
 
-        if (($user->name == 'Admin' AND $user->roleid == 'Admin') OR ($user->name == 'HR' AND $user->roleid == 'HR') OR ($user->name == 'Manager' AND $user->roleid == 'Manager') OR ($user->name == 'User' AND $user->roleid == 'User') OR ($user->name == 'System' AND $user->roleid == 'User')) {
+        if (($user->name == 'Admin' AND $user->roleid == 'Admin') OR ($user->name == 'System' AND $user->email == 'system@admin.com')) {
             return redirect()->back()->with('error', __('general.Delete_Not_Allowed_Admin'));
 
         }else{

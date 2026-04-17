@@ -17,10 +17,11 @@ use Carbon\Carbon;
                 <span><i class="bi bi-exclamation-circle-fill start-0 px-2 fs-6"></i></span>
             </button>
             <a href="{{ route('leave.leaveAll') }}" class="btn btn-md btn-outline-warning">{{ __('general.All') }}</a>
+            <label class="form-control bg-transparent text-light text-center">{{ __('general.Leaves') }}</label>
             <form enctype="multipart/form-data" method="GET" action="{{ route('leave.index') }}" class="d-flex gap-1 m-0 ms-auto" style="display: inline;">
                 @csrf
-                <input type="text" name="filteryear" id="filteryear" class="form-control text-center" placeholder="{{ __('general.Example') }} {{ date('Y') }}">
-                <input type="text" name="filtermonth" id="filtermonth" class="form-control text-center" placeholder="{{ __('general.Example') }} {{ date('m') }}">
+                <input type="text" name="filteryear" id="filteryear" class="form-control text-center" placeholder="{{ date('Y') }}" required>
+                <input type="text" name="filtermonth" id="filtermonth" class="form-control text-center" placeholder="{{ date('m') }}">
                 <button class="btn btn-md btn-outline-warning" type="submit" style="width: auto;"><i class="bi bi-search"></i></button>
             </form>
         </div>
@@ -52,19 +53,19 @@ use Carbon\Carbon;
                             $leaves = Leave::whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
                         }
                         elseif(Auth::user()->roleid == 'Manager') {
-                            $leaves = Leave::where('userdepid', Auth::user()->depid)->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
+                            $leaves = Leave::department()->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
                         }
                         else {
-                            $leaves = Leave::where('userid', Auth::user()->id)->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
+                            $leaves = Leave::mine()->whereYear('leavedatefrom', $filterYear)->whereMonth('leavedateto', $filterMonth)->orderBy('id', 'desc')->get();
                         }
                     @endphp
                     @foreach ($leaves as $leave)
                     
                         <tr data-entry-id="{{ $leave->id }}">
                             <td>{{ $leave->id }}</td>
-                            <td>{!! $leave->leaveUserName['name'] ?? ''!!}</td>
-                            <td>{!! $leave->leaveType['typename'] ?? ''!!}</td>
-                            <td>{{ $leave->leavestatus }}</td>
+                            <td>{!! $leave->user['name'] ?? ''!!}</td>
+                            <td>{!! $leave->type['typename'] ?? ''!!}</td>
+                            <td>{{ __('general.' .$leave->leavestatus) }}</td>
                             <td>{{ \Illuminate\Support\Str::limit($leave->reason, 30) }}</td>
                             <td>{{ $leave->leavedatefrom }}</td>
                             <td>{{ $leave->leavedateto }}</td>

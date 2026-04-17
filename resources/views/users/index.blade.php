@@ -2,7 +2,7 @@
 
 @section('content')
 
-<title>{{ __('general.Users_View') }}</title>
+@section('title', __('general.User'))
 
 @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
@@ -30,8 +30,11 @@
                     <th>{{ __('general.User_Code') }}</th>
                     <th>{{ __('general.Department') }}</th>
                     <th>{{ __('general.User_Email') }}</th>
-                    <th>{{ __('general.User_Role') }}</th>
-                    <th>{{ __('general.User_Satus') }}</th>
+                    <th>{{ __('general.Role') }}</th>
+                    <th>{{ __('general.Status') }}</th>
+                    <th>{{ __('general.Salary') }}</th>
+                    <th>{{ __('general.Created_By') }}</th>
+                    <th>{{ __('general.Updated_By') }}</th>
                     <th>{{__('general.Options') }}</th>
                 </tr>
             </thead>
@@ -44,10 +47,13 @@
                             <td>{!! $user->id !!}</td>
                             <td>{!! $user->name !!}</td>
                             <td>{!! $user->usercode !!}</td>
-                            <td>{!! $user->userDepartment['depname'] ?? '' !!}</td>
+                            <td>{!! $user->departments['name'] ?? '' !!}</td>
                             <td>{!! $user->email !!}</td>
                             <td>{!! $user->roleid !!}</td>
-                            <td>{!! $user->userstatus !!}</td>
+                            <td>{!! $user->status !!}</td>
+                            <td>{!! $user->salary !!}</td>
+                            <td>{!! $user->name !!}</td>
+                            <td>{!! $user->name !!}</td>
                             <td>
                                 <a href="{{ route('user.show',[$user->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.View') }}"><i class="bi bi-binoculars"></i></a>
                                 <a href="{{ route('user.edit',[$user->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Edit') }}"><i class="bi bi-pencil-square"></i></a>

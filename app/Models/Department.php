@@ -10,6 +10,6 @@ class Department extends Model
     use HasFactory;
 
     protected $table = 'departments';
-    protected $fillable = ['depname', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'created_by', 'updated_by'];
 
 }

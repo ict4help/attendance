@@ -22,7 +22,7 @@
         {{-- Left Sidebar (desktop only) --}}
         @auth
         <div class="sidebar shadow border-end fixed-top d-none d-lg-block" style="width: 15rem; height: 100vh; overflow-y: auto; background: #3F4E5E;">
-            @include('partials.sidebarleft')
+            @include('layouts.sidebarleft')
         </div>
         @endauth
 
@@ -34,7 +34,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
             </div>
             <div class="offcanvas-body p-0">
-                @include('partials.sidebarleft')
+                @include('layouts.sidebarleft')
             </div>
         </div>
         @endauth
@@ -56,7 +56,7 @@
                     </div>
                 @endif
 
-                @include('partials.navigations') {{-- navbar with toggle button inside --}}
+                @include('layouts.navigations') {{-- navbar with toggle button inside --}}
             </div>
             <div class="p-3">
                 @include('partials.messagess')
