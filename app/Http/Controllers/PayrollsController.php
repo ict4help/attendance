@@ -8,6 +8,7 @@ use App\Services\PayrollService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\User;
 use App\Models\Payroll;
+use App\Models\PayrollSnapshot;
 use Carbon\Carbon;
 use Auth;
 
@@ -22,11 +23,9 @@ class PayrollsController extends Controller
         $year = $request->get('year', now()->year);
         $month = $request->get('month', now()->month);
 
-        $users = User::all();
+        $payrolls = Payroll::where('year', $year)->where('month', $month)->get()->keyBy('emp_code');
 
-        $payrolls = Payroll::where('year', $year)->where('month', $month)->get()->keyBy('emp_id');
-
-        return view('payroll.index', compact('users', 'payrolls', 'year', 'month'));
+        return view('payroll.index', compact('payrolls', 'year', 'month'));
     }
 
     /**
@@ -87,7 +86,9 @@ class PayrollsController extends Controller
         $year = $request->input('year', now()->year);
         $month = $request->input('month', now()->month);
 
-        $users = User::with('contract')->get();
+        // $users = User::with('contract')->get();
+        $users = User::with('contract')->whereHas('contract')->get(); //Better
+        // dd($users);
 
         foreach ($users as $user) {
 
@@ -106,32 +107,115 @@ class PayrollsController extends Controller
             // =========================
             Payroll::updateOrCreate(
                 [
-                    'emp_id' => $user->id,
+                    'emp_code' => $data['emp_code'] ?? 0,
                     'year' => $year,
                     'month' => $month,
                 ],
                 [
+                    // =========================
                     // WORK TIME
-                    'workedhours' => $data['worked_days'] * 8,
-                    'overtime' => 0,
+                    // =========================                    
+                    'workeddays' => ($data['worked_days'] ?? 0),                
+                    'workedhours' => ($data['worked_hours'] ?? 0),
 
+                    // =========================
+                    // OVERTIME
+                    // =========================                
+                    'overtime' => $data['overtime_pay'] ?? 0,
+                    'overtimehours' => $data['overtime_hours'] ?? 0,
+                    'overtimebreakdown' => json_encode($data['overtimes'] ?? []),
+                    'overtimepay' => $data['overtime_pay'] ?? 0,
+
+                    // =========================
+                    // Fidelity
+                    // ========================= 
+                    'bonusfidelity' => $data['bonus_fidelity'] ?? 0,
+
+                    // =========================
+                    // Transport
+                    // ========================= 
+                    'bonustransport' => $data['bonus_transport'] ?? 0,
+
+                    // =========================
                     // LEAVES
-                    'paidleavedays' => $data['paid_leave_days'],
-                    'unpaidleavedays' => $data['unpaid_leave_days'],
+                    // =========================
+                    'paidleavedays' => $data['paid_leave_days'] ?? 0,
+                    'unpaidleavedays' => $data['unpaid_leave_days'] ?? 0,
 
-                    // BENEFITS (optional audit storage)
-                    'mealticketsnet' => $data['meal_tickets_net'] ?? 0,
+                    // =========================
+                    // VACATION
+                    // =========================
+                    'vacationdays' => $data['vacation_days'] ?? 0,
+                    'vacationpay' => $data['vacation_pay'] ?? 0,
 
+                    // =========================
+                    // BENEFITS
+                    // =========================
+                    'benefittotal' => $data['benefit_total'] ?? 0,
+                    'mealticket' => $data['meal_tickets_gross'] ?? 0,
+                    'giftticket' => $data['gift_tickets'] ?? 0,
+
+                    // =========================
+                    // DEDUCTION
+                    // =========================
+                    'underxyear' => $data['deduction_underx_year'] ?? 0,
+                    'personcare' => $data['deduction_person_care'] ?? 0,
+                    'childstudy' => $data['deduction_child_study'] ?? 0,                
+                    'deductiongross' => $data['deduction_gross'] ?? 0,
+
+                    // =========================
+                    // ADVANCE SALARY
+                    // =========================                
+                    'advancesalary' => $data['advance_salary'] ?? 0,
+
+                    // =========================
                     // SALARY
-                    'brut' => $data['gross'],
-                    'net' => $data['net'],
+                    // =========================
+                    'basesalary' => ($data['base_salary'] ?? 0),
+                    'salworkedhoursawarded' => ($data['sal_worked_hours_awarded'] ?? 0),
+                    'salworkedhours' => ($data['sal_worked_hours'] ?? 0),
+                    'salgross' => ($data['sal_gross'] ?? 0),
+                    'totalgross' => $data['total_gross'] ?? 0,       
+                    'netincome' => $data['net_income'] ?? 0,
+                    'taxableincome' => $data['taxable_income'] ?? 0,
+                    'netsalary' => $data['net_salary'] ?? 0,
+                    'remainsalary' => $data['remain_salary'] ?? 0,
 
-                    // TAX (recalculat simplu, safe fallback)
-                    'tax' => $data['gross'] - $data['net'],                    
+                    // =========================
+                    // TAX
+                    // =========================
+                    'cas' => $data['cas'] ?? 0,
+                    'cass' => $data['cass'] ?? 0,
+                    'tax' => $data['tax'] ?? 0,
 
+                    // =========================
                     // AUDIT
+                    // =========================
                     'created_by' => auth()->id() ?? 1,
                     'updated_by' => auth()->id() ?? 1,
+                ]
+            );
+
+            // =========================
+            // 2. SAVE PAYROLL SNAPSHOOT
+            // =========================
+            PayrollSnapshot::updateOrCreate(
+                [
+                    'emp_code' => $user->usercode,
+                    'year' => $year,
+                    'month' => $month,
+
+                    // =========================
+                    // CONTRACT
+                    // ========================= 
+                    'contract_id' => $data['contract_id'] ?? 0,
+                    'contract_annex_id' => $data['contract_annex_id'] ?? 0,
+                ],
+                [
+                    'snapshot_data' => json_encode($data),
+                    'generated_at' => now(),
+                    'created_by' => auth()->id(),
+                    'updated_by' => auth()->id(),                    
                 ]
             );
         }

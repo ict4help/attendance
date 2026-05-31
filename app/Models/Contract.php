@@ -10,11 +10,8 @@ class Contract extends Model
     protected $table = 'contracts';
 
     protected $fillable = [
-        'emp_id',
-        'base_salary',
-        'currency',
-        'pay_per_hour',
-        'overtime_rate',
+        'emp_code',
+        'contract_number',             
         'contract_type',
         'start_date',
         'end_date',
@@ -24,13 +21,23 @@ class Contract extends Model
         'updated_by',
     ];
 
+    public function annexes()
+    {
+        return $this->hasMany(ContractAnnex::class);
+    } 
+
     public function employee()
     {
-        return $this->belongsTo(User::class, 'emp_id');
+        return $this->belongsTo(User::class, 'emp_code', 'usercode');
+    }    
+
+    public function createdUser()
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function currencyName()
+    public function updatedUser()
     {
-        return $this->belongsTo(Currency::class, 'currency');
+        return $this->belongsTo(User::class, 'updated_by');
     }
 }

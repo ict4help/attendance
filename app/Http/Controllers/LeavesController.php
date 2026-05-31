@@ -60,38 +60,39 @@ class LeavesController extends Controller
     public function store(Request $request)
     {
         //
-        $request = new Leave;
+        $leave = new Leave;
 
-        $userid = Auth::user()->id;
+        $empcode = Auth::user()->id;
 
-        $request->userid = $userid;
-        $request->userdepid = Auth::user()->depid;
-        $request->leavestatus = 'Pending';
-        $request->leavetypeid = Request::get('leavetypeid');
-        $request->leavedatefrom = Request::get('leavedatefrom') .' ' . '00:00:00';
-        $request->leavedatefromnr = strtotime($request->leavedatefrom);
-        $request->leavedateto = Request::get('leavedateto') .' ' . '23:59:59';
-        $request->leavedatetonr = strtotime($request->leavedateto);
-        $request->reason = Request::get('reason');
-        $request->created_by = Auth::user()->id;
-        $request->updated_by = Auth::user()->id;
+        $leave->emp_code = $empcode;
+        $leave->userdepid = Auth::user()->depid;
+        $leave->leavestatus = 'Pending';
+        $leave->leavetypeid = Request::get('leavetypeid');
+        $leave->leavedatefrom = Request::get('leavedatefrom') .' ' . '00:00:00';
+        $leave->leavedatefromnr = strtotime($leave->leavedatefrom);
+        $leave->leavedateto = Request::get('leavedateto') .' ' . '23:59:59';
+        $leave->leavedatetonr = strtotime($leave->leavedateto);
+        $leave->reason = Request::get('reason');
+        $leave->created_by = Auth::user()->id;
+        $leave->updated_by = Auth::user()->id;
 
         //we count how many holidays are between the time from Start to End
-        $holidays = Holiday::whereYear('freeday', date('Y', strtotime($request->leavedatefrom)))->whereMonth('freeday', date('m', strtotime($request->leavedatefrom)))->whereDay('freeday', '>', date('d',strtotime($request->leavedatefrom)))->whereDay('freeday', '<', date('d',strtotime($request->leavedateto)))->count();
+        $holidays = Holiday::whereYear('freeday', date('Y', strtotime($leave->leavedatefrom)))->whereMonth('freeday', date('m', strtotime($leave->leavedatefrom)))->whereDay('freeday', '>', date('d',strtotime($leave->leavedatefrom)))->whereDay('freeday', '<', date('d',strtotime($leave->leavedateto)))->count();
         //dd($holidays);
 
-        $leavedayscountfrom = Carbon::parse($request->leavedatefrom);
-        $leavedateto = Carbon::parse($request->leavedateto)->addSecond(); //return 1.9946254855 - so we add 1 second to round it
+        $leavedayscountfrom = Carbon::parse($leave->leavedatefrom);
+        $leavedateto = Carbon::parse($leave->leavedateto)->addSecond(); //return 1.9946254855 - so we add 1 second to round it
         $leavedayscount1 = $leavedayscountfrom->diffInDays($leavedateto);
-        $request->leavedayscount = $leavedayscount1 - $holidays;
-        // dd($request->leavedayscount);
+        $leave->leavedayscount = $leavedayscount1 - $holidays;
+        // dd($leave->leavedayscount);
 
-        $leavedatefromnr = strtotime($request->leavedatefrom);
-        $leavedatetonr = strtotime($request->leavedateto);
+        $leavedatefromnr = strtotime($leave->leavedatefrom);
+        $leavedatetonr = strtotime($leave->leavedateto);
         //dd($leavedatefromnr);
 
-        $leave_time_exist = Leave::where('userid', $userid)->where('leavedatetonr', '>',  $leavedatefromnr)->where('leavedatefromnr', '<',  $leavedatetonr)->value('id');
-        //dd($leave_time_exist);
+        // we get the id of the user's record where time is between leavedatetonr and leavedatefromnr
+        $leave_time_exist = Leave::where('emp_code', $empcode)->where('leavedatetonr', '>',  $leavedatefromnr)->where('leavedatefromnr', '<',  $leavedatetonr)->value('id');
+        // dd($leavedatefromnr);
 
         $timenow = date(strtotime("yesterday"));
         //dd($timenow);
@@ -113,7 +114,7 @@ class LeavesController extends Controller
 
             }else{
 
-                $request->save();
+                $leave->save();
 
                 return redirect()->route('leave.index')->with('success', __('general.Created_Successfully'));
             } 
@@ -168,89 +169,56 @@ class LeavesController extends Controller
         //
         $leave = Leave::findOrFail($id);
 
-        // This syntax work too using in_array()
-        // if (in_array($leave->leavestatus, ['Approved', 'Denied'])) {
-        if ($leave->leavetypeid == Request::get('leavetypeid') OR $leave->reason == Request::get('reason')) {
-            
-            $userid = Auth::user()->id;
-            $leave->userid = $userid;
-            $leave->userdepid = Auth::user()->depid;
-            $leave->leavestatus = 'Pending';
-            $leave->leavetypeid = Request::get('leavetypeid');
-            $leave->reason = Request::get('reason');
-            $request->created_by = Auth::user()->id;
-            $request->updated_by = Auth::user()->id;
+        $empcode = Auth::user()->usercode;
 
-            $leave->save();
+        $leave->userdepid = Auth::user()->depid;
+        $leave->leavestatus = 'Pending';
+        $leave->leavetypeid = Request::get('leavetypeid');
+        $leave->leavedatefrom = Request::get('leavedatefrom') .' ' . '00:00:00';
+        $leave->leavedatefromnr = strtotime($leave->leavedatefrom);
+        $leave->leavedateto = Request::get('leavedateto') .' ' . '23:59:59';
+        $leave->leavedatetonr = strtotime($leave->leavedateto);
+        $leave->reason = Request::get('reason');
+        $request->updated_by = Auth::user()->id;
+
+        $leavedatefromnr = strtotime($leave->leavedatefrom);
+        $leavedatetonr = strtotime($leave->leavedateto);
+        //dd($leavedatefromnr);
+
+        //we count how many holidays are between the time from Start to End
+        $holidays = Holiday::whereYear('freeday', date('Y', strtotime($leave->leavedatefrom)))->whereMonth('freeday', date('m', strtotime($leave->leavedatefrom)))->whereDay('freeday', '>', date('d',strtotime($leave->leavedatefrom)))->whereDay('freeday', '<', date('d',strtotime($leave->leavedateto)))->count();
+        //dd($holidays);
+
+        $leavedayscountfrom = Carbon::parse($leave->leavedatefrom);
+        $leavedateto = Carbon::parse($leave->leavedateto)->addSecond(); //return 1.9946254855 - so we add 1 second to round it
+        $leavedayscount1 = $leavedayscountfrom->diffInDays($leavedateto);
+        $leave->leavedayscount = $leavedayscount1 - $holidays;
+        //dd($leave->leavedayscount);
+
+        // we get the id of the OTHER (except the records we already edit) record where time is between leavedatetonr and leavedatefromnr
+        $leave_time_exist = Leave::where('id', '!=', $id)->where('userid', $userid)->where('leavedatetonr', '>',  $leavedatefromnr)->where('leavedatefromnr', '<',  $leavedatetonr)->value('id');
+        //dd($leave_time_exist);
+
+        $timenow = date(strtotime("yesterday"));
+
+        // we check if the time selected is in the past
+        if($leavedatefromnr < $timenow OR $leavedatetonr < $timenow OR $leavedatefromnr > $leavedatetonr) {
+
+            return back()->with('error', __('general.Leave_Time_Past'));
+
+        }else{
+
+            // we check if the time of the leave is already booked
+            if($leave_time_exist) {
+                return back()->with('error', __('general.Leave_Time_Booked'));
+
+            }else{
+
+                $leave->save();
 
                 return redirect()->route('leave.index')->with('success', __('general.Created_Successfully'));
-
-        } else {
-
-            $userid = Auth::user()->id;
-
-            $leave->userid = $userid;
-            $leave->userdepid = Auth::user()->depid;
-            $leave->leavestatus = Request::get('leavestatus');
-            $leave->leavetypeid = Request::get('leavetypeid');
-            $leave->leavedatefrom = Request::get('leavedatefrom');
-            $leave->leavedateto = Request::get('leavedateto');
-            $leave->reason = Request::get('reason');
-            $request->created_by = Auth::user()->id;
-            $request->updated_by = Auth::user()->id;
-
-            $leavedatefromnr = strtotime($leave->leavedatefrom);
-            $leavedatetonr = strtotime($leave->leavedateto);
-            //dd($leavedatefromnr);
-
-            //we count how many holidays are between the time from Start to End
-            $holidays = Holiday::whereYear('freeday', date('Y', strtotime($leave->leavedatefrom)))->whereMonth('freeday', date('m', strtotime($leave->leavedatefrom)))->whereDay('freeday', '>', date('d',strtotime($leave->leavedatefrom)))->whereDay('freeday', '<', date('d',strtotime($leave->leavedateto)))->count();
-            //dd($holidays);
-
-            $leavedayscountfrom = Carbon::parse($leave->leavedatefrom);
-            $leavedateto = Carbon::parse($leave->leavedateto)->addSecond(); //return 1.9946254855 - so we add 1 second to round it
-            $leavedayscount1 = $leavedayscountfrom->diffInDays($leavedateto);
-            $leave->leavedayscount = $leavedayscount1 - $holidays;
-            //dd($leave->leavedayscount);
-
-            $leave_time_exist = Leave::where('userid', $userid)->where('leavedatetonr', '>',  $leavedatefromnr)->where('leavedatefromnr', '<',  $leavedatetonr)->value('id');
-            //dd($leave_time_exist);
-
-            $timenow = date(strtotime("yesterday"));
-            //dd($timenow);
-
-            //we check the Leave to be on the same month - no Leave on different months
-            /*$checkyearfrom = date('Y', strtotime($leave->leavedatefrom));
-            $checkyearto = date('Y', strtotime($leave->leavedateto));
-            $checkyear = $checkyearto - $checkyearfrom;
-            $checkmonthfrom = date('m', strtotime($leave->leavedatefrom));
-            $checkmonthto = date('m', strtotime($leave->leavedateto));
-            $checkmonth = $checkmonthto - $checkmonthfrom;*/
-            //dd($checkyearfrom);
-
-            if($leavedatefromnr < $timenow OR $leavedatetonr < $timenow OR $leavedatefromnr > $leavedatetonr) { // we check if the time selected is in the past
-
-                return back()->with('error', __('general.Leave_Time_Past'));
-
-            }/*elseif($checkyear != 0 OR $checkmonth != 0){
-
-                return back()->with('error', __('general.Leave_Different_Year_Month'));
-            }*/
-            else{
-
-                if($leave_time_exist) { // we check if the time of the leave is already booked
-                    return back()->with('error', __('general.Leave_Time_Booked'));
-
-                }else{
-
-                    $leave->save();
-
-                    return redirect()->route('leave.index')->with('success', __('general.Created_Successfully'));
-                } 
-            }
+            } 
         }
- 
-        return redirect()->route('leave.index')->with('success', __('general.Updated_Successfully'));
     }
 
     /**

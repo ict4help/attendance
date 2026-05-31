@@ -20,10 +20,15 @@
             <thead>
                 <tr class="text-bg-secondary">
                     <th>{{ __('general.ID') }}</th>
-                    <th>{{ __('general.Employee') }}</th>
-                    <th>{{ __('general.DeductionType') }}</th>
+                    <th>{{ __('general.Date') }}</th>                    
+                    <th>{{ __('general.Name') }}</th>
+                    <th>{{ __('general.Code') }}</th>
+                    <th>{{ __('general.IsCAS') }}</th>
+                    <th>{{ __('general.IsCASS') }}</th>
+                    <th>{{ __('general.IsTaxable') }}</th>
                     <th>{{ __('general.Amount') }}</th>
-                    <th>{{ __('general.Date') }}</th>
+                    <th>{{ __('general.CalcType') }}</th>
+                    <th>{{ __('general.Status') }}</th>
                     <th>{{ __('general.Created_By') }}</th>
                     <th>{{ __('general.Updated_By') }}</th>
                     <th>{{__('general.Options') }}</th>
@@ -36,10 +41,39 @@
                     
                         <tr data-entry-id="{{ $deduction->id }}">
                             <td>{{ $deduction->id }}</td>
-                            <td>{!! $deduction->user['name'] ?? '' !!}</td>
-                            <td>{!! $deduction->type['name'] ?? '' !!}</td>
-                            <td>{{ $deduction->amount }}</td>
                             <td>{{ $deduction->deduction_date }}</td>
+                            <td>{{ $deduction->name }}</td>
+                            <td>{{ $deduction->deduction_code }}</td>
+                            @if($deduction->is_cas == 'YES')
+                            <td>🟢</td>
+                            @elseif($deduction->is_cas == 'NO')
+                            <td>🔴</td>
+                            @else
+                            <td></td>
+                            @endif
+                            @if($deduction->is_cass == 'YES')
+                            <td>🟢</td>
+                            @elseif($deduction->is_cass == 'NO')
+                            <td>🔴</td>
+                            @else
+                            <td></td>
+                            @endif
+                            @if($deduction->is_taxable == 'YES')
+                            <td>🟢</td>
+                            @elseif($deduction->is_taxable == 'NO')
+                            <td>🔴</td>
+                            @else
+                            <td></td>
+                            @endif
+                            <td>{{ $deduction->amount }}</td>
+                            <td>{{ $deduction->calc_type }}</td>                            
+                            @if($deduction->status == 'Active')
+                            <td>🟢</td>
+                            @elseif($deduction->status == 'Inactive')
+                            <td>🔴</td>
+                            @else
+                            <td></td>
+                            @endif
                             <td>{!! $deduction->createdUser['name'] ?? ''!!}</td>
                             <td>{!! $deduction->updatedUser['name'] ?? ''!!}</td>
                             <td>

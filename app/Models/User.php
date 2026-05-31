@@ -28,6 +28,10 @@ class User extends Authenticatable
         'status',
         'depid',
         'salary',
+        'vacation',
+        'birthday',
+        'pers_care',
+        'child_study',
         'language',
         'created_by',
         'updated_by',
@@ -59,9 +63,36 @@ class User extends Authenticatable
     //If you ever need to bypass it use one of the hereunder scopes in MCV:
     // User::withoutGlobalScope(ExcludeAdminScope::class)->get();
     // User::withoutGlobalScopes()->get();
-    protected static function booted()
+    // Here we canot use it here since block the Admin login even we use withoutGlobalScopes() in LoginRequest
+    //So, we should use one by one the above Scopes in MCV
+    /*protected static function booted()
     {
         static::addGlobalScope(new ExcludeAdminScope);
+    }*/
+
+    public function isAdmin()
+    {
+        return $this->roleid === 'Admin';
+    }
+
+    public function isHR()
+    {
+        return $this->roleid === 'HR';
+    }
+
+    public function isManager()
+    {
+        return $this->roleid === 'Manager';
+    }
+
+    public function isUser()
+    {
+        return $this->roleid === 'USER';
+    }
+
+    public function scopeNotAdminSystem($query)
+    {
+        return $query->whereNotIn('usercode', ['0001', '0002']);
     }
 
     public function scopeMyDepartment($query)
@@ -76,17 +107,26 @@ class User extends Authenticatable
 
     public function contract()
     {
-        return $this->hasMany(Contract::class, 'emp_id');
+        return $this->hasMany(Contract::class, 'emp_code');
     }
 
     public function activeContract()
     {
-        return $this->hasOne(Contract::class, 'emp_id')
-            ->where('status', 'Active');
+        return $this->hasOne(Contract::class, 'emp_code')->where('status', 'Active');
     }
 
     public function expenses()
     {
         return $this->hasMany(Expense::class);
+    }
+
+    public function createdUser()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updatedUser()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
     }
 }

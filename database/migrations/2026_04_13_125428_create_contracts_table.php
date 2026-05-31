@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('contracts', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('emp_id');
+            $table->string('emp_code', 10);
 
             // contract number
             $table->string('contract_number');
@@ -24,16 +24,6 @@ return new class extends Migration
             // contract period
             $table->string('start_date');
             $table->string('end_date')->nullable();
-
-            // salary
-            $table->decimal('base_salary', 10, 2); // brut
-            $table->unsignedInteger('currency');
-
-            // working rules
-            $table->unsignedInteger('pay_per_hour');
-
-            // overtime rules (optional)
-            $table->decimal('overtime_rate', 5, 2);            
 
             // status
             $table->string('status', 8);

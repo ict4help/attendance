@@ -1,7 +1,7 @@
 {{-- Header bar (always visible) --}}
 <div class="text-left p-3" style="background: #3F4E5E;">
     <a href="{{ url('/') }}">
-        <h4 style="margin-left: 0.5rem;"><shadow_text>@include('settings.variable')</shadow_text></h4>
+        <h4 style="margin-left: 0.5rem;"><shadow_text>{{$appName}}</shadow_text></h4>
     </a>
 </div>
 

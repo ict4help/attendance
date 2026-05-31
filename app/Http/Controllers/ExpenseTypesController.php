@@ -44,6 +44,7 @@ class ExpenseTypesController extends Controller
         $expensetype->name = $request->input('name');
         $expensetype->note = $request->input('note');
         $expensetype->created_by = Auth::user()->id;
+        $expensetype->updated_by = Auth::user()->id;
 
         $expensetype ->save();
 

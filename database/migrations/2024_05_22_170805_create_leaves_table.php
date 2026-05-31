@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('leaves', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('userid');
+            $table->string('emp_code', 10);
             $table->unsignedInteger('userdepid');
             $table->unsignedInteger('leavetypeid');
             $table->string('leavestatus', 10);
             $table->string('leavedatefrom', 20);
-            $table->string('leavedatefromnr', 20);
+            $table->unsignedInteger('leavedatefromnr');
             $table->string('leavedateto', 20);
-            $table->string('leavedatetonr', 20);
+            $table->unsignedInteger('leavedatetonr');
             $table->unsignedInteger('leavedayscount');
             $table->string('reason', 45);
             $table->unsignedInteger('approvedby')->nullable();

@@ -8,11 +8,11 @@ class Expense extends Model
 {
     //
     protected $table = 'expenses';
-    protected $fillable = ['emp_id', 'type_id', 'amount', 'expense_date', 'created_by', 'updated_by'];
+    protected $fillable = ['emp_code', 'type_id', 'amount', 'expense_date', 'created_by', 'updated_by'];
 
     public function user()
     {
-        return $this->belongsTo(User::class, 'emp_id');
+        return $this->belongsTo(User::class, 'emp_code', 'usercode');
     }
 
     public function type()

@@ -21,6 +21,8 @@
                 <tr class="text-bg-secondary">
                     <th>{{ __('general.ID') }}</th>
                     <th>{{ __('general.Employee') }}</th>
+                    <th>{{ __('general.Employee') }} {{ __('general.Code') }}</th>
+                    <th>{{ __('general.Employee') }} {{ __('general.Department') }}</th>
                     <th>{{ __('general.ExpenseType') }}</th>
                     <th>{{ __('general.Amount') }}</th>
                     <th>{{ __('general.Date') }}</th>
@@ -37,6 +39,8 @@
                         <tr data-entry-id="{{ $expense->id }}">
                             <td>{{ $expense->id }}</td>
                             <td>{!! $expense->user['name'] ?? '' !!}</td>
+                            <td>{!! $expense->user['usercode'] ?? '' !!}</td>
+                            <td>{!! $expense->user->departments['name'] ?? '' !!}</td>
                             <td>{!! $expense->type['name'] ?? '' !!}</td>
                             <td>{{ $expense->amount }}</td>
                             <td>{{ $expense->expense_date }}</td>

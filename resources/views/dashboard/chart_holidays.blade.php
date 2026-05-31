@@ -12,7 +12,7 @@
     <div class="row">
     @if (count($holidays) > 0)
         @foreach ($holidays as $holiday)
-            <div class="card col-6 mb-3 shadow p-2 bg-body-tertiary rounded">
+            <div class="card col-md-2 mb-3 shadow p-2 bg-body-tertiary rounded">
                 <div class="input-group">
                     <input type="text" value="{{ $holiday->freeday }}" class="form-control" disabled>
                 </div>

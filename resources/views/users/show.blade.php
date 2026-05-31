@@ -12,6 +12,8 @@
             <tr>
                 <th>{{ __('general.User_Name') }}</th>
                 <td>{{ $users->name }}</td></tr>
+                <th>{{ __('general.Birthday') }}</th>
+                <td>{{ $users->birthday }}</td></tr>
                 <tr><th>{{ __('general.User_Code') }}</th>
                 <td>{{ $users->usercode }}</td></tr>
                 <tr><th>{{ __('general.User_Email') }}</th>
@@ -22,6 +24,10 @@
                 <td>{{ $users->salary }}</td></tr>
                 <tr><th>{{ __('general.Vacation') }}</th>
                 <td>{{ $users->vacation }}</td></tr>
+                <tr><th>{{ __('general.Person_Care') }}</th>
+                <td>{{ $users->person_care }}</td></tr>
+                <tr><th>{{ __('general.Child_Study') }}</th>
+                <td>{{ $users->child_study }}</td></tr>
                 <tr><th>{{ __('general.Role') }}</th>
                 <td>{{ $users->roleid }}</td></tr>
                 <tr><th>{{ __('general.Status') }}</th>

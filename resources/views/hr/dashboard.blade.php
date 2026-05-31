@@ -16,9 +16,10 @@
 
         <!-- 🔹 SUMMARY -->
         <div style="display:inline-flex; gap:20px;">
-            <div><strong>Total Cost:</strong> {{ App\Helpers\FormatHelper::money($summary['total_cost']) }}</div>
-            <div><strong>Salary:</strong> {{ App\Helpers\FormatHelper::money($summary['total_salary']) }}</div>
-            <div><strong>Expenses:</strong> {{ App\Helpers\FormatHelper::money($summary['total_expenses']) }}</div>
+            <div><strong>Employees: </strong>{{ $summary['employee_count'] }}</div>
+            <div><strong>Total Cost: </strong>@money($summary['total_cost'])</div>
+            <div><strong>Salary: </strong>@money($summary['total_salary'])</div>
+            <div><strong>Expenses: </strong>@money($summary['total_expenses'])</div>
         </div>
     </div>
 
@@ -30,7 +31,7 @@
         @foreach($departments as $d)
             <div class="col-md-3">
                 <div class="card">
-                    <div class="p-2">{{ $d->department ?? 'N/A' }}<div class="float-end">{{ App\Helpers\FormatHelper::money($summary['total_cost']) }}</div></div>
+                    <div class="p-2">{{ $d->department ?? 'N/A' }}<div class="float-end">@money($d->total_cost)</div></div>
                 </div>
             </div>
         @endforeach
@@ -45,9 +46,9 @@
 
                     <!-- 🔹 COST BY TYPE -->
                     <h3>Top 10 Cost by Type</h3>
-                    <ul>
+                    <ul class="border">
                     @foreach($types as $t)
-                        <li>{{ $t->name }} - {{ \App\Helpers\FormatHelper::money($t->total) }}</li>
+                        <li>{{ $t->name }} - @money($t->total)</li>
                     @endforeach
                     </ul>
                 </div>
@@ -64,7 +65,7 @@
                     @foreach($users as $u)
                         <tr>
                             <td>{{ $u->name }}</td>
-                            <td>{{ \App\Helpers\FormatHelper::money($u->total_cost) }}</td>
+                            <td>@money($u->total_cost)</td>
                         </tr>
                     @endforeach
                     </table>
@@ -76,9 +77,9 @@
 
                     <!-- 🔹 TREND -->
                     <h3>Last 12 Months Trend</h3>
-                    <ul>
+                    <ul class="border">
                     @foreach($trend as $t)
-                        <li>{{ $t->month }} - {{ \App\Helpers\FormatHelper::money($t->total) }}</li>
+                        <li>{{ $t->month }} - @money($t->total)</li>
                     @endforeach
                     </ul>
                     <canvas id="trendChart" height="100"></canvas>

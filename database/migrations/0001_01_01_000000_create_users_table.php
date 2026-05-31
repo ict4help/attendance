@@ -23,6 +23,9 @@ return new class extends Migration
             $table->unsignedInteger('depid');
             $table->unsignedInteger('salary');
             $table->unsignedInteger('vacation');
+            $table->string('birthday', 10);
+            $table->unsignedInteger('pers_care');
+            $table->unsignedInteger('child_study');
             $table->string('language', 8);
             $table->rememberToken()->nullable();
             $table->unsignedInteger('created_by');
@@ -43,6 +46,9 @@ return new class extends Migration
                 'depid' => '1',
                 'salary' => '0',
                 'vacation' => '0',
+                'birthday' => '2000-01-01',
+                'pers_care' => '0',
+                'child_study' => '0',
                 'language' => 'en',
                 'created_by' => '2',
                 'updated_by' => '2',
@@ -59,6 +65,9 @@ return new class extends Migration
                 'depid' => '3',
                 'salary' => '0',
                 'vacation' => '0',
+                'birthday' => '2000-01-01',
+                'pers_care' => '0',
+                'child_study' => '0',
                 'language' => 'en',
                 'created_by' => '2',
                 'updated_by' => '2',

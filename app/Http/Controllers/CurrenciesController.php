@@ -42,6 +42,7 @@ class CurrenciesController extends Controller
         $request->currencyname = Request::get('currencyname');
         $request->status = Request::get('status');
         $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 

@@ -4,14 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
-use App\Models\Permission;
 use Auth;
 
 class Company extends Model
 {
     //
     protected $table = 'companies';
-    protected $fillable = ['name', 'vatnr', 'cuinr', 'cifnr', 'phonenumber', 'country_id', 'city', 'zip', 'email', 'county', 'address', 'bank_name', 'bank_account', 'website', 'status', 'default_currency', 'cas', 'cass', 'tax', 'ticket_bonus', 'note', 'term', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'vatnr', 'cuinr', 'cifnr', 'phonenumber', 'country_id', 'city', 'zip', 'email', 'county', 'address', 'bank_name', 'bank_account', 'website', 'status', 'default_currency', 'note', 'term', 'created_by', 'updated_by'];
 
     public static function boot()
     {
@@ -35,12 +34,12 @@ class Company extends Model
         return $this->belongsTo(Currency::class, 'default_currency');
     }
 
-    public function companyUserName()
+    public function createdUser()
     {
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function companyUpdatedUserName()
+    public function updatedUser()
     {
         return $this->belongsTo(User::class, 'updated_by');
     }

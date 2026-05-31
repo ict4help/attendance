@@ -22,9 +22,9 @@ class HolidaysController extends Controller
         $filter = Request::get('filteryear');
 
         if ($filter != null) {
-            $holidays = Holiday::orderBy('id', 'desc')->whereYear('freeday', date($filter))->orderBy('freeday', 'asc')->get();
+            $holidays = Holiday::whereYear('freeday', date($filter))->orderBy('id', 'desc')->get();
         }else{
-            $holidays = Holiday::whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->orderBy('freeday', 'asc')->get();
+            $holidays = Holiday::whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->orderBy('id', 'desc')->get();
         }
 
         return view('holidays.index', compact('count', 'holidays'));
@@ -34,7 +34,7 @@ class HolidaysController extends Controller
     {
         //
         $count = DB::table('holidays')->count();
-        $holidays = Holiday::orderBy('id', 'asc')->get();
+        $holidays = Holiday::orderBy('id', 'desc')->get();
 
         return view('holidays.index', compact('count', 'holidays'));
     }

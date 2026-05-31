@@ -17,10 +17,10 @@
         <div class="row">
 
             <div class="col-md-3 mb-3">
-                <label class="form-label" for="empId">{{ __('general.Employee') }}</label>
-                <select class="form-select" name="emp_id" id="empId" aria-label="empId" required>
+                <label class="form-label" for="empCode">{{ __('general.Employee') }}</label>
+                <select class="form-select" name="emp_code" id="empCode" aria-label="empCode" required>
                     <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
-                    @foreach($employees as $employee) <option value="{{ $employee->id }}">{{ $employee->name }} - {{ $employee->departments->name }}</option>@endforeach
+                    @foreach($employees as $employee) <option value="{{ $employee->usercode }}">{{ $employee->name }} - {{ $employee->usercode }} - {{ $employee->departments->name }}</option>@endforeach
                 </select>
             </div>
 

@@ -2,10 +2,11 @@
 
 namespace App\Services;
 
-use App\Models\User;
-use App\Models\Expense;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use App\Models\Expense;
+use App\Models\User;
+use App\Models\Contract;
 
 class HrDashboardService
 {
@@ -18,9 +19,9 @@ class HrDashboardService
 
         return [
             'total_expenses' => (clone $expenses)->sum('amount'),
-            'total_salary' => User::sum('salary'),
-            'total_cost' => User::sum('salary') + (clone $expenses)->sum('amount'),
-            'employee_count' => User::count(),
+            'total_salary' => Contract::sum('base_salary'),
+            'total_cost' => Contract::sum('base_salary') + (clone $expenses)->sum('amount'),
+            'employee_count' => User::where('status', 'Enabled')->count(),
         ];
     }
 
@@ -28,41 +29,52 @@ class HrDashboardService
     {
         $date = $this->resolveDate($month, $year);
 
-        return DB::table('users')
+        return DB::table('expenses')
+            ->join('users', 'users.usercode', '=', 'expenses.emp_code')
             ->leftJoin('departments', 'departments.id', '=', 'users.depid')
-            ->leftJoin('expenses', function ($join) use ($date) {
-                $join->on('users.id', '=', 'expenses.emp_id')
-                    ->whereMonth('expenses.expense_date', $date->month)
-                    ->whereYear('expenses.expense_date', $date->year);
-            })
+
+            ->whereMonth('expenses.expense_date', $date->month)
+            ->whereYear('expenses.expense_date', $date->year)
+
             ->select(
+                'departments.id',
                 'departments.name as department',
-                DB::raw('SUM(users.salary + COALESCE(expenses.amount,0)) as total_cost')
+
+                DB::raw('SUM(expenses.amount) as total_cost')
             )
-            ->groupBy('departments.name')
+
+            ->groupBy(
+                'departments.id',
+                'departments.name'
+            )
+
             ->orderByDesc('total_cost')
+
             ->get();
     }
 
-    // 🔹 Cost per angajat
     public function costPerUser($month = null, $year = null)
     {
         $date = $this->resolveDate($month, $year);
 
-        return User::query()
-            ->leftJoin('expenses', function ($join) use ($date) {
-                $join->on('users.id', '=', 'expenses.emp_id')
-                    ->whereMonth('expenses.expense_date', $date->month)
-                    ->whereYear('expenses.expense_date', $date->year);
-            })
+        return DB::table('expenses')
+            ->join('users', 'users.usercode', '=', 'expenses.emp_code')
+
+            ->whereMonth('expenses.expense_date', $date->month)
+            ->whereYear('expenses.expense_date', $date->year)
+
+            ->whereNotIn('users.usercode', ['0001', '0002']) // 🔥 exclude Admin/System
+
             ->select(
                 'users.id',
                 'users.name',
-                DB::raw('users.salary + COALESCE(SUM(expenses.amount),0) as total_cost')
+                DB::raw('SUM(expenses.amount) as total_cost')
             )
-            ->groupBy('users.id', 'users.name', 'users.salary')
+
+            ->groupBy('users.id', 'users.name')
+
             ->orderByDesc('total_cost')
-            ->take(10)
+
             ->get();
     }
 
@@ -79,7 +91,8 @@ class HrDashboardService
                 'expense_types.name',
                 DB::raw('SUM(expenses.amount) as total')
             )
-            ->groupBy('expense_types.name')
+            ->groupBy('expense_types.name')            
+            ->orderByDesc('total')
             ->take(10)
             ->get();
     }

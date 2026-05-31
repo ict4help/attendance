@@ -25,6 +25,10 @@
                         <label class="input-group-text text-success" for="isPaid">{{ __('general.IsPaid') }}</label>
                         <input type="text" name="ispaid" id="isPaid" value="{{ __('general.' . $leavetype->ispaid) }}" class="form-control" aria-label="isPaid" disabled>
                     </div>
+                    <div class="input-group">
+                        <label class="input-group-text text-success" for="isWorkingDay">{{ __('general.IsWorkingDay') }}</label>
+                        <input type="text" name="isworkingday" id="isWorkingDay" value="{{ __('general.' . $leavetype->isworkingday) }}" class="form-control" aria-label="isWorkingDay" disabled>
+                    </div>
                     <div class="input-group p-1 mt-2">
                         <a href="{{ route('leavetype.show',[$leavetype->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></a>
                         <a href="{{ route('leavetype.edit',[$leavetype->id]) }}" class="btn btn-sm btn-outline-success ms-1" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Edit') }}"><i class="bi bi-pencil-square"></i></a>

@@ -18,13 +18,13 @@
         <div class="row">
 
             <div class="col-md-3 mb-3">
-                <label class="form-label" for="empId">{{ __('general.Employee') }}</label>
-                <select class="form-select" name="emp_id" id="empId" aria-label="empId" required>
+                <label class="form-label" for="empCode">{{ __('general.Employee') }}</label>
+                <select class="form-select" name="emp_code" id="empCode" aria-label="empCode" required>
                     <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
                     @foreach($employees as $employee)
-                        <option value="{{ $employee->id }}"
-                            @if($employee->id == $expense->emp_id) selected @endif>
-                            {{ $employee->name }} - {{ $employee->departments->name }}
+                        <option value="{{ $employee->usercode }}"
+                            @if($employee->id == $expense->emp_code) selected @endif>
+                            {{ $employee->name }} - {{ $employee->usercode }} - {{ $employee->departments->name }}
                         </option>
                     @endforeach
                 </select>
@@ -34,7 +34,6 @@
                 <label class="form-label" for="expenseType">{{ __('general.Type') }}</label>
                 <select class="form-select" name="type_id" id="expenseType" aria-label="expenseType" required>
                     <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
-                    @foreach($types as $type) <option value="{{ $type->id }}">{{ $type->name }}</option>@endforeach
                     @foreach($types as $type)
                         <option value="{{ $type->id }}"
                             @if($type->id == $expense->type_id) selected @endif>

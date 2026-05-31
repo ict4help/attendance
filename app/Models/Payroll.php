@@ -10,23 +10,44 @@ class Payroll extends Model
     protected $table = 'payrolls';
 
     protected $fillable = [
-        'emp_id',
+        'emp_code',
         'year',
         'month',
+        'workeddays',
+        'basesalary',        
         'workedhours',
-        'overtime',
+        'salworkedhours',
+        'salworkedhoursawarded',
+        'bonusfidelity',
+        'bonustransport',
+        'overtimehours',
+        'overtimepay',
+        'benefittotal',
+        'vacationdays',
+        'vacationpay',
         'paidleavedays',
         'unpaidleavedays',
-        'mealticketsnet',
-        'brut',
+        'totalgross',
+        'mealticket',
+        'giftticket',
+        'cas',
+        'cass',
+        'dp',
         'tax',
-        'net',
+        'netincome',
+        'underxyear',
+        'personcare',
+        'childstudy',
+        'taxableincome',
+        'netsalary',
+        'advancesalary',
+        'remainsalary',
         'created_by',
         'updated_by',
     ];
 
     public function user()
     {
-        return $this->belongsTo(User::class, 'emp_id');
+        return $this->belongsTo(User::class, 'emp_code', 'usercode');
     }
 }

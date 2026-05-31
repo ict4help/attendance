@@ -41,8 +41,7 @@ use Carbon\Carbon;
                     <th>{{ __('general.Leave_From') }}</th>
                     <th>{{ __('general.Leave_To') }}</th>
                     <th>{{ __('general.Total') }} {{ __('general.Days') }}</th>
-                    <th>{{ __('general.Created_At') }}</th>
-                    
+                    <th>{{ __('general.Created_At') }}</th>                    
                 </tr>
             </thead>
             
@@ -59,26 +58,26 @@ use Carbon\Carbon;
                                 <td>{{ $leave->id }}</td>                                
                             @endif
                             <td>
-                            <form enctype="multipart/form-data" id="{{ $leave->id }}" method="POST" action="{{ route('leave.leaveRequestApproval', $leave->id) }}" style="display: inline;">
-                            @csrf
-                                <select class="form-select" name="leavestatus" id="leaveStatus_{{ $leave->id }}" aria-label="leaveStatus" required>
-                                @php
-                                    $leaveStatuses = ['Pending', 'Approved', 'Denied'];
-                                @endphp
-                                @foreach ($leaveStatuses as $status)
-                                    <option value="{{ $status }}" {{ isset($leave) && $leave->leavestatus === $status ? 'selected' : '' }}>
-                                        {{ __('general.' .$status) }}
-                                    </option>
-                                @endforeach
-                            </select>
-                                <input type="hidden" name="leave_id" value="{{ $leave->id }}">
-                                <button type="submit" id="submitBtn_{{ $leave->id }}" hidden></button>
-                            </form>
-                            <script>
-                                document.getElementById("leaveStatus_{{ $leave->id }}").addEventListener("change", function() {
-                                    document.getElementById("submitBtn_{{ $leave->id }}").click();
-                                });
-                            </script>
+                                <form enctype="multipart/form-data" id="{{ $leave->id }}" method="POST" action="{{ route('leave.leaveRequestApproval', $leave->id) }}" style="display: inline;">
+                                @csrf
+                                    <select class="form-select" name="leavestatus" id="leaveStatus_{{ $leave->id }}" aria-label="leaveStatus" required>
+                                    @php
+                                        $leaveStatuses = ['Pending', 'Approved', 'Denied'];
+                                    @endphp
+                                    @foreach ($leaveStatuses as $status)
+                                        <option value="{{ $status }}" {{ isset($leave) && $leave->leavestatus === $status ? 'selected' : '' }}>
+                                            {{ __('general.' .$status) }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                    <input type="hidden" name="leave_id" value="{{ $leave->id }}">
+                                    <button type="submit" id="submitBtn_{{ $leave->id }}" hidden></button>
+                                </form>
+                                <script>
+                                    document.getElementById("leaveStatus_{{ $leave->id }}").addEventListener("change", function() {
+                                        document.getElementById("submitBtn_{{ $leave->id }}").click();
+                                    });
+                                </script>
                             </td>
                             <td>{!! $leave->user['name'] ?? ''!!}</td>
                             <td>{!! $leave->type['typename'] ?? ''!!}</td>

@@ -62,7 +62,13 @@ use Carbon\Carbon;
                     @foreach ($leaves as $leave)
                     
                         <tr data-entry-id="{{ $leave->id }}">
-                            <td>{{ $leave->id }}</td>
+                            @if($leave->leavestatus == 'Pending')
+                                <td class="bg-warning">{{ $leave->id }}</td>
+                            @elseif($leave->leavestatus == 'Denied')
+                                <td class="bg-danger">{{ $leave->id }}</td>
+                            @else
+                                <td>{{ $leave->id }}</td>                                
+                            @endif
                             <td>{!! $leave->user['name'] ?? ''!!}</td>
                             <td>{!! $leave->type['typename'] ?? ''!!}</td>
                             <td>{{ __('general.' .$leave->leavestatus) }}</td>

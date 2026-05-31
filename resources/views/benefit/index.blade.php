@@ -20,10 +20,15 @@
             <thead>
                 <tr class="text-bg-secondary">
                     <th>{{ __('general.ID') }}</th>
-                    <th>{{ __('general.Employee') }}</th>
-                    <th>{{ __('general.BenefitType') }}</th>
+                    <th>{{ __('general.Date') }}</th>                    
+                    <th>{{ __('general.Name') }}</th>
+                    <th>{{ __('general.Code') }}</th>
+                    <th>{{ __('general.IsCAS') }}</th>
+                    <th>{{ __('general.IsCASS') }}</th>
+                    <th>{{ __('general.IsTaxable') }}</th>
                     <th>{{ __('general.Amount') }}</th>
-                    <th>{{ __('general.Date') }}</th>
+                    <th>{{ __('general.CalcType') }}</th>
+                    <th>{{ __('general.Status') }}</th>
                     <th>{{ __('general.Created_By') }}</th>
                     <th>{{ __('general.Updated_By') }}</th>
                     <th>{{__('general.Options') }}</th>
@@ -36,10 +41,39 @@
                     
                         <tr data-entry-id="{{ $benefit->id }}">
                             <td>{{ $benefit->id }}</td>
-                            <td>{!! $benefit->user['name'] ?? '' !!}</td>
-                            <td>{!! $benefit->type['name'] ?? '' !!}</td>
-                            <td>{{ $benefit->amount }}</td>
                             <td>{{ $benefit->benefit_date }}</td>
+                            <td>{{ $benefit->name }}</td>
+                            <td>{{ $benefit->benefit_code }}</td>
+                            @if($benefit->is_cas == 'YES')
+                            <td>🟢</td>
+                            @elseif($benefit->is_cas == 'NO')
+                            <td>🔴</td>
+                            @else
+                            <td></td>
+                            @endif
+                            @if($benefit->is_cass == 'YES')
+                            <td>🟢</td>
+                            @elseif($benefit->is_cass == 'NO')
+                            <td>🔴</td>
+                            @else
+                            <td></td>
+                            @endif
+                            @if($benefit->is_taxable == 'YES')
+                            <td>🟢</td>
+                            @elseif($benefit->is_taxable == 'NO')
+                            <td>🔴</td>
+                            @else
+                            <td></td>
+                            @endif
+                            <td>{{ $benefit->amount }}</td>
+                            <td>{{ $benefit->calc_type }}</td>                            
+                            @if($benefit->status == 'Active')
+                            <td>🟢</td>
+                            @elseif($benefit->status == 'Inactive')
+                            <td>🔴</td>
+                            @else
+                            <td></td>
+                            @endif
                             <td>{!! $benefit->createdUser['name'] ?? ''!!}</td>
                             <td>{!! $benefit->updatedUser['name'] ?? ''!!}</td>
                             <td>

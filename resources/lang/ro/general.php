@@ -40,7 +40,9 @@ return [
     'Cancel' => "Anuleaza",
     'Delete' => 'Sterge',
     'Delete_Confirm' => 'Sunteti sigur ca vreti sa stergeti?',
-    'Delete_Not_Allowed_Admin' => 'Utilizatorul nu poate fi sters!',
+    'Delete_Not_Allowed' => 'Inregistrarea nu poate fi stearsa. Contactati Admin.',
+    'Delete_Not_Allowed_Admin' => 'Inregistrarea nu poate fi stearsa. Contactati Admin.',
+    'Delete_Not_Allowed_HR' => 'Inregistrarea nu poate fi stearsa. Contactati Admin sau HR.',
     'Delete_Not_Allowed_Department' => 'Departamentele ICT si HR nu pot fi sterse!',
     'Enabled' => 'Activ',
     'Disabled' => "Inactiv",
@@ -100,6 +102,13 @@ return [
     'Date' => "Data",
     'Forbiden_Action' => 'Actiune interzisa!',
     'Value' => 'Valoare',
+    'DP' => 'DP',
+    'Personal_Deduction' => 'Deducere personala (DP)',
+    'Hour' => 'Ora',
+    'Hours' => 'Ore',
+    'Quantity' => 'Cantitate',
+    'Select_Any_Date' => 'Selectati orice zi din luna. Se va calcula numai AAAA-LL',
+    'Code' => 'Cod',
 
     //Registration and Login
     'One_Lower_Word_Only' => 'Numai un cuvant cu caractere mici',
@@ -165,6 +174,9 @@ return [
     'User_HR_Description' => "Utilizatorii de Resurse Umane care se ocupa de aceasta aplicatie este de preferat sa aiba 2 conturi, unul ca angajat cu Rol de User și unul cu Rol de HR.",
     'Update_Admin_System_Denied' => "Utilizatorul nu poate fi editat!",
     'Vacation' => 'Concediu',
+    'Birthday' => 'Data nastere',
+    'Person_Care' => 'Persoane intretinere',
+    'Child_Study' => 'Copii scoala',
 
     //Department
     'Department' => "Departament",
@@ -218,6 +230,8 @@ return [
     'LeaveType_Create' => "Tipul invoirii | Creare",
     'LeaveType_Edit' => "Tipul invoirii | Editare",
     'IsPaid' => "Este platit",
+    'IsWorkingDay' => "Este zi lucratoare",
+    'LeaveType_Name_Placeholder' => 'Maternitate, Personal, Munca de Acasa, Medical, Vacanta...',
 
     //Attendance
     'Attendance' => "Prezenta",
@@ -291,10 +305,7 @@ return [
     'Logs' => "Inregistrari",
 
     //Company
-    'Company' => 'Companie',
-    'CAS' => 'CAS',
-    'CASS' => 'CASS',
-    'TAX' => 'IMPOZIT',
+    'Company' => 'Companie',    
     'VAT' => 'VAT',
     'CUI' => 'CUI',
     'CIF' => 'CIF',
@@ -306,7 +317,7 @@ return [
     'Bank_Name' => 'Banca Nume',
     'Bank_Account' => 'Bank Cont',
     'Website' => 'Website',
-    'Meal_Ticket' => 'Tichete de masa',
+    'Allowed_Only_One_Company' => 'Doar o companie se poate inregistra!', 
 
     //Country
     'Country' => 'Tara',
@@ -327,27 +338,71 @@ return [
     //Contract
     'Contract' => 'Contract',
     'Contracts' => 'Contracte',
-    'Salary' => 'Salariu',
-    'Pay_Per_Hour' => 'Plata pe ora',
-    'Overtime_Rate' => 'Rata orelor suplimentare',
-    'Fixed' => 'Determinat',
+    'Fixed' => 'Fix',
+    'Definite' => 'Determinat',
     'Indefinite' => 'Nedeterminat',
     'Start_Date' => 'Data inceput',
-    'End_Date' => 'Data terminat',  
+    'End_Date' => 'Data terminat',
+    'Contract_HR_Description' => 'Daca creati un nou contract pentru acelasi utilizator, atunci cel anterior isi va schimba automat starea in Inactiv, iar data de sfarsit (End_Date) in data curenta (Azi).',
+
+    //Contract Annexe
+    'Contract_Annex' => 'Contract Anexa',
+    'Contract_Annexes' => 'Contract Anexe',
+    'Salary' => 'Salariu',
+    'Pay_Per_Hour' => 'Plata pe ora',
+    'hours_per_day' => 'Ore lucratoare pe zi',
+    'Fidelity' => 'Fidelity',
+    'Transport' => 'Transport',
+    'Bonus_Fidelity' => 'Bonus de fidelitate',
+    'Bonus_Transport' => 'Bonus de transport',
 
     //Payroll
     'Payroll' => 'Salarizare',
+    'PayrollSetting' => 'Salarizare Setari',    
+    'Min_Salary' => 'Salariu minim',
+    'Base_Salary' => 'Salariu de baza',
+    'Meal_Ticket' => 'Tichete de masa',
+    'Labour_Hours' => 'Ore lucratoare',
+    'Gift_Ticket' => 'Tichete cadou',
     'Generate' => 'Genereaza',
     'Worked_Days' => 'Zile lucrate',
+    'Per_Week' => 'Pe saptamana',    
     'Paid_Leave' => 'Invoiri platite',
     'Unpaid_Leave' => 'Invoiri neplatite',
     'Brut' => 'Brut',
     'Total_Tax' => 'Total Taxe',
     'Net' => 'Net',
     'Payslip' => 'Fluturas',
+    'Worked_Hours' => 'Ore lucrate',
+    'Sal_Worked_Hours_Awarded' => 'Salariu acordat',
+    'Sal_Worked_Hours' => 'Salariu ore lucrate',
+    'Sal_Gross' => 'Venit brut realizat',
+    'Overtime_Hours' => 'Ore suplimentare',
+    'Overtime_Pay' => 'Ore suplim. plata',
+    'Vacation_Days' => 'Zile de concediu',
+    'Vacation_Pay' => 'Concediu plata',
+    'Total_Gross' => 'Total Venit brut',
+    'Net_Income' => 'Venit net',
+    'Taxable_Income' => 'Venit impozabil',
+    'Net_Salary' => 'Salariu net',
+    'Advance' => 'Avans chenzinal',
+    'Remain_Salary' => 'Rest de plata',
+    'Under_Years_Old_Long' => 'Are sub X ani',
+    'Under_Years_Tax_Long' => 'Are sub X ani (Taxa)',
+    'Under_Years_Old_Short' => 'Sub X ani',
+    'Under_Years_Tax_Short' => 'Sub X ani (Taxa)',
+    'Date_Already_Exists' => 'Data deja exista',
+    'Clone_Confirm' => 'Confirmati Clonarea?',
+    'Clone_Successfully' => 'Clone s-a executat cu succes!',
 
     //Other
-    'IsTaxable' => 'Taxabil',
+    'Cas' => 'CAS',
+    'Cass' => 'CASS',
+    'CAS' => 'CAS',
+    'CASS' => 'CASS',
+    'IsCAS' => 'CAS',
+    'IsCASS' => 'CASS',
+    'IsTaxable' => 'Impozabil',
     'CalcType' => 'Tipul de calcul',
     'Fixed' => 'Fix',
     'Percentage' => 'Procent',
@@ -357,6 +412,7 @@ return [
     'Expenses' => 'Cheltuieli',
     'Expenses_HR_Dep_Only' => 'Cheltuieli ale dep. HR',
     'Expenses_No_Deductible' => 'Nu sunt deductibile. Nu apar in Status de Plata',
+    'ExpenseType_Placeholder' => 'Cursuri, Certificari, Taxe platforma de recrutare, Anunturi de locuri de munca...',
 
     //Expense Type
     'ExpenseType' => 'Cheltuiala Tip',
@@ -365,20 +421,32 @@ return [
     //Benefit
     'Benefit' => 'Beneficiu',
     'Benefits' => 'Beneficii',
+    'Benefit_Info' => 'Beneficii oferite de companie',
+    'Benefit_Placeholder' => 'Bonusuri de Craciun si Paste ...',
 
     //Benefit Type
     'BenefitType' => 'Beneficiu Tip',
     'BenefitTypes' => 'Beneficiu Tipuri',
-    'BenefitType_Info' => 'Avantaje oferite de companie',
-    'BenefitType_Placeholder' => 'Abonament medical, Transport, Pensie privata',
+    'BenefitType_Info' => 'Beneficii oferite de companie',
+    'BenefitType_Placeholder' => 'Bonusuri de Craciun si Paste ...',
 
     //Deduction
-    'Deduction' => 'Deduction',
-    'Deductions' => 'Deductions',
+    'Deduction' => 'Deducere',
+    'Deductions' => 'Deduceri',
 
     //Deduction Type
     'DeductionType' => 'Deduction Type',
     'DeductionTypes' => 'Deduction Types',
+
+    //Deduction Person Care
+    'DeductionPersonCare' => 'Deducere Persoane Intretinere',
+    'Income_Gross_From' => 'Venit brut de la',
+    'Income_Gross_To' => 'Venit brut pana la',
+    'No_Person_Care' => 'Fara persoane',
+    'One_Person_Care' => 'Una persoana',
+    'Two_Person_Care' => 'Doua persoane',
+    'Three_Person_Care' => 'Trei persoane',
+    'Four_Person_Care' => 'Patru si peste persoane',
 
     //Earning
     'Earning' => 'Castig',
@@ -391,11 +459,29 @@ return [
     'EarningType_Placeholder' => 'Bonusuri, Comisioane, Indemnizatii, Diurne...',
 
     //Tax
-    'Tax' => 'Taxa',
-    'Taxes' => 'Taxe',
+    'Tax' => 'Impozit',
+    'Taxes' => 'Impozite',
 
-    //Tax Type
-    'TaxType' => 'Taxa Tip',
-    'TaxTypes' => 'Taxa Tipuri',
+    //Overtime
+    'Overtime' => 'Ore suplimentare',
+    'Overtimes' => 'Ore suplimentare',
+
+    //Overtime Type
+    'OvertimeType' => 'Ore suplimentare Tip',
+
+    //Vacation
+    'Vacation' => 'Concediu de odihna',
+    'Vacations' => 'Concedii de odihna',
+
+    //Payslip
+    'Description' => 'Descriere',
+    'Total_Benefits' => 'Total beneficii',
+    'Total_Deductions' => 'Total deduceri',
+    'Brut_Salary' => 'Salariu brut',
+    'Net_Salary' => 'Salariu net',
+    'Income_Tax' => 'Impozit pe salariu',
+    'Employer_Signature' => 'Semnatura angajator',
+    'Employee_Signature' => 'Semnatura angajat',
+    'Total_Overtime_Pay' => 'Total ore suplimentare plata',
 
 ];

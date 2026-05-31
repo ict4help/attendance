@@ -12,7 +12,7 @@ class Leave extends Model
     use HasFactory;
 
     protected $table = 'leaves';
-    protected $fillable = ['userid', 'userdepid', 'leavestatus', 'leavetypeid', 'leavedatefrom', 'leavedatefromnr', 'leavedateto', 'leavedatetonr', 'leavedayscount', 'reason', 'approvedby', 'approvedtime', 'created_by', 'updated_by'];
+    protected $fillable = ['emp_code', 'userdepid', 'leavestatus', 'leavetypeid', 'leavedatefrom', 'leavedatefromnr', 'leavedateto', 'leavedatetonr', 'leavedayscount', 'reason', 'approvedby', 'approvedtime', 'created_by', 'updated_by'];
 
     /**
      * Automatically convert date fields to Carbon instances.
@@ -44,7 +44,7 @@ class Leave extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class, 'userid');
+        return $this->belongsTo(User::class, 'emp_code', 'usercode');
     }
 
     public function type()

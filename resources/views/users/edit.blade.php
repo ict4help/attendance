@@ -17,10 +17,17 @@
 			<div class="col-sm-12 col-md-12 col-lg-6 col-xlg-6 text-center mb-2">User Details<hr>
 	            <div class="border p-2 align-items-start">
 	                <div class="row">
-						<div class="col-md-12 mb-3">
+						<div class="col-md-8 mb-3">
 							<div class="card shadow p-2 bg-body-tertiary rounded">
 								<label class="input-group-text text-success" for="userName">{{ __('general.User_Name') }}</label>
 								<input type="text" minlength="3" maxlength="45" name="name" value="{{ $user->name }}" id="userName" class="form-control" aria-label="userName" required>
+							</div>
+						</div>
+
+						<div class="col-md-4 mb-3">
+							<div class="card shadow p-2 bg-body-tertiary rounded">
+								<label class="input-group-text text-success" for="userBirthday">{{ __('general.Birthday') }}</label>
+								<input type="date" name="birthday" value="{{ $user->birthday }}" id="userBirthday" class="form-control" aria-label="userBirthday" required>
 							</div>
 						</div>
 
@@ -110,6 +117,20 @@
 							<div class="card shadow p-2 bg-body-tertiary rounded">
 								<label class="input-group-text text-success" for="userVacation">{{ __('general.Vacation') }}</label>
 								<input type="number" min="0" name="vacation" value="{{ $user->vacation }}" id="userVacation" class="form-control" aria-label="userVacation" required>
+							</div>
+						</div>
+
+						<div class="col-md-4 mb-3">
+							<div class="card shadow p-2 bg-body-tertiary rounded">
+								<label class="input-group-text text-success" for="userPersonCare">{{ __('general.Person_Care') }}</label>
+								<input type="number" min="0" name="pers_care" value="{{ $user->pers_care }}" id="userPersonCare" class="form-control" aria-label="userPersonCare" required>
+							</div>
+						</div>
+						
+	                	<div class="col-md-4 mb-3">
+							<div class="card shadow p-2 bg-body-tertiary rounded">
+								<label class="input-group-text text-success" for="userChildStudy">{{ __('general.Child_Study') }}</label>
+								<input type="number" min="0" name="child_study" value="{{ $user->child_study }}" id="userChildStudy" class="form-control" aria-label="userChildStudy" required>
 							</div>
 						</div>
 					</div>

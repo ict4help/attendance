@@ -47,6 +47,7 @@ class CountriesController extends Controller
         $request->urlsuffix = Request::get('urlsuffix');
         $request->status = Request::get('status');
         $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
 
         $request->save();
 

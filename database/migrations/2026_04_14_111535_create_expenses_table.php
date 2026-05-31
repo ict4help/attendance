@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('expenses', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('emp_id');
+            $table->string('emp_code', 10);
             $table->unsignedInteger('type_id');
             $table->decimal('amount', 10, 2);            
             $table->string('expense_date', 19);            

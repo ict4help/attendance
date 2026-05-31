@@ -48,11 +48,11 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
-        $user_id = Auth::user()->id;
+        $empcode = Auth::user()->usercode;
 
         Auth::logout();        
 
-        $leaves = Leave::where('userid', $user_id)->get();
+        $leaves = Leave::where('emp_code', $empcode)->get();
             foreach ($leaves as $leave) {
                 $leave = Leave::findOrFail($leave->id);
                 $leave->delete();

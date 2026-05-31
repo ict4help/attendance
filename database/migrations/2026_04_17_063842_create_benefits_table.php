@@ -13,10 +13,15 @@ return new class extends Migration
     {
         Schema::create('benefits', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('emp_id');
-            $table->unsignedInteger('type_id');
-            $table->decimal('amount', 10, 2);            
-            $table->string('benefit_date', 19);            
+            $table->string('benefit_date', 19);
+            $table->string('name', 45)->unique();
+            $table->string('benefit_code', 10)->unique();
+            $table->string('is_cas', 3);
+            $table->string('is_cass', 3);
+            $table->string('is_taxable', 3);            
+            $table->decimal('amount', 10, 2);
+            $table->string('calc_type', 10);
+            $table->string('status', 8);           
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();

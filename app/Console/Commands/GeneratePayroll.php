@@ -27,7 +27,7 @@ class GeneratePayroll extends Command
 
             Payroll::updateOrCreate(
                 [
-                    'emp_id' => $user->id,
+                    'emp_code' => $user->usercode,
                     'year' => $year,
                     'month' => $month,
                 ],

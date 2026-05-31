@@ -27,6 +27,18 @@
             </select>
         </div>
 
+        <div class="col-sm-12 mb-4">
+        <label class="form-label" for="isWorkingDay">{{ __('general.IsWorkingDay') }}</label>
+        <select class="form-select" name="isworkingday" id="isWorkingDay" aria-label="isWorkingDay" disabled>
+            @php
+                $isworkingdays = ['YES', 'NO'];
+            @endphp
+            @foreach ($isworkingdays as $isworkingday)
+                <option value="{{ $isworkingday }}" {{ $leavetypes->isworkingday === $isworkingday ? 'selected' : '' }}>{{ __('general.' . $isworkingday) }}</option>
+            @endforeach            
+        </select>
+    </div>
+
         <a href="{{ route('leavetype.index') }}" class="btn btn-sm btn-success";>{{ __('general.Back_To_List') }}</a>
 
     </div>

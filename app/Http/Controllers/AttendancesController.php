@@ -27,6 +27,7 @@ class AttendancesController extends Controller
 
         $query = Leave::with('user')
             ->where('leavestatus', 'Approved')
+            ->whereHas('type', function ($q) {$q->where('isworkingday', 'NO');})
             ->whereYear('leavedatefrom', $filterYear);
 
         if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
@@ -34,11 +35,11 @@ class AttendancesController extends Controller
         } elseif (Auth::user()->roleid == 'Manager') {
             $query->where('userdepid', Auth::user()->depid);
         } else {
-            $query->where('userid', Auth::user()->id);
+            $query->where('emp_code', Auth::user()->usercode);
         }
 
         // Fetch all data for that year (we’ll filter by month in view)
-        $allLeaves = $query->get()->groupBy('userid');
+        $allLeaves = $query->get()->groupBy('emp_code');
 
         return view('attendances.index', compact('allLeaves', 'filterYear', 'filterMonths'));
     }

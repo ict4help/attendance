@@ -40,7 +40,7 @@
         @endauth
 
         {{-- Main Wrapper --}}
-        <div class="main-wrapper" style="@auth margin-left: 15rem; @endauth">
+        <div class="main-wrapper d-flex flex-column min-vh-100" style="@auth margin-left: 15rem; @endauth">
             <div class="sticky-top">
                 @if(isset($appMaintenanceStatus) && $appMaintenanceStatus === 'Enabled' && Auth::check() && Auth::user()->roleid === 'Admin')
                     <div class="alert alert-warning d-flex justify-content-between align-items-center mb-0" style="border-radius:0;">
@@ -58,10 +58,31 @@
 
                 @include('layouts.navigations') {{-- navbar with toggle button inside --}}
             </div>
-            <div class="p-3">
+
+            {{-- CONTENT (this grows) --}}
+            <div class="p-3 flex-grow-1">
                 @include('partials.messagess')
-                <div class="text-light" style="background: #3F4E5E;">@yield('content')</div>
+
+                <div class="text-light" style="background: #3F4E5E;">
+                    @yield('content')
+                </div>
             </div>
+
+            {{-- FOOTER (always bottom, never overlapping) --}}
+            <footer class="px-4 p-4 mt-auto" style="color: #9eaaba;">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <a href="{{ url('/') }}">
+                            Copyright &copy; {{ date('Y') }}
+                            <span>{{ $appSetting->appname ?? '' }}</span>
+                        </a>
+                    </div>
+
+                    <div>
+                        <span id="weekday"></span> | <span id="live-clock"></span>
+                    </div>
+                </div>
+            </footer>
         </div>
 
         @include('partials.javascripts')

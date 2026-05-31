@@ -8,11 +8,11 @@ class Benefit extends Model
 {
     //
     protected $table = 'benefits';
-    protected $fillable = ['emp_id', 'type_id', 'amount', 'benefit_date', 'created_by', 'updated_by'];
+    protected $fillable = ['benefit_date', 'name', 'benefit_code', 'is_cas', 'is_cass', 'is_taxable', 'amount', 'calc_type', 'status', 'created_by', 'updated_by'];
 
     public function user()
     {
-        return $this->belongsTo(User::class, 'emp_id');
+        return $this->belongsTo(User::class, 'emp_code', 'usercode');
     }
 
     public function type()

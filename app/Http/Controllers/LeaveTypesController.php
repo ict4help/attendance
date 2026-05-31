@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\LeaveType;
+use App\Models\User;
 use DB;
 use Auth;
 
@@ -41,6 +42,7 @@ class LeaveTypesController extends Controller
 
         $request->typename = Request::get('typename');
         $request->ispaid = Request::get('ispaid');
+        $request->isworkingday = Request::get('isworkingday');
         $request->created_by = Auth::user()->id;
         $request->updated_by = Auth::user()->id;
 
@@ -81,6 +83,7 @@ class LeaveTypesController extends Controller
 
         $request->typename = Request::get('typename');
         $request->ispaid = Request::get('ispaid');
+        $request->isworkingday = Request::get('isworkingday');
         $request->created_by = Auth::user()->id;
         $request->updated_by = Auth::user()->id;
 
@@ -97,8 +100,16 @@ class LeaveTypesController extends Controller
         //
         $leavetypes = LeaveType::findOrFail($id);
 
-        $leavetypes->delete();
+        $user = Auth::user();
 
-        return redirect()->route('leavetype.index')->with('success', __('general.Deleted_Successfully'));
+        if ($user->isHR()) {
+
+            $leavetypes->delete();
+            return redirect()->route('leavetype.index')->with('success', __('general.Deleted_Successfully'));           
+
+        }else{
+
+            return redirect()->back()->with('error', __('general.Delete_Not_Allowed_Admin'));
+        }
     }
 }

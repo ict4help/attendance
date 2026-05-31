@@ -33,7 +33,7 @@
 		                        <label for="userCode" class="col-md-4 col-form-label text-md-end">{{ __('general.User_Code') }}</label>
 
 		                        <div class="col-md-8">
-		                            <input id="userCode" minlength="3" maxlength="10" type="text" class="form-control @error('usercode') is-invalid @enderror" name="usercode" value="{{ old('usercode') }}" autocomplete="usercode" placeholder="" required>
+		                            <input id="userCode" minlength="3" maxlength="10" type="text" class="form-control @error('usercode') is-invalid @enderror" name="usercode" value="{{ old('usercode') }}" autocomplete="usercode" placeholder="{{ __('general.One_Lower_Word_Only') }}" required>
 
 		                            @error('name')
 		                                <span class="invalid-feedback" role="alert">
@@ -47,7 +47,7 @@
 		                        <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('general.Email_Address') }}</label>
 
 		                        <div class="col-md-8">
-		                            <input id="email" minlength="3" maxlength="45" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required autocomplete="email" placeholder="{{ __('general.One_Lower_Word_Only') }}">
+		                            <input id="email" minlength="3" maxlength="45" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required autocomplete="email" placeholder="{{ __('general.No_Space') }}">
 
 		                            @error('email')
 		                                <span class="invalid-feedback" role="alert">

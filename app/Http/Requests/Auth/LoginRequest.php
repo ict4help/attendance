@@ -43,9 +43,17 @@ class LoginRequest extends FormRequest
 
         // Retrieve the user by email
         $user = \App\Models\User::where('email', $this->input('email'))->first();
+        // We canot use withoutGlobalScopes() because we get failed on - These credentials do not match our records.
+        // $user = \App\Models\User::withoutGlobalScopes()->where('email', $this->input('email'))->first();
+        // $user = \App\Models\User::withoutGlobalScopes([\App\Models\Scopes\ExcludeAdminScope::class])->where('email', $this->input('email'))->first();
+        // dd($user);
 
         // Check if user exists and has an 'Enabled' status
-        if (!$user || $user->status !== 'Enabled') {
+        if (!$user) {
+            throw ValidationException::withMessages([
+                'email' => 'Your account is not Registered.',
+            ]);
+        }elseif ($user->status !== 'Enabled') {
             throw ValidationException::withMessages([
                 'email' => 'Your account is Disabled. Please contact support.',
             ]);

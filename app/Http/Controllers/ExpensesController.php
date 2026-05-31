@@ -31,7 +31,8 @@ class ExpensesController extends Controller
     public function create()
     {
         //
-        $employees = User::myDepartment()->orderBy('name', 'asc')->get();
+        // $employees = User::myDepartment()->orderBy('name', 'asc')->get();
+        $employees = User::notAdminSystem()->orderBy('name', 'asc')->get(); //All employees except Admin and System
         $types = ExpenseType::orderBy('name', 'asc')->get();
 
         return view('expense.create', compact('employees', 'types'));
@@ -45,12 +46,13 @@ class ExpensesController extends Controller
         //
         $expense  = new Expense;
 
-        $expense->emp_id = $request->input('emp_id');
+        $expense->emp_code = $request->input('emp_code');
         $expense->type_id = $request->input('type_id');
         $expense->amount = $request->input('amount');
-        $expense->expense_date = $request->input('expense_date');
+        $expense->expense_date = $request->input('expense_date'); // We use this version to be shown in edit the correct date
         // $expense->expense_date = \Carbon\Carbon::parse($expense->expense_date)->format('Y-m');        
         $expense->created_by = Auth::user()->id;
+        $expense->updated_by = Auth::user()->id;
 
         $expense ->save();
 
@@ -77,7 +79,8 @@ class ExpensesController extends Controller
     {
         //
         $expense  = Expense::findOrFail($id);
-        $employees = User::myDepartment()->orderBy('name', 'asc')->get();
+        // $employees = User::myDepartment()->orderBy('name', 'asc')->get();
+        $employees = User::notAdminSystem()->orderBy('name', 'asc')->get();
         $types = ExpenseType::orderBy('name', 'asc')->get();
 
         return view('expense.edit', compact('expense', 'employees', 'types'));
@@ -91,7 +94,7 @@ class ExpensesController extends Controller
         //
         $expense  = Expense::findOrFail($id);
 
-        $expense->emp_id = $request->input('emp_id');
+        $expense->emp_code = $request->input('emp_code');
         $expense->type_id = $request->input('type_id');
         $expense->amount = $request->input('amount');
         $expense->expense_date = $request->input('expense_date');

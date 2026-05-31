@@ -45,7 +45,7 @@ class ContractsController extends Controller
     {
         //
         // 1. Check if exist a Contract for this User/Employee with Status Active
-        $existingContract = Contract::where('emp_id', $request->input('emp_id'))->where('status', 'Active')->first();
+        $existingContract = Contract::where('emp_code', $request->input('emp_code'))->where('status', 'Active')->first();
         // dd($existingContract);
 
         // 2. If exist then make it Inactive and update the End_Date to Now
@@ -59,18 +59,15 @@ class ContractsController extends Controller
         // 3. Create a new Contract
         $contract  = new Contract;
 
-        $contract ->emp_id = $request->input('emp_id');
-        $contract ->contract_number = $request->input('contract_number');
-        $contract ->contract_type = $request->input('contract_type');
-        $contract ->start_date = $request->input('start_date');        
-        $contract ->end_date = $request->input('end_date'); 
-        $contract ->base_salary = $request->input('base_salary');
-        $contract ->currency = $request->input('currency');
-        $contract ->pay_per_hour = $request->input('pay_per_hour');
-        $contract ->overtime_rate = $request->input('overtime_rate');          
-        $contract ->status = $request->input('status');     
-        $contract ->note = $request->input('note');
-        $contract ->created_by = Auth::user()->id;
+        $contract->emp_code = $request->input('emp_code');
+        $contract->contract_number = $request->input('contract_number');
+        $contract->contract_type = $request->input('contract_type');
+        $contract->start_date = $request->input('start_date');        
+        $contract->end_date = $request->input('end_date');
+        $contract->status = $request->input('status');     
+        $contract->note = $request->input('note');
+        $contract->created_by = Auth::user()->id;
+        $contract->updated_by = Auth::user()->id;
 
         $contract ->save();
 
@@ -112,18 +109,14 @@ class ContractsController extends Controller
     {
         //
         $contract = Contract::findOrFail($id);
-        $contract ->emp_id = $request->input('emp_id');
-        $contract ->contract_number = $request->input('contract_number');
-        $contract ->contract_type = $request->input('contract_type');
-        $contract ->start_date = $request->input('start_date');        
-        $contract ->end_date = $request->input('end_date'); 
-        $contract ->base_salary = $request->input('base_salary');
-        $contract ->currency = $request->input('currency');
-        $contract ->pay_per_hour = $request->input('pay_per_hour');
-        $contract ->overtime_rate = $request->input('overtime_rate');          
-        $contract ->status = $request->input('status');     
-        $contract ->note = $request->input('note');
-        $contract ->updated_by = Auth::user()->id;
+        $contract->emp_code = $request->input('emp_code');
+        $contract->contract_number = $request->input('contract_number');
+        $contract->contract_type = $request->input('contract_type');
+        $contract->start_date = $request->input('start_date');        
+        $contract->end_date = $request->input('end_date');
+        $contract->status = $request->input('status');     
+        $contract->note = $request->input('note');
+        $contract->updated_by = Auth::user()->id;
 
         $contract ->save();
 

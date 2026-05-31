@@ -33,6 +33,10 @@
                     <th>{{ __('general.Role') }}</th>
                     <th>{{ __('general.Status') }}</th>
                     <th>{{ __('general.Salary') }}</th>
+                    <th>{{ __('general.Birthday') }}</th>
+                    <th>{{ __('general.Vacation') }}</th>                    
+                    <th>{{ __('general.Person_Care') }}</th>
+                    <th>{{ __('general.Child_Study') }}</th>
                     <th>{{ __('general.Created_By') }}</th>
                     <th>{{ __('general.Updated_By') }}</th>
                     <th>{{__('general.Options') }}</th>
@@ -50,10 +54,14 @@
                             <td>{!! $user->departments['name'] ?? '' !!}</td>
                             <td>{!! $user->email !!}</td>
                             <td>{!! $user->roleid !!}</td>
-                            <td>{!! $user->status !!}</td>
+                            <td>{!! __('general.' . $user->status) !!}</td>
                             <td>{!! $user->salary !!}</td>
-                            <td>{!! $user->name !!}</td>
-                            <td>{!! $user->name !!}</td>
+                            <td>{!! $user->birthday !!}</td>
+                            <td>{!! $user->vacation !!}</td>
+                            <td>{!! $user->pers_care !!}</td>
+                            <td>{!! $user->child_study !!}</td>
+                            <td>{!! $user->createdUser['name'] ?? '' !!}</td>
+                            <td>{!! $user->updatedUser['name'] ?? '' !!}</td>
                             <td>
                                 <a href="{{ route('user.show',[$user->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.View') }}"><i class="bi bi-binoculars"></i></a>
                                 <a href="{{ route('user.edit',[$user->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Edit') }}"><i class="bi bi-pencil-square"></i></a>

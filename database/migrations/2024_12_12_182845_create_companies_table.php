@@ -28,11 +28,7 @@ return new class extends Migration
             $table->string('bank_account', 45);
             $table->string('website', 150);
             $table->unsignedInteger('default_currency');
-            $table->string('status', 7);
-            $table->decimal('cas', 5, 2);
-            $table->decimal('cass', 5, 2);
-            $table->decimal('tax', 5, 2);
-            $table->unsignedInteger('meal_ticket');
+            $table->string('status', 7);            
             $table->text('note')->nullable();
             $table->text('term')->nullable();
             $table->unsignedInteger('created_by');

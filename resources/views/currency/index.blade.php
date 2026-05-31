@@ -35,7 +35,7 @@
                         <tr data-entry-id="{{ $currency->id }}">
                             <td>{{ $currency->currencysymbol }}</td>
                             <td>{{ $currency->currencyname }}</td>
-                            <td>{{ $currency->status }}</td>
+                            <td>{!! __('general.' . $currency->status) !!}</td>
                             <td>{!! $currency->currencyUserName['name'] ?? ''!!}</td>
                             <td>{!! $currency->currencyUpdatedUserName['name'] ?? ''!!}</td>
                             <td>

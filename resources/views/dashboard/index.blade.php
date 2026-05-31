@@ -91,7 +91,7 @@
                 buttons: ['copy', 'csv', 'excel', 'print', 'pageLength']
             }
         },
-        pageLength: 20, // Set default number of records per page
+        pageLength: 5, // Set default number of records per page
         lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]], // Dropdown options
         scrollX: true,
         responsive: true,
@@ -164,8 +164,8 @@ new Chart(ctx, {
         onClick: (e, elements) => {
             if (elements.length > 0) {
                 const index = elements[0].index;
-                const userId = usercount[index]; // Assuming usercount[] = user IDs
-                const url = "{{ route('user.show', ':id') }}".replace(':id', userId);
+                const empCode = usercount[index]; // Assuming usercount[] = user CODEs
+                const url = "{{ route('user.show', ':id') }}".replace(':id', empCode);
                 window.location.href = url;
             }
         },
@@ -248,15 +248,15 @@ new Chart(ctx2, {
         onClick: (e, elements) => {
             if (elements.length > 0) {
                 const index = elements[0].index;
-                const userId = userleaveid[index]; // Assuming userleaveid[] = user IDs
-                const url = "{{ route('user.show', ':id') }}".replace(':id', userId);
+                const empCode = userleaveid[index]; // Assuming userleaveid[] = user CODEs
+                const url = "{{ route('user.show', ':id') }}".replace(':id', empCode);
                 window.location.href = url;
             }
         },
         plugins: {
             tooltip: {
                 callbacks: {
-                    label: (context) => `${context.label} (ID: ${userleavecount[context.dataIndex]})`
+                    label: (context) => `${context.label} (LeaveCount: ${userleavecount[context.dataIndex]})`
                 }
             }
         }

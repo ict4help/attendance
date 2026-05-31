@@ -33,10 +33,6 @@
                     <th>{{ __('general.Address') }}</th>                                       
                     <th>{{ __('general.Currency') }}</th>
                     <th>{{ __('general.Status') }}</th>
-                    <th>{{ __('general.CAS') }}</th>
-                    <th>{{ __('general.CASS') }}</th>
-                    <th>{{ __('general.TAX') }}</th>
-                    <th>{{ __('general.Meal_Ticket') }}</th>
                     <th>{{ __('general.Bank_Name') }}</th>
                     <th>{{ __('general.Bank_Account') }}</th> 
                     <th>{{ __('general.Website') }}</th>                   
@@ -64,16 +60,12 @@
                             <td>{{ $company->county }}</td>
                             <td>{{ $company->address }}</td>                                                       
                             <td>{!! $company->currencyName['currencyname'] ?? ''!!}</td>
-                            <td>{{ $company->status }}</td>
-                            <td>{{ $company->cas }}</td>
-                            <td>{{ $company->cass }}</td>
-                            <td>{{ $company->tax }}</td>
-                            <td>{{ $company->meal_ticket }}</td>
+                            <td>{!! __('general.' . $company->status) !!}</td>
                             <td>{{ $company->bank_name }}</td>
                             <td>{{ $company->bank_account }}</td> 
                             <td>{{ $company->website }}</td>                         
-                            <td>{!! $company->companyUserName['name'] ?? ''!!}</td>
-                            <td>{!! $company->companyUpdatedUserName['name'] ?? ''!!}</td>
+                            <td>{!! $company->createdUser['name'] ?? ''!!}</td>
+                            <td>{!! $company->updatedUser['name'] ?? ''!!}</td>
                             <td>
                                 <div class="input-group">
                                     <a href="{{ route('company.show',[$company->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></a>

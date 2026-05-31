@@ -17,7 +17,7 @@ return new class extends Migration
             $table->unsignedInteger('year');
             $table->unsignedInteger('month');
             $table->unsignedInteger('day');
-            $table->string('workday', 2);
+            $table->unsignedInteger('workday');
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();

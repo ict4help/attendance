@@ -79,11 +79,20 @@ Route::middleware('auth')->group(function () {
     Route::resource('contract', 'App\Http\Controllers\ContractsController');
     Route::post('contract_mass_destroy', [\App\Http\Controllers\ContractsController::class, 'massDestroy'])->name('contract.mass_destroy');
 
+    //ContractAnnex
+    Route::resource('contractannex', 'App\Http\Controllers\ContractAnnexesController');
+    Route::post('contractannex_mass_destroy', [\App\Http\Controllers\ContractAnnexesController::class, 'massDestroy'])->name('contractannex.mass_destroy');
+
     //Payroll
     Route::resource('payroll', 'App\Http\Controllers\PayrollsController');
     Route::post('payroll_mass_destroy', [App\Http\Controllers\PayrollsController::class, 'massDestroy'])->name('payroll.mass_destroy');
     Route::post('/payroll/generate', [App\Http\Controllers\PayrollsController::class, 'generate'])->name('payroll.generate');
     Route::get('/payroll/{id}/payslip', [App\Http\Controllers\PayrollsController::class, 'payslip'])->name('payroll.payslip');
+
+    //PayrollSetting
+    Route::resource('payrollsetting', 'App\Http\Controllers\PayrollSettingsController');
+    Route::post('payrollsetting_mass_destroy', [App\Http\Controllers\PayrollSettingsController::class, 'massDestroy'])->name('payrollsetting.mass_destroy');
+    Route::get('/payrollsetting/{id}/clone', [App\Http\Controllers\PayrollSettingsController::class, 'clonePayrollSetting'])->name('payrollsetting.clonePayrollSetting');
 
     //Company
     Route::resource('company', 'App\Http\Controllers\CompaniesController');
@@ -112,33 +121,25 @@ Route::middleware('auth')->group(function () {
     Route::resource('benefit', 'App\Http\Controllers\BenefitsController');
     Route::post('benefit_mass_destroy', [App\Http\Controllers\BenefitsController::class, 'massDestroy'])->name('benefit.mass_destroy');
 
-    //BenefitType
-    Route::resource('benefittype', 'App\Http\Controllers\BenefitTypesController');
-    Route::post('benefittype_mass_destroy', [App\Http\Controllers\BenefitTypesController::class, 'massDestroy'])->name('benefittype.mass_destroy');
-
     //Deduction
     Route::resource('deduction', 'App\Http\Controllers\DeductionsController');
     Route::post('deduction_mass_destroy', [App\Http\Controllers\DeductionsController::class, 'massDestroy'])->name('deduction.mass_destroy');
 
-    //DeductionType
-    Route::resource('deductiontype', 'App\Http\Controllers\DeductionTypesController');
-    Route::post('deductiontype_mass_destroy', [App\Http\Controllers\DeductionTypesController::class, 'massDestroy'])->name('deductiontype.mass_destroy');
+    //DeductionPersonCare
+    Route::resource('deductionpersoncare', 'App\Http\Controllers\DeductionPersonCaresController');
+    Route::post('deductionpersoncare_mass_destroy', [App\Http\Controllers\DeductionPersonCaresController::class, 'massDestroy'])->name('deductionpersoncare.mass_destroy');
 
-    //Earning
-    Route::resource('earning', 'App\Http\Controllers\EarningsController');
-    Route::post('earning_mass_destroy', [App\Http\Controllers\EarningController::class, 'massDestroy'])->name('earning.mass_destroy');
+    //Overtime
+    Route::resource('overtime', 'App\Http\Controllers\OvertimesController');
+    Route::post('overtime_mass_destroy', [App\Http\Controllers\OvertimesController::class, 'massDestroy'])->name('overtime.mass_destroy');
 
-    //ExpenseType
-    Route::resource('earningtype', 'App\Http\Controllers\EarningTypesController');
-    Route::post('expensetype_mass_destroy', [App\Http\Controllers\EarningTypesController::class, 'massDestroy'])->name('earningtype.mass_destroy');
+    //OvertimeType
+    Route::resource('overtimetype', 'App\Http\Controllers\OvertimeTypesController');
+    Route::post('overtimetype_mass_destroy', [App\Http\Controllers\OvertimeTypesController::class, 'massDestroy'])->name('overtimetype.mass_destroy');
 
-    //Expense
-    Route::resource('tax', 'App\Http\Controllers\TaxesController');
-    Route::post('tax_mass_destroy', [App\Http\Controllers\TaxesController::class, 'massDestroy'])->name('tax.mass_destroy');
-
-    //ExpenseType
-    Route::resource('taxtype', 'App\Http\Controllers\TaxTypesController');
-    Route::post('expensetype_mass_destroy', [App\Http\Controllers\TaxTypesController::class, 'massDestroy'])->name('taxtype.mass_destroy');
+    //Vacation
+    Route::resource('vacation', 'App\Http\Controllers\VacationsController');
+    Route::post('vacation_mass_destroy', [App\Http\Controllers\VacationsController::class, 'massDestroy'])->name('vacation.mass_destroy');
 
     //Artisan Commands
     Route::resource('command', 'App\Http\Controllers\CommandsController');

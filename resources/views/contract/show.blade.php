@@ -2,7 +2,7 @@
 
 @section('content')
 
-<title>{{ __('general.Users') }}</title>
+<title>{{ __('general.Contract') }}</title>
 
 @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
@@ -12,28 +12,28 @@
 		<div class="row">
 
 			<div class="col-md-4 mb-3">
-				<label class="form-label" for="empId">{{ __('general.Employee') }}</label>
-				<select class="form-select" name="emp_id" id="empId" aria-label="empId" disabled>
+				<label class="form-label" for="empCode">{{ __('general.Employee') }}</label>
+				<select class="form-select" name="emp_code" id="empCode" aria-label="empCode" disabled>
 					<option value="" disabled selected>{{ __('general.Placeholder') }}</option>
 					@foreach($employees as $employee)
-		                <option value="{{ $employee->id }}"
-		                    @if($employee->id == $contract->emp_id) selected @endif>
+		                <option value="{{ $employee->usercode }}"
+		                    @if($employee->id == $contract->emp_code) selected @endif>
 		                    {{ $employee->name }} - {{ $employee->departments->name }}
 		                </option>
 		            @endforeach
 				</select>
 			</div>
 
-			<div class="col-md-3 mb-3">
+			<div class="col-md-4 mb-3">
 				<label class="form-label" for="contractNumber">{{ __('general.Contract') }} {{ __('general.Number') }}</label>
 				<input type="text" name="contract_number" value="{{ $contract->contract_number  }}" id="contractNumber" class="form-control" aria-label="contractNumber" disabled>
 			</div>
 
-			<div class="col-md-3 mb-3">
+			<div class="col-md-4 mb-3">
 				<label class="form-label" for="contractType">{{ __('general.Type') }}</label>
 		        <select class="form-select" name="contract_type" id="contractType" aria-label="contractType" disabled>
 					@php
-		                $type1 = ['Fixed', 'Indefinite'];
+		                $type1 = ['Definite', 'Indefinite'];
 		            @endphp
 		            @foreach ($type1 as $type)
 		                <option value="{{ $type }}" {{ $contract->contract_type === $type ? 'selected' : '' }}>
@@ -65,14 +65,34 @@
 			</div>
 
 			<div class="col-md-2 mb-3">
-				<label class="form-label" for="payPerHour">{{ __('general.Pay_Per_Hour') }}</label>
-				<input type="number" min="0" step="0.01" name="pay_per_hour" value="{{ $contract->pay_per_hour  }}" id="payPerHour" class="form-control" aria-label="payPerHour" disabled>
+				<label class="form-label" for="hoursPerDay">{{ __('general.Hours_Per_Day') }}</label>
+				<input type="number" min="0" name="hours_per_day" value="{{ $contract->hours_per_day }}" id="hoursPerDay" class="form-control" aria-label="hoursPerDay" placeholder="1.5" disabled>
 			</div>
 
 			<div class="col-md-2 mb-3">
-				<label class="form-label" for="overtimeRate">{{ __('general.Overtime_Rate') }}</label>
-				<input type="number" min="0" step="0.01" name="overtime_rate" value="{{ $contract->overtime_rate  }}" id="overtimeRate" class="form-control" aria-label="overtimeRate" placeholder="1.5" disabled>
-			</div>		
+				<label class="form-label" for="contractVacation">{{ __('general.Vacation') }}</label>
+				<input type="number" min="0" name="vacation" value="{{ $contract->vacation }}" id="contractVacation" class="form-control" aria-label="contractVacation" disabled>
+			</div>
+
+			<div class="col-md-2 mb-3">
+				<label class="form-label" for="contractPersonCare">{{ __('general.Person_Care') }}</label>
+				<input type="number" min="0" name="pers_care" value="{{ $contract->pers_care }}" id="contractPersonCare" class="form-control" aria-label="contractPersonCare" disabled>
+			</div>
+			
+        	<div class="col-md-2 mb-3">
+				<label class="form-label" for="contractChildStudy">{{ __('general.Child_Study') }}</label>
+				<input type="number" min="0" name="child_study" value="{{ $contract->child_study }}" id="contractChildStudy" class="form-control" aria-label="contractChildStudy" disabled>
+			</div>
+
+			<div class="col-md-2 mb-3">
+				<label class="form-label" for="increasedFidelity">{{ __('general.Bonus_Fidelity') }} (%)</label>
+				<input type="number" min="0" name="fidelity" value="{{ $contract->fidelity }}" id="increasedFidelity" class="form-control" aria-label="increasedFidelity" placeholder="" disabled>
+			</div>
+
+			<div class="col-md-2 mb-3">
+				<label class="form-label" for="increasedTransport">{{ __('general.Bonus_Transport') }}</label>
+				<input type="number" min="0" name="transport" value="{{ $contract->transport }}" id="increasedTransport" class="form-control" aria-label="increasedTransport" placeholder="" disabled>
+			</div>
 
 			<div class="col-md-2 mb-3">
 				<label class="form-label" for="contractStatus">{{ __('general.Status') }}</label>

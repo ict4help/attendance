@@ -21,7 +21,7 @@ class UsersController extends Controller
     {
         //
         $count = User::count();
-        $users = User::orderBy('id', 'desc')->get();
+        $users = User::NotAdminSystem()->orderBy('id', 'desc')->get();
 
         return view('users.index', compact('count', 'users'));
     }
@@ -46,14 +46,7 @@ class UsersController extends Controller
         //
         $validated = request()->validate(
             [
-                'usercode' => 'required',
-                'email' => 'required|email',
-                'name' => 'required|string|max:100',
                 'password' => ['required', Password::default()],
-                'roleid' => 'required',
-                'depid' => 'required',
-                'salary' => 'required',
-                'vacation' => 'vacation',
             ]
         );
 
@@ -66,6 +59,11 @@ class UsersController extends Controller
         $request->roleid = Request::get('roleid');
         $request->status = Request::get('status');
         $request->depid = Request::get('depid');
+        $request->salary = Request::get('salary');
+        $request->vacation = Request::get('vacation');
+        $request->birthday = Request::get('birthday');
+        $request->pers_care = Request::get('pers_care');
+        $request->child_study = Request::get('child_study');
         $request->created_by = Auth::user()->id;
         $request->updated_by = Auth::user()->id;
 
@@ -91,7 +89,7 @@ class UsersController extends Controller
     public function edit(string $id)
     {
         //
-        $user = User::findOrFail($id);
+        $user = User::NotAdminSystem()->findOrFail($id);
 
         if (($user->name == 'Admin' AND $user->roleid == 'Admin') OR ($user->name == 'System' AND $user->email == 'system@admin.com')) {
 
@@ -125,7 +123,9 @@ class UsersController extends Controller
             $request->depid = Request::get('depid');
             $request->salary = Request::get('salary');
             $request->vacation = Request::get('vacation');
-            $request->created_by = Auth::user()->id;
+            $request->birthday = Request::get('birthday');
+            $request->pers_care = Request::get('pers_care');
+            $request->child_study = Request::get('child_study');
             $request->updated_by = Auth::user()->id;
 
             $request->save();
@@ -139,7 +139,9 @@ class UsersController extends Controller
             $request->depid = Request::get('depid');
             $request->salary = Request::get('salary');
             $request->vacation = Request::get('vacation');
-            $request->created_by = Auth::user()->id;
+            $request->birthday = Request::get('birthday');
+            $request->pers_care = Request::get('pers_care');
+            $request->child_study = Request::get('child_study');
             $request->updated_by = Auth::user()->id;
 
             $request->save();
@@ -160,7 +162,7 @@ class UsersController extends Controller
             return redirect()->back()->with('error', __('general.Delete_Not_Allowed_Admin'));
 
         }else{
-            $leaves = Leave::where('userid', $user->id)->get();
+            $leaves = Leave::where('emp_code', $user->usercode)->get();
             //dd($leaves);
             foreach ($leaves as $leave) {
                 $leave = Leave::findOrFail($leave->id);

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('typename', 45)->unique();
             $table->string('ispaid', 3);
+            $table->string('isworkingday', 3);
             $table->unsignedInteger('created_by');
             $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();

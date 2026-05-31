@@ -19,7 +19,7 @@
 
             <div class="col-sm-8 mb-4">
                 <label class="form-label" for="expenseTypeName">{{ __('general.Name') }}</label>
-                <input type="text" name="name" value="{{ $expensetype->name }}" id="expenseTypeName" class="form-control" aria-label="expenseTypeName" required placeholder="">
+                <input type="text" name="name" value="{{ $expensetype->name }}" id="expenseTypeName" class="form-control" aria-label="expenseTypeName" required placeholder="{{ __('general.ExpenseType_Placeholder') }}">
             </div>
 
             <div class="col-md-4 mb-3">

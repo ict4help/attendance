@@ -47,7 +47,7 @@
                             <td>{{ $country->codecaen }}</td>
                             <td>{{ $country->phonecode }}</td>
                             <td>{{ $country->urlsuffix }}</td>
-                            <td>{{ $country->status }}</td>
+                            <td>{!! __('general.' . $country->status) !!}</td>
                             <td>{!! $country->countryUserName['name'] ?? ''!!}</td>
                             <td>{!! $country->countryUpdatedUserName['name'] ?? ''!!}</td>
                             <td>

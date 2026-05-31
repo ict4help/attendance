@@ -31,11 +31,17 @@ class CompaniesController extends Controller
     public function create()
     {
         //
-        $companies = Company::active()->orderBy('id', 'desc')->get();
-        $countries = Country::active()->orderBy('id', 'desc')->get();
-        $curencies = Currency::active()->orderBy('id', 'desc')->get();
+        $companyexist = Company::first();
 
-        return view('company.create', compact('companies', 'countries', 'curencies'));
+        if ($companyexist) {
+            return back()->with('error', __('general.Allowed_Only_One_Company'));
+        }else{
+            $companies = Company::active()->orderBy('id', 'desc')->get();
+            $countries = Country::active()->orderBy('id', 'desc')->get();
+            $curencies = Currency::active()->orderBy('id', 'desc')->get();
+
+            return view('company.create', compact('companies', 'countries', 'curencies'));
+        }        
     }
 
     /**
@@ -62,17 +68,13 @@ class CompaniesController extends Controller
         $request->website = Request::get('website');
         $request->default_currency = Request::get('default_currency');
         $request->status = Request::get('status');
-        $request->cas = Request::get('cas');
-        $request->cass = Request::get('cass');
-        $request->tax = Request::get('tax');
-        $request->meal_ticket = Request::get('meal_ticket');
         $request->note = Request::get('note');
         $request->term = Request::get('term');
         $request->created_by = Auth::user()->id;
 
         $request->save();
 
-        return redirect()->route('company.index')->with('success', 'The record was saved!');
+        return redirect()->route('company.index')->with('success', __('general.Created_Successfully'));
     }
 
     /**
@@ -125,17 +127,13 @@ class CompaniesController extends Controller
         $request->website = Request::get('website');
         $request->default_currency = Request::get('default_currency');
         $request->status = Request::get('status');
-        $request->cas = Request::get('cas');
-        $request->cass = Request::get('cass');
-        $request->tax = Request::get('tax');
-        $request->meal_ticket = Request::get('meal_ticket');
         $request->note = Request::get('note');
         $request->term = Request::get('term');
         $request->updated_by = Auth::user()->id;
 
         $request->save();
 
-        return redirect()->route('company.index')->with('success', 'The record was updated!');
+        return redirect()->route('company.index')->with('success', __('general.Updated_Successfully'));
     }
 
     /**
@@ -149,7 +147,7 @@ class CompaniesController extends Controller
         if (Auth::user()->roleid == 'HR') {
             $companies->delete();
 
-            return redirect()->route('company.index')->with('success', __('Deleted Successfully'));
+            return redirect()->route('company.index')->with('success', __('general.Deleted_Successfully'));
 
         }else{
         

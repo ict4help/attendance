@@ -2,7 +2,7 @@
 
 @section('content')
 
-@section('title', __('general.Contracts_View'))
+@section('title', __('general.Contract'))
 
 @if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
 
@@ -31,10 +31,6 @@
                     <th>{{ __('general.Type') }}</th>
                     <th>{{ __('general.Start_Date') }}</th>
                     <th>{{ __('general.End_Date') }}</th>
-                    <th>{{ __('general.Salary') }}</th>
-                    <th>{{ __('general.Currency') }}</th>
-                    <th>{{ __('general.Pay_Per_Hour') }}</th>
-                    <th>{{ __('general.Overtime_Rate') }}</th>                    
                     <th>{{ __('general.Status') }}</th>
                     <th>{{__('general.Options') }}</th>
                 </tr>
@@ -48,14 +44,10 @@
                             <td>{!! $contract->id !!}</td>
                             <td>{!! $contract->employee['name'] ?? '' !!}</td>
                             <td>{!! $contract->contract_number !!}</td>
-                            <td>{!! $contract->contract_type !!}</td>
+                            <td>{!! __('general.' . $contract->contract_type) !!}</td>
                             <td>{!! $contract->start_date !!}</td>
                             <td>{!! $contract->end_date !!}</td>
-                            <td>{!! $contract->base_salary !!}</td>
-                            <td>{!! $contract->currencyName['currencyname'] ?? '' !!}</td>
-                            <td>{!! $contract->pay_per_hour !!}</td>
-                            <td>{!! $contract->overtime_rate !!}</td>                            
-                            <td>{!! $contract->status !!}</td>
+                            <td>{!! __('general.' . $contract->status) !!}</td>
                             <td>
                                 <a href="{{ route('contract.show',[$contract->id]) }}" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.View') }}"><i class="bi bi-binoculars"></i></a>
                                 <a href="{{ route('contract.edit',[$contract->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ __('general.Edit') }}"><i class="bi bi-pencil-square"></i></a>

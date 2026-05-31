@@ -49,7 +49,7 @@
         .right { text-align: right; }
 
         .total {
-            font-size: 14px;
+            font-size: 12px;
             font-weight: bold;
         }
 
@@ -74,13 +74,13 @@
         <table>
             <tr>
                 <td class="box">
-                    <strong>Company</strong><br>
+                    <strong>{{ __('general.Company') }}</strong><br>
                     {{ config('app.name') }}<br>
-                    CUI: RO123456<br>
-                    IBAN: RO00BANK0000000000
+                    {{ __('general.CUI') }}: RO123456<br>
+                    {{ __('general.Bank_Account') }}: RO00BANK0000000000
                 </td>
                 <td class="box">
-                    <strong>Employee</strong><br>
+                    <strong>{{ __('general.Employee') }}</strong><br>
                     {{ $user->name }}<br>
                     ID: {{ $user->id }}<br>
                     Email: {{ $user->email }}
@@ -94,12 +94,14 @@
         <div class="section-title">Work Summary</div>
         <table>
             <tr>
-                <th>Worked Days</th>
-                <th>Paid Leave</th>
-                <th>Unpaid Leave</th>
+                <th>{{ __('general.Worked_Days') }}</th>
+                <th>{{ __('general.Worked_Hours') }}</th>
+                <th>{{ __('general.Paid_Leave') }}</th>
+                <th>{{ __('general.Unpaid_Leave') }}</th>
             </tr>
             <tr>
-                <td>{{ $payroll->workedhours / 8 }}</td>
+                <td>{{ $payroll->workeddays ?? 0 }}</td>
+                <td>{{ $payroll->workedhours ?? 0 }}</td>
                 <td>{{ $payroll->paidleavedays ?? 0 }}</td>
                 <td>{{ $payroll->unpaidleavedays ?? 0 }}</td>
             </tr>
@@ -108,23 +110,23 @@
 
     {{-- EARNINGS --}}
     <div class="section">
-        <div class="section-title">Brut Salary</div>
+        <div class="section-title">{{ __('general.Salary') }}</div>
         <table>
             <tr>
-                <th>Description</th>
-                <th class="right">Amount</th>
+                <th>{{ __('general.Description') }}</th>
+                <th class="right">{{ __('general.Amount') }}</th>
             </tr>
 
             <tr>
-                <td>Base Salary</td>
-                <td class="right">{{ number_format($user->salary, 2) }}</td>
+                <td>{{ __('general.Base_Salary') }}</td>
+                <td class="right">@money($user->salary)</td>
             </tr>
 
             @if(isset($payroll->earnings))
                 @foreach($payroll->earnings as $e)
                     <tr>
                         <td>{{ $e->type->name ?? 'Earning' }}</td>
-                        <td class="right">{{ number_format($e->amount, 2) }}</td>
+                        <td class="right">@money($e->amount)</td>
                     </tr>
                 @endforeach
             @endif
@@ -132,93 +134,132 @@
         </table>
     </div>
 
-    {{-- BENEFITS --}}
+    {{-- OVERTIME --}}
     <div class="section">
-        <div class="section-title">Benefits</div>
+        <div class="section-title">{{ __('general.Overtime') }}</div>
+
         <table>
             <tr>
-                <th>Description</th>
-                <th class="right">Amount</th>
+                <th>{{ __('general.Description') }}</th>
+                <th class="right">{{ __('general.Hours') }}</th>
+                <th class="right">{{ __('general.Amount') }}</th>
             </tr>
-
-            @if(isset($payroll->benefits))
-                @foreach($payroll->benefits as $b)
-                    <tr>
-                        <td>{{ $b->type->name ?? 'Benefit' }}</td>
-                        <td class="right">{{ number_format($b->amount, 2) }}</td>
-                    </tr>
-                @endforeach
-            @endif
-
             <tr>
-                <td class="total">Total Benefits</td>
-                <td class="right total">{{ number_format($payroll->taxable_additions + $payroll->non_taxable_additions, 2) }}</td>
+                <td class="total">{{ __('general.Total_Overtime_Pay') }}</td>
+                <td class="right">@money($payroll->overtimehours)</td>
+                <td class="right total">@money($payroll->overtimepay)</td>
+            </tr>
+        </table>
+    </div>
+
+    {{-- BENEFITS --}}
+    <div class="section">
+        <div class="section-title">{{ __('general.Benefits') }}</div>
+        <table>
+            <tr>
+                <th>{{ __('general.Description') }}</th>
+                <th class="right">{{ __('general.Amount') }}</th>
+            </tr>
+            <tr>
+                <td class="total">{{ __('general.Bonus_Fidelity') }}</td>
+                <td class="right total">@money($payroll->bonusfidelity)</td>
+            </tr>
+            <tr>
+                <td class="total">{{ __('general.Bonus_Transport') }}</td>
+                <td class="right total">@money($payroll->bonustransport)</td>
+            </tr>
+        </table>
+    </div>
+
+    {{-- VACATION --}}
+    <div class="section">
+        <div class="section-title">{{ __('general.Vacation') }}</div>
+
+        <table>
+            <tr>
+                <th>{{ __('general.Description') }}</th>
+                <th class="right">{{ __('general.Days') }}</th>
+                <th class="right">{{ __('general.Amount') }}</th>
+            </tr>
+            <tr>
+                <td class="total">{{ __('general.Vacation') }}</td>
+                <td class="right">@money($payroll->vacationdays)</td>
+                <td class="right total">@money($payroll->vacationpay)</td>
             </tr>
         </table>
     </div>
 
     {{-- DEDUCTIONS --}}
     <div class="section">
-        <div class="section-title">Deductions</div>
+        <div class="section-title">{{ __('general.Deductions') }}</div>
         <table>
             <tr>
-                <th>Description</th>
-                <th class="right">Amount</th>
+                <th>{{ __('general.Description') }}</th>
+                <th class="right">{{ __('general.Amount') }}</th>
             </tr>
-
-            @if(isset($payroll->deductions))
-                @foreach($payroll->deductions as $d)
-                    <tr>
-                        <td>{{ $d->type->name ?? 'Deduction' }}</td>
-                        <td class="right">-{{ number_format($d->amount, 2) }}</td>
-                    </tr>
-                @endforeach
-            @endif
-
             <tr>
-                <td class="total">Total Deductions</td>
-                <td class="right total">-{{ number_format($payroll->deductions ?? 0, 2) }}</td>
+                <td class="total">{{ __('general.Under_Years_Old_Short') }}</td>
+                <td class="right total">@money($payroll->underxyear)</td>
+            </tr>
+            <tr>
+                <td class="total">{{ __('general.Person_Care') }}</td>
+                <td class="right total">@money($payroll->personcare)</td>
+            </tr>
+            <tr>
+                <td class="total">{{ __('general.Child_Study') }}</td>
+                <td class="right total">@money($payroll->childstudy)</td>
             </tr>
         </table>
     </div>
 
     {{-- TAXES --}}
     <div class="section">
-        <div class="section-title">Taxes</div>
-
-        @php
-            $cas = $payroll->gross * ($company->cas ?? 0);
-            $cass = $payroll->gross * ($company->cass ?? 0);
-            $taxable = $payroll->gross - ($cas + $cass);
-            $tax = $taxable * ($company->tax ?? 0);
-        @endphp
+        <div class="section-title">{{ __('general.Taxes') }}</div>
 
         <table>
             <tr>
-                <th>Description</th>
+                <th>{{ __('general.Description') }}</th>
                 <th class="right">Amount</th>
             </tr>
             <tr>
-                <td>CAS</td>
-                <td class="right">{{ number_format($cas, 2) }}</td>
+                <td>{{ __('general.CAS') }}</td>
+                <td class="right">@money($payroll->cas)</td>
             </tr>
             <tr>
-                <td>CASS</td>
-                <td class="right">{{ number_format($cass, 2) }}</td>
+                <td>{{ __('general.CASS') }}</td>
+                <td class="right">@money($payroll->cass)</td>
             </tr>
             <tr>
-                <td>Income Tax</td>
-                <td class="right">{{ number_format($tax, 2) }}</td>
+                <td>{{ __('general.Income_Tax') }}</td>
+                <td class="right">@money($payroll->tax)</td>
             </tr>
         </table>
     </div>
 
     {{-- NET --}}
     <div class="section">
+        <div class="section-title">{{ __('general.Salary') }}</div>
+
         <table>
-            <tr class="total">
-                <td>NET SALARY</td>
-                <td class="right">{{ number_format($payroll->net, 2) }}</td>
+            <tr>
+                <td>{{ __('general.Net_Salary') }}</td>
+                <td class="right">@money($payroll->netsalary)</td>
+            </tr>
+            <tr>
+                <td>{{ __('general.Meal_Ticket') }}</td>
+                <td class="right">@money($payroll->mealticket)</td>
+            </tr>
+            <tr>
+                <td>{{ __('general.Gift_Ticket') }}</td>
+                <td class="right">@money($payroll->giftticket)</td>
+            </tr>
+            <tr>
+                <td>{{ __('general.Advance') }}</td>
+                <td class="right">@money($payroll->advancesalary)</td>
+            </tr>
+            <tr>
+                <td class="total">{{ __('general.Remain_Salary') }}</td>
+                <td class="right total">@money($payroll->remainsalary)</td>
             </tr>
         </table>
     </div>
@@ -229,11 +270,11 @@
             <tr>
                 <td style="text-align:center;">
                     ___________________<br>
-                    Employer Signature
+                    {{ __('general.Employer_Signature') }}
                 </td>
                 <td style="text-align:center;">
                     ___________________<br>
-                    Employee Signature
+                    {{ __('general.Employee_Signature') }}
                 </td>
             </tr>
         </table>

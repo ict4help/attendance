@@ -48,7 +48,7 @@ use Carbon\Carbon;
                         <tbody>
                             @foreach ($filterMonths as $filterMonth)
 
-                                @foreach ($allLeaves as $userid => $userLeaves)
+                                @foreach ($allLeaves as $emp_code => $userLeaves)
                                     @php
                                         $user = $userLeaves->first()->user;
                                         $userName = $user->name ?? 'Unknown';
@@ -68,16 +68,15 @@ use Carbon\Carbon;
                                                     $date = Carbon::create($filterYear, $filterMonth, $day);
                                                     $isWeekend = $date->isWeekend();
 
-                                                    $status = $isWeekend
-                                                        ? 'Weekend'
-                                                        : optional($monthLeaves->first(fn($leave) => $date->between($leave->leavedatefrom, $leave->leavedateto)))->leavestatus
-                                                            ?? 'None';
+                                                    $leave = $monthLeaves->first(fn($leave) => $date->between($leave->leavedatefrom, $leave->leavedateto));
+
+                                                    $status = $isWeekend ? 'Weekend' : optional($leave)->leavestatus ?? 'None';
                                                 @endphp
 
                                                 <td>
                                                     @switch($status)
                                                         @case('Approved')
-                                                            <span class="badge bg-danger">✘</span>
+                                                            <span class="badge bg-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="{{ optional($leave->type)->typename }}">✘</span>
                                                             @break
                                                         @case('Weekend')
                                                             <span class="text-muted">-</span>

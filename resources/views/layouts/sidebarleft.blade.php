@@ -8,7 +8,40 @@
 		<i class="bi bi-house px-2 fs-5"></i>{{ __('general.Dashboard') }}
 	</a>
 
+	<a href="{{ route('leave.index') }}" class="btn text-light text-start" type="button">
+		<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Leave') }}
+	</a>
+
+	<a class="btn text-light text-start"  href="{{ route('leavetype.index') }}" type="button">
+		<i class="bi bi-briefcase start-0 px-2 fs-5"></i>{{ __('general.LeaveType') }}
+	</a>
+
+	<a href="{{ route('holiday.index') }}" class="btn text-light text-start">
+		<i class="bi bi-flag px-2 fs-5"></i>{{ __('general.Holidays') }}
+	</a>
+
+	<a href="{{ route('attendance-main.index') }}" class="btn text-light text-start" type="button">
+		<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Attendance') }}
+	</a>
+
+	<hr>
+
 	@if(Auth::user()->roleid == 'Admin' OR Auth::user()->roleid == 'HR')
+
+		<a href="{{ route('overtime.index') }}" class="btn text-light text-start">
+			<i class="bi bi-flag px-2 fs-5"></i>{{ __('general.Overtime') }}
+		</a>
+
+		<a href="{{ route('overtimetype.index') }}" class="btn text-light text-start">
+			<i class="bi bi-flag px-2 fs-5"></i>{{ __('general.OvertimeType') }}
+		</a>
+
+		<a href="{{ route('vacation.index') }}" class="btn text-light text-start">
+			<i class="bi bi-flag px-2 fs-5"></i>{{ __('general.Vacation') }}
+		</a>
+
+		<hr>
+
 		<div class="dropdown mb-2">
 			<button class="btn text-light text-start dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
 				<i class="bi bi-people px-2 fs-5"></i>{{ __('general.Users') }}
@@ -62,6 +95,9 @@
 		<a href="{{ route('contract.index') }}" class="btn text-light text-start" type="button">
 			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Contract') }}
 		</a>
+		<a href="{{ route('contractannex.index') }}" class="btn text-light text-start" type="button">
+			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Contract_Annex') }}
+		</a>
 
 		<hr>
 
@@ -79,44 +115,24 @@
 			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Benefit') }}
 		</a>
 
-		<a href="{{ route('benefittype.index') }}" class="btn text-light text-start" type="button">
-			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.BenefitType') }}
-		</a>
-
 		<hr>
 
 		<a href="{{ route('deduction.index') }}" class="btn text-light text-start" type="button">
 			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Deduction') }}
 		</a>
 
-		<a href="{{ route('deductiontype.index') }}" class="btn text-light text-start" type="button">
-			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.DeductionType') }}
-		</a>
-
-		<hr>
-
-		<a href="{{ route('earning.index') }}" class="btn text-light text-start" type="button">
-			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Earning') }}
-		</a>
-
-		<a href="{{ route('earningtype.index') }}" class="btn text-light text-start" type="button">
-			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.EarningType') }}
-		</a>
-
-		<hr>
-
-		<a href="{{ route('tax.index') }}" class="btn text-light text-start" type="button">
-			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Tax') }}
-		</a>
-
-		<a href="{{ route('taxtype.index') }}" class="btn text-light text-start" type="button">
-			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.TaxType') }}
+		<a href="{{ route('deductionpersoncare.index') }}" class="btn text-light text-start" type="button">
+			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.DeductionPersonCare') }}
 		</a>
 
 		<hr>
 
 		<a href="{{ route('payroll.index') }}" class="btn text-light text-start" type="button">
 			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Payroll') }}
+		</a>
+
+		<a href="{{ route('payrollsetting.index') }}" class="btn text-light text-start" type="button">
+			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.PayrollSetting') }}
 		</a>
 
 		<form method="POST" action="{{ route('payroll.generate') }}">
@@ -133,7 +149,7 @@
 			<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Overview') }}
 		</a>
 
-		<hr>		
+		<hr>
 
 	@elseif(Auth::user()->roleid == 'Manager')        
 		<a class="btn text-light text-start"  href="{{ route('leave.leaveRequest') }}" type="button">
@@ -146,24 +162,6 @@
 	@else 
 	@endif
 
-	<a href="{{ route('leave.index') }}" class="btn text-light text-start" type="button">
-		<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Leave') }}
-	</a>
-
-	<a class="btn text-light text-start"  href="{{ route('leavetype.index') }}" type="button">
-		<i class="bi bi-briefcase start-0 px-2 fs-5"></i>{{ __('general.LeaveType') }}
-	</a>
-
-	<a href="{{ route('holiday.index') }}" class="btn text-light text-start">
-		<i class="bi bi-flag px-2 fs-5"></i>{{ __('general.Holidays') }}
-	</a>
-
-	<a href="{{ route('attendance-main.index') }}" class="btn text-light text-start" type="button">
-		<i class="bi bi-person-badge start-0 px-2 fs-4"></i>{{ __('general.Attendance') }}
-	</a>
-
-	<hr>
-
 	<a href="{{ url('documentation') }}"class="btn text-light text-start" type="button">
 		<i class="bi bi-file-earmark-text start-0 px-2 fs-5"></i>{{ __('general.Documentation') }}
 	</a>
@@ -174,8 +172,7 @@
 		<button class="btn btn-dark text-start" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNavOffconvas" aria-expanded="false" aria-controls="collapseNavOffconvas">
 			<i class="bi bi-info-square start-0 px-2 fs-5"></i>{{ __('general.Good_To_Know') }}
 		</button>
-
-	</div>
+	</div><hr>
 	<div class="collapse" id="collapseNavOffconvas">
 		<div class="card card-body">
 			@if(Auth::user()->roleid == 'Admin')

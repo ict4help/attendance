@@ -14,13 +14,13 @@
         <div class="row">
 
             <div class="col-md-3 mb-3">
-                <label class="form-label" for="empId">{{ __('general.Employee') }}</label>
-                <select class="form-select" name="emp_id" id="empId" aria-label="empId" disabled>
+                <label class="form-label" for="empCode">{{ __('general.Employee') }}</label>
+                <select class="form-select" name="emp_code" id="empCode" aria-label="empCode" disabled>
                     <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
                     @foreach($employees as $employee)
-                        <option value="{{ $employee->id }}"
-                            @if($employee->id == $expense->emp_id) selected @endif>
-                            {{ $employee->name }} - {{ $employee->departments->name }}
+                        <option value="{{ $employee->usercode }}"
+                            @if($employee->id == $expense->emp_code) selected @endif>
+                            {{ $employee->name }} - {{ $employee->usercode }} - {{ $employee->departments->name }}
                         </option>
                     @endforeach
                 </select>

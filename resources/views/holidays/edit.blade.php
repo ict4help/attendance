@@ -25,7 +25,7 @@
         <div class="col-6">
             <div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
               <label class="input-group-text text-success" for="workDay">{{ __('general.Working_Days') }}</label>
-              <input type="text" name="workday" value="{{ $holidays->workday }}" id="workDay" class="form-control" aria-label="workDay" readonly="true">
+              <input type="number" min="0" step="1" name="workday" value="{{ $holidays->workday }}" id="workDay" class="form-control" aria-label="workDay" readonly="true">
             </div>
         </div>
     </div>

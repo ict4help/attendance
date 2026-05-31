@@ -15,30 +15,69 @@
         <div class="row">
 
             <div class="col-md-3 mb-3">
-                <label class="form-label" for="empId">{{ __('general.Employee') }}</label>
-                <select class="form-select" name="emp_id" id="empId" aria-label="empId" required>
-                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
-                    @foreach($employees as $employee) <option value="{{ $employee->id }}">{{ $employee->name }} - {{ $employee->departments->name }}</option>@endforeach
-                </select>
+                <label class="form-label" for="deductionDate">{{ __('general.Date') }} ({{ __('general.Select_Any_Date') }})</label>
+                <input type="date" name="deduction_date" value="{{ old('deduction_date') }}" id="deductionAmount" class="form-control" aria-label="deductionAmount" required>
             </div>
 
-            <div class="col-md-3 mb-3">
-                <label class="form-label" for="deductionType">{{ __('general.Type') }}</label>
-                <select class="form-select" name="type_id" id="deductionType" aria-label="deductionType" required>
-                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
-                    @foreach($types as $type) <option value="{{ $type->id }}">{{ $type->name }}</option>@endforeach
-                </select>
+            <div class="col-sm-3 mb-4">
+                <label class="form-label" for="deductionName">{{ __('general.Name') }}</label>
+                <input type="text" name="name" maxlength="45" id="deductionName" class="form-control" aria-label="deductionName" required placeholder="45 char.">
             </div>
 
-            <div class="col-md-3 mb-3">
+            <div class="col-sm-2 mb-4">
+                <label class="form-label" for="deductionCode">{{ __('general.Code') }}</label>
+                <input type="text" name="deduction_code" maxlength="10" id="deductionCode" class="form-control" aria-label="deductionCode" pattern="^[A-Z0-9\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z0-9\s]/g, '').toUpperCase()" style="text-transform: uppercase;" required placeholder="10 char.">
+            </div>            
+
+            <div class="col-md-2 mb-3">
                 <label class="form-label" for="deductionAmount">{{ __('general.Amount') }}</label>
                 <input type="number" min="0" step="0.01" name="amount" value="{{ old('amount') }}" id="deductionAmount" class="form-control" aria-label="deductionAmount" required>
             </div>
 
-            <div class="col-md-3 mb-3">
-                <label class="form-label" for="deductionDate">{{ __('general.Date') }}</label>
-                <input type="date" name="deduction_date" value="{{ old('deduction_date') }}" id="deductionAmount" class="form-control" aria-label="deductionAmount" required>
+            <div class="col-md-2 mb-3">
+                <label class="form-label" for="calcType">{{ __('general.CalcType') }}</label>
+                <select class="form-select" name="calc_type" id="calcType" aria-label="calcType" required>
+                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
+                    <option value="{{ __('Fixed') }}">{{ __('general.Fixed') }}</option>
+                    <option value="{{ __('Percentage') }}">{{ __('general.Percentage') }}</option>
+                </select>
             </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label" for="isCAS">{{ __('general.CAS') }}</label>
+                <select class="form-select" name="is_cas" id="isCAS" aria-label="isCAS" required>
+                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
+                    <option value="{{ __('YES') }}">{{ __('general.YES') }}</option>
+                    <option value="{{ __('NO') }}">{{ __('general.NO') }}</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label" for="isCASS">{{ __('general.CASS') }}</label>
+                <select class="form-select" name="is_cass" id="isCASS" aria-label="isCASS" required>
+                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
+                    <option value="{{ __('YES') }}">{{ __('general.YES') }}</option>
+                    <option value="{{ __('NO') }}">{{ __('general.NO') }}</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label" for="isTaxable">{{ __('general.IsTaxable') }}</label>
+                <select class="form-select" name="is_taxable" id="isTaxable" aria-label="isTaxable" required>
+                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
+                    <option value="{{ __('YES') }}">{{ __('general.YES') }}</option>
+                    <option value="{{ __('NO') }}">{{ __('general.NO') }}</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label" for="Status">{{ __('general.Status') }}</label>
+                <select class="form-select" name="status" id="Status" aria-label="Status" required>
+                    <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
+                    <option value="{{ __('Active') }}">{{ __('general.Active') }}</option>
+                    <option value="{{ __('Inactive') }}">{{ __('general.Inactive') }}</option>
+                </select>
+            </div>           
         </div>
 
             <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
@@ -53,4 +92,19 @@
     {{ __('Forbiden access') }}
     </div>
 @endif
-@stop
+
+@endsection
+
+@section('javascript')
+
+<script>
+    ['deductionCode'].forEach(function(id) {
+        document.getElementById(id).addEventListener('keypress', function(e) {
+            if (e.key === ' ') {
+                e.preventDefault();
+            }
+        });
+    });
+</script>
+
+@endsection

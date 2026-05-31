@@ -40,7 +40,9 @@ return [
     'Cancel' => 'Cancel',
     'Delete' => 'Delete',
     'Delete_Confirm' => 'Are you sure?',
-    'Delete_Not_Allowed_Admin' => 'The user cannot be deleted!',
+    'Delete_Not_Allowed' => 'The record cannot be deleted. Please contact Admin!',
+    'Delete_Not_Allowed_Admin' => 'The record cannot be deleted. Please contact Admin!',
+    'Delete_Not_Allowed_HR' => 'The record cannot be deleted. Please contact Admin or HR!',
     'Delete_Not_Allowed_Department' => 'The ICT and HR departments cannot be deleted!',
     'Enabled' => 'Enabled',
     'Disabled' => "Disabled",
@@ -100,6 +102,13 @@ return [
     'Date' => "Date",
     'Forbiden_Action' => 'Forbiden Action',
     'Value' => 'Value',
+    'DP' => 'DP',
+    'Personal_Deduction' => 'Personal Deduction (PD)',
+    'Hour' => 'Hour',
+    'Hours' => 'Hours',
+    'Quantity' => 'Quantity',
+    'Select_Any_Date' => 'Select any date. Will be considered only YYY-mm',
+    'Code' => 'Code',
 
     //Registration and Login
     'One_Lower_Word_Only' => 'One lowercase word only',
@@ -167,6 +176,9 @@ return [
     'User_HR_Description' => "HR users who handle this Application should have 2 accounts, one as Employee with User Role and one with HR Role.",
     'Update_Admin_System_Denied' => "The user cannot be edited!",
     'Vacation' => 'Vacation',
+    'Birthday' => 'Birthday',
+    'Person_Care' => 'Person Care',
+    'Child_Study' => 'Child Study',
 
     //Department
     'Department' => "Department",
@@ -220,6 +232,8 @@ return [
     'LeaveType_Create' => "Leave Type | Create",
     'LeaveType_Edit' => "Leave Type | Edit",
     'IsPaid' => "Is Paid",
+    'IsWorkingDay' => "Is Working Day",
+    'LeaveType_Name_Placeholder' => 'Maternity, Private, Work from Home, Medical, Holiday...',
 
     //Attendance
     'Attendance' => "Attendance",
@@ -286,10 +300,7 @@ return [
     'Logs' => "Logs",
 
     //Company
-    'Company' => 'Company',
-    'CAS' => 'Social Security TAX',
-    'CASS' => 'Health Insurance TAX',
-    'TAX' => 'Income TAX',
+    'Company' => 'Company',    
     'VAT' => 'VAT',
     'CUI' => 'CUI',
     'CIF' => 'CIF',
@@ -300,8 +311,8 @@ return [
     'Address' => 'Address',
     'Bank_Name' => 'Bank Name',
     'Bank_Account' => 'Bank Account',
-    'Website' => 'Website',
-    'Meal_Ticket' => 'Meal Tickets',
+    'Website' => 'Website',    
+    'Allowed_Only_One_Company' => 'Allowed only one company!',       
 
     //Country
     'Country' => 'Country',
@@ -322,27 +333,71 @@ return [
     //Contract
     'Contract' => 'Contract',
     'Contracts' => 'Contracts',
-    'Salary' => 'Salary',
-    'Pay_Per_Hour' => 'Pay Per Hour',
-    'Overtime_Rate' => 'Overtime Rate',
     'Fixed' => 'Fixed',
+    'Definite' => 'Definite',
     'Indefinite' => 'Indefinite',
     'Start_Date' => 'Start Date',
     'End_Date' => 'End Date',
+    'Contract_HR_Description' => 'If you create a new Contract for the same User, then the previous one will change the status to Inactive and the End_Date to current date (Today) automatically',
+
+    //Contract Annex
+    'Contract_Annex' => 'Contract Annex',
+    'Contract_Annexes' => 'Contract Annexes',
+    'Salary' => 'Salary',
+    'Pay_Per_Hour' => 'Pay Per Hour',
+    'Hours_Per_Day' => 'Hours Per Day',
+    'Fidelity' => 'Fidelity',
+    'Transport' => 'Transport',
+    'Bonus_Fidelity' => 'Fidelity Bonus',
+    'Bonus_Transport' => 'Transport Bonus',
 
     //Payroll
     'Payroll' => 'Payroll',
+    'PayrollSetting' => 'Payroll Setting',
+    'Min_Salary' => 'Min Salary',
+    'Base_Salary' => 'Base Salary',
+    'Meal_Ticket' => 'Meal Tickets',
+    'Labour_Hours' => 'Labour Hours',
+    'Gift_Ticket' => 'Gift Ticket',    
     'Generate' => 'Generate',
     'Worked_Days' => 'Worked Days',
+    'Per_Week' => 'Per Week',
     'Paid_Leave' => 'Paid Leave',
     'Unpaid_Leave' => 'Unpaid Leave',
     'Brut' => 'Brut',
     'Total_Tax' => 'Total Taxes',
     'Net' => 'Net',
     'Payslip' => 'Payslip',
+    'Worked_Hours' => 'Worked Hours',
+    'Sal_Worked_Hours_Awarded' => 'Salary Awarded',
+    'Sal_Worked_Hours' => 'Salary Worked Hours',
+    'Sal_Gross' => 'Gross Income Earned',
+    'Overtime_Hours' => 'Overtime Hours',
+    'Overtime_Pay' => 'Overtime Pay',
+    'Vacation_Days' => 'Vacation Days',
+    'Vacation_Pay' => 'Vacation Pay',
+    'Total_Gross' => 'Total Gross',
+    'Net_Income' => 'Net Income',
+    'Taxable_Income' => 'Taxable Income',
+    'Net_Salary' => 'Net_Salary',
+    'Advance' => 'Advance payment',
+    'Remain_Salary' => 'Remain_Salary',
+    'Under_Years_Old' => 'Under Years Old',
+    'Under_Years_Tax' => 'Under Years Tax',
+    'Under_Years_Old_Short' => 'Is Under',
+    'Under_Years_Tax_Short' => 'Is Under (Taxa)',
+    'Date_Already_Exists' => 'Date Already Exists',
+    'Clone_Confirm' => 'Clone Confirm?',
+    'Clone_Successfully' => 'Clone Executed Successfully!',
 
     //Other
-    'IsTaxable' => 'Is Taxable',
+    'Cas' => 'SSC',
+    'Cass' => 'HIC',
+    'CAS' => 'SSC (Social Security Contribution)',
+    'CASS' => 'HIC (Health Insurance Contribution)',
+    'IsCAS' => 'SSC',
+    'IsCASS' => 'HIC',
+    'IsTaxable' => 'Taxable',
     'CalcType' => 'Calculation Type',
     'Fixed' => 'Fixed',
     'Percentage' => 'Percentage',
@@ -352,6 +407,7 @@ return [
     'Expenses' => 'Expenses',
     'Expenses_HR_Dep_Only' => 'HR Dep Expenses Only',
     'Expenses_No_Deductible' => 'Expenses No Deductible. Not Seen In Payroll',
+    'ExpenseType_Placeholder' => 'Courses, Certifications, Recruitment platform fees, Job postings...',
 
     //Expense Type
     'ExpenseType' => 'Expense Type',
@@ -360,12 +416,14 @@ return [
     //Benefit
     'Benefit' => 'Benefit',
     'Benefits' => 'Benefits',
+    'Benefit_Info' => 'Advantages offered by the Company',
+    'Benefit_Placeholder' => 'Christmas and Easter bonuses ...',
 
     //Benefit Type
     'BenefitType' => 'Benefit Type',
     'BenefitTypes' => 'Benefit Types',
     'BenefitType_Info' => 'Advantages offered by the Company',
-    'BenefitType_Placeholder' => 'Medical Subscription, Transportation, Private Pension...',
+    'BenefitType_Placeholder' => 'Christmas and Easter bonuses ...',
 
     //Deduction
     'Deduction' => 'Deduction',
@@ -374,6 +432,16 @@ return [
     //Deduction Type
     'DeductionType' => 'Deduction Type',
     'DeductionTypes' => 'Deduction Types',
+
+    //Deduction Person Care
+    'DeductionPersonCare' => 'Deduction Person Care',
+    'Income_Gross_From' => 'Income Gross From',
+    'Income_Gross_To' => 'Income Gross To',
+    'One_Person_Care' => 'One Person Care',
+    'No_Person_Care' => 'No Person Care',
+    'Two_Person_Care' => 'Two Person Care',
+    'Three_Person_Care' => 'Three Person Care',
+    'Four_Person_Care' => 'Four Person Care',
 
     //Earning
     'Earning' => 'Earning',
@@ -387,11 +455,34 @@ return [
     'EarningType_Placeholder' => 'Bonuses, Commissions, Allowances, Daily Allowances...',
 
     //Tax
-    'Tax' => 'Tax',
-    'Taxes' => 'Taxes',
+    'TAX' => 'Income Tax',
+    'Tax' => 'Income Tax',
+    'Taxes' => 'Income Taxes',
 
     //Tax Type
     'TaxType' => 'Tax Type',
     'TaxTypes' => 'Tax Types',
+
+    //Overtime
+    'Overtime' => 'Overtime',
+    'Overtimes' => 'Overtimes',
+
+    //Overtime Type
+    'OvertimeType' => 'Overtime Type',
+
+    //Vacation
+    'Vacation' => 'Vacation',
+    'Vacations' => 'Vacations',
+
+    //Payslip
+    'Description' => 'Description',
+    'Total_Benefits' => 'Total Benefits',
+    'Total_Deductions' => 'Total Deductions',
+    'Brut_Salary' => 'Gross Salary',
+    'Net_Salary' => 'Net Salary',
+    'Income_Tax' => 'Salary Tax',
+    'Employer_Signature' => 'Employer Signature',
+    'Employee_Signature' => 'Employee Signature',
+    'Total_Overtime_Pay' => 'Total Overtime Pay',
 
 ];
