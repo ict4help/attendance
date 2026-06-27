@@ -10,6 +10,13 @@ class Expense extends Model
     protected $table = 'expenses';
     protected $fillable = ['emp_code', 'type_id', 'amount', 'expense_date', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Expense::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class, 'emp_code', 'usercode');

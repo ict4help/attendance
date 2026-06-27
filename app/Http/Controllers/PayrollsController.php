@@ -221,7 +221,7 @@ class PayrollsController extends Controller
         }
 
         return redirect()->route('payroll.index')
-            ->with('success', 'Payroll generated successfully');
+            ->with('success', __('general.Payroll_Generated_Successfully'));
     }
 
     public function payslip($id)

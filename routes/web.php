@@ -41,6 +41,11 @@ Route::middleware('auth')->group(function () {
     Route::resource('user', 'App\Http\Controllers\UsersController');
     Route::post('user_mass_destroy', [App\Http\Controllers\UsersController::class, 'massDestroy'])->name('user.mass_destroy');
 
+    //UserAction
+    Route::resource('useraction', 'App\Http\Controllers\UserActionsController');
+    Route::post('useraction_mass_destroy', ['uses' => 'App\Http\Controllers\UserActionsController@massDestroy', 'as' => 'useraction.mass_destroy']);
+    Route::get('useraction_deleteall', [App\Http\Controllers\UserActionsController::class, 'DeleteAll'])->name('useraction.DeleteAll');
+
     //Department
     Route::resource('department', 'App\Http\Controllers\DepartmentsController');
     Route::post('department_mass_destroy', [App\Http\Controllers\DepartmentsController::class, 'massDestroy'])->name('department.mass_destroy');

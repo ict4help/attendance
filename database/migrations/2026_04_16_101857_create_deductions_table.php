@@ -61,6 +61,7 @@ return new class extends Migration
                 'updated_at' => Now(),
                 ],
             )
+        );
     }
 
     /**

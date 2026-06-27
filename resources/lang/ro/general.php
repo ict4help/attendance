@@ -109,6 +109,7 @@ return [
     'Quantity' => 'Cantitate',
     'Select_Any_Date' => 'Selectati orice zi din luna. Se va calcula numai AAAA-LL',
     'Code' => 'Cod',
+    'Delete_All' => 'Sterge tot',
 
     //Registration and Login
     'One_Lower_Word_Only' => 'Numai un cuvant cu caractere mici',
@@ -222,6 +223,7 @@ return [
     'Leave_Day_From' => "Poti selecta [De La Data] incepand cu ziua de ieri, dar nu mai inapoi (ex: alaltaieri)",
     'Leave_Day_Update_Booked' => "Poti selecta [De La Data] incepand cu ziua de ieri, dar nu mai inapoi (ex: alaltaieri). Daca actualizati in interiorul unei perioade deja inregistrate (ex: perioada 23-28 iunie ati modificat-o cu 24-28 iunie), atunci veti intampina eroare pentru ca este deja inregistrata. In acest caz, trebuie stearsa inregistrarea veche.",
     'Leave_Update_Denied' => "Invoirea este deja aprobata si nu mai poate fi editata!",
+    'Holiday_Doesnt_Exist' => 'Nu sunt Zile Libere inregistrate in baza de date pentru aceasta luna. Asteptati ca un membru al HR sa le adauge.',
 
     //LeaveType
     'LeaveType' => "Invoire Tip",
@@ -304,6 +306,9 @@ return [
     'Updates' => "Actualizari",
     'Logs' => "Inregistrari",
 
+    //UserAction
+    'UserAction' => 'Actiuni Utilizator',
+
     //Company
     'Company' => 'Companie',    
     'VAT' => 'VAT',
@@ -343,7 +348,8 @@ return [
     'Indefinite' => 'Nedeterminat',
     'Start_Date' => 'Data inceput',
     'End_Date' => 'Data terminat',
-    'Contract_HR_Description' => 'Daca creati un nou contract pentru acelasi utilizator, atunci cel anterior isi va schimba automat starea in Inactiv, iar data de sfarsit (End_Date) in data curenta (Azi).',
+    'Contract_HR_Description' => 'Nu puteti crea un nou contract pentru acelasi utilizator.',
+    // 'Contract_HR_Description' => 'Daca creati un nou contract pentru acelasi utilizator, atunci cel anterior isi va schimba automat starea in Inactiv, iar data de sfarsit (End_Date) in data curenta (Azi).',
 
     //Contract Annexe
     'Contract_Annex' => 'Contract Anexa',
@@ -394,6 +400,7 @@ return [
     'Date_Already_Exists' => 'Data deja exista',
     'Clone_Confirm' => 'Confirmati Clonarea?',
     'Clone_Successfully' => 'Clone s-a executat cu succes!',
+    'Payroll_Generated_Successfully' => 'Payroll s-a executat cu succes!',
 
     //Other
     'Cas' => 'CAS',

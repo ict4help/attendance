@@ -26,6 +26,13 @@ class ContractAnnex extends Model
         'updated_by',
     ];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        ContractAnnex::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function contract()
     {
         return $this->belongsTo(Contract::class);

@@ -47,11 +47,20 @@ class LeavesController extends Controller
     public function create()
     {
         //
-        $leaveuserids = User::orderBy('id', 'desc')->get();
-        $leavetypesids = LeaveType::orderBy('id', 'desc')->get();
-        $userlogin = User::where('name', Auth::user()->name)->value('name');
+        //We check if Holidays exist. If not, then cannot add record. This is needed to calculate the leavedayscount
+        $holidays = Holiday::whereYear('freeday', date('Y'))->whereMonth('freeday', date('m'))->exists();
+        // dd($holidays);
 
-        return view('leaves.create', compact('leaveuserids', 'leavetypesids', 'userlogin'));
+        if ($holidays) {
+            $leaveuserids = User::orderBy('id', 'desc')->get();
+            $leavetypesids = LeaveType::orderBy('id', 'desc')->get();
+            $userlogin = User::where('name', Auth::user()->name)->value('name');
+
+            return view('leaves.create', compact('leaveuserids', 'leavetypesids', 'userlogin'));
+        }else{
+            return back()->with('error', __('general.Holiday_Doesnt_Exist'));
+        }
+        
     }
 
     /**
@@ -62,7 +71,7 @@ class LeavesController extends Controller
         //
         $leave = new Leave;
 
-        $empcode = Auth::user()->id;
+        $empcode = Auth::user()->usercode;
 
         $leave->emp_code = $empcode;
         $leave->userdepid = Auth::user()->depid;
@@ -171,6 +180,7 @@ class LeavesController extends Controller
 
         $empcode = Auth::user()->usercode;
 
+        $leave->emp_code = $empcode;
         $leave->userdepid = Auth::user()->depid;
         $leave->leavestatus = 'Pending';
         $leave->leavetypeid = Request::get('leavetypeid');
@@ -195,8 +205,8 @@ class LeavesController extends Controller
         $leave->leavedayscount = $leavedayscount1 - $holidays;
         //dd($leave->leavedayscount);
 
-        // we get the id of the OTHER (except the records we already edit) record where time is between leavedatetonr and leavedatefromnr
-        $leave_time_exist = Leave::where('id', '!=', $id)->where('userid', $userid)->where('leavedatetonr', '>',  $leavedatefromnr)->where('leavedatefromnr', '<',  $leavedatetonr)->value('id');
+        // we get the id from OTHER record (except the records we already edit) where time is between leavedatetonr and leavedatefromnr
+        $leave_time_exist = Leave::where('id', '!=', $id)->where('emp_code', $empcode)->where('leavedatetonr', '>',  $leavedatefromnr)->where('leavedatefromnr', '<',  $leavedatetonr)->value('id');
         //dd($leave_time_exist);
 
         $timenow = date(strtotime("yesterday"));

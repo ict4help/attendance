@@ -60,6 +60,13 @@ class User extends Authenticatable
         ];
     }
 
+    public static function boot()
+    {
+        parent::boot();
+
+        User::observe(new \App\Observers\UserActionsObserver);
+    }
+
     //If you ever need to bypass it use one of the hereunder scopes in MCV:
     // User::withoutGlobalScope(ExcludeAdminScope::class)->get();
     // User::withoutGlobalScopes()->get();

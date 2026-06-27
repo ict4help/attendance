@@ -32,6 +32,13 @@ class Leave extends Model
         'updated_at'    => 'datetime',
     ];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Leave::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function scopeMine($query)
     {
         return $query->where('created_by', auth()->id());

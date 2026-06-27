@@ -10,7 +10,7 @@ use Carbon\Carbon;
 use DB;
 use Auth;
 
-class vacationsController extends Controller
+class VacationsController extends Controller
 {
     /**
      * Display a listing of the resource.

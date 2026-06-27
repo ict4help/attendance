@@ -73,6 +73,12 @@
 		</div>
 
 		<div class="mt-2">
+			<a href="{{ route('useraction.index') }}" class="btn text-light text-start" type="button">
+				<i class="bi bi-gear start-0 px-2 fs-5"></i>{{ __('general.UserAction') }}
+			</a>
+		</div>
+
+		<div class="mt-2">
 			<a href="{{ route('company.index') }}" class="btn text-light text-start" type="button">
 				<i class="bi bi-gear start-0 px-2 fs-5"></i>{{ __('general.Company') }}
 			</a>

@@ -109,6 +109,7 @@ return [
     'Quantity' => 'Quantity',
     'Select_Any_Date' => 'Select any date. Will be considered only YYY-mm',
     'Code' => 'Code',
+    'Delete_All' => 'Delete All',
 
     //Registration and Login
     'One_Lower_Word_Only' => 'One lowercase word only',
@@ -224,6 +225,7 @@ return [
     'Leave_Day_From' => "You can select [Date From] since yesterday, but no more in the past.",
     'Leave_Day_Update_Booked' => "You can select [Date From] since yesterday, but no more in the past. If you update inside a date range already taken, you will receive an error. In this case, you have to delete the old record.",
     'Leave_Update_Denied' => "The record is already approved and cannot be edited!",
+    'Holiday_Doesnt_Exist' => 'Holiday record does not exist in Database for this month. Wait for an HR member to add them.',
 
     //LeaveType
     'LeaveType' => "Leave Type",
@@ -299,6 +301,9 @@ return [
     'Updates' => "Updates",
     'Logs' => "Logs",
 
+    //UserAction
+    'UserAction' => 'UserAction',
+
     //Company
     'Company' => 'Company',    
     'VAT' => 'VAT',
@@ -338,7 +343,8 @@ return [
     'Indefinite' => 'Indefinite',
     'Start_Date' => 'Start Date',
     'End_Date' => 'End Date',
-    'Contract_HR_Description' => 'If you create a new Contract for the same User, then the previous one will change the status to Inactive and the End_Date to current date (Today) automatically',
+    'Contract_HR_Description' => 'You cannot create a new Contract for the same User.',
+    // 'Contract_HR_Description' => 'If you create a new Contract for the same User, then the previous one will change the status to Inactive and the End_Date to current date (Today) automatically',
 
     //Contract Annex
     'Contract_Annex' => 'Contract Annex',
@@ -389,6 +395,7 @@ return [
     'Date_Already_Exists' => 'Date Already Exists',
     'Clone_Confirm' => 'Clone Confirm?',
     'Clone_Successfully' => 'Clone Executed Successfully!',
+    'Payroll_Generated_Successfully' => 'Payroll Generated Successfully',
 
     //Other
     'Cas' => 'SSC',

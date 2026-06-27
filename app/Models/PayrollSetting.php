@@ -19,6 +19,13 @@ class PayrollSetting extends Model
         PayrollSetting::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public static function boot()
+    {
+        parent::boot();
+
+        PayrollSetting::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function createdUser()
     {
         return $this->belongsTo(User::class, 'created_by');

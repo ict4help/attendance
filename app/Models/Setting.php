@@ -12,4 +12,11 @@ class Setting extends Model
     protected $table = 'settings';
     protected $fillable = ['appname', 'appstatus', 'license', 'imgheight', 'imgwidth', 'sitepath', 'cron_email', 'showdoc', 'showdescr', 'timezone', 'cronjobartisancommand', 'appversion', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Setting::observe(new \App\Observers\UserActionsObserver);
+    }
+
 }

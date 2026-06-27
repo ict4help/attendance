@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('contracts', function (Blueprint $table) {
             $table->id();
-            $table->string('emp_code', 10);
+            $table->string('emp_code', 10)->unique();
 
             // contract number
             $table->string('contract_number');

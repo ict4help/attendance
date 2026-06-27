@@ -45,16 +45,16 @@ class ContractsController extends Controller
     {
         //
         // 1. Check if exist a Contract for this User/Employee with Status Active
-        $existingContract = Contract::where('emp_code', $request->input('emp_code'))->where('status', 'Active')->first();
+        // $existingContract = Contract::where('emp_code', $request->input('emp_code'))->where('status', 'Active')->first();
         // dd($existingContract);
 
         // 2. If exist then make it Inactive and update the End_Date to Now
-        if ($existingContract) {
+        /*if ($existingContract) {
             $existingContract->status = 'Inactive';
             $existingContract->end_date = now()->toDateString(); // or $request->start_date
             $existingContract->updated_by = Auth::id();
             $existingContract->save();
-        }
+        }*/
 
         // 3. Create a new Contract
         $contract  = new Contract;

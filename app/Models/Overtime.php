@@ -10,6 +10,13 @@ class Overtime extends Model
     protected $table = 'overtimes';
     protected $fillable = ['emp_code', 'type_id', 'hours', 'overtime_date', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Overtime::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function type()
     {
         return $this->belongsTo(OvertimeType::class);

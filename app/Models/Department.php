@@ -12,4 +12,10 @@ class Department extends Model
     protected $table = 'departments';
     protected $fillable = ['name', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Department::observe(new \App\Observers\UserActionsObserver);
+    }
 }

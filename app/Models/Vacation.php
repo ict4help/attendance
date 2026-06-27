@@ -10,6 +10,13 @@ class Vacation extends Model
     protected $table = 'vacations';
     protected $fillable = ['emp_code', 'days', 'vacation_date', 'created_by', 'updated_by'];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Vacation::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class, 'emp_code', 'usercode');

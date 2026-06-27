@@ -27,12 +27,12 @@ class Payroll extends Model
         'vacationpay',
         'paidleavedays',
         'unpaidleavedays',
+        'salgross',
         'totalgross',
         'mealticket',
         'giftticket',
         'cas',
         'cass',
-        'dp',
         'tax',
         'netincome',
         'underxyear',
@@ -45,6 +45,13 @@ class Payroll extends Model
         'created_by',
         'updated_by',
     ];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        Payroll::observe(new \App\Observers\UserActionsObserver);
+    }
 
     public function user()
     {

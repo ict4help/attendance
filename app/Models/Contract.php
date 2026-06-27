@@ -21,6 +21,13 @@ class Contract extends Model
         'updated_by',
     ];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        Contract::observe(new \App\Observers\UserActionsObserver);
+    }
+
     public function annexes()
     {
         return $this->hasMany(ContractAnnex::class);
