@@ -61,7 +61,8 @@
                         @endif              
                     </div>
 
-                        <div class="card bg-dark text-white text-center">For DEMO: admin@admin.com/admin123456</div>
+                        <div class="card bg-dark text-white text-center">For DEMO: hr@admin.com/hr123456</div>
+                        <div class="text-center">The same for (manager, user)</div>
 
                     </form>
                 </div>

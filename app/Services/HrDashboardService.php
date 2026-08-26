@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use App\Models\Expense;
 use App\Models\User;
-use App\Models\Contract;
+use App\Models\ContractAnnex;
 
 class HrDashboardService
 {
@@ -19,8 +19,8 @@ class HrDashboardService
 
         return [
             'total_expenses' => (clone $expenses)->sum('amount'),
-            'total_salary' => Contract::sum('base_salary'),
-            'total_cost' => Contract::sum('base_salary') + (clone $expenses)->sum('amount'),
+            'total_salary' => ContractAnnex::sum('base_salary'),
+            'total_cost' => ContractAnnex::sum('base_salary') + (clone $expenses)->sum('amount'),
             'employee_count' => User::where('status', 'Enabled')->count(),
         ];
     }

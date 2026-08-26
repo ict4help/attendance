@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('user_actions', function (Blueprint $table) {
             $table->id();
             $table->string('action', 15);
-            $table->string('app_table', 15);
+            $table->string('app_table', 45);
             $table->string('model_id', 4);
             $table->string('ip', 15);
             $table->unsignedInteger('user_id', 4);

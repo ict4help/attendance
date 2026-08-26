@@ -11,7 +11,7 @@
 	<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 		<div class="row">
 
-			<div class="col-md-4 mb-3">
+			<div class="col-md-6 mb-3">
 				<label class="form-label" for="empCode">{{ __('general.Employee') }}</label>
 				<select class="form-select" name="emp_code" id="empCode" aria-label="empCode" disabled>
 					<option value="" disabled selected>{{ __('general.Placeholder') }}</option>
@@ -24,12 +24,12 @@
 				</select>
 			</div>
 
-			<div class="col-md-4 mb-3">
+			<div class="col-md-3 mb-3">
 				<label class="form-label" for="contractNumber">{{ __('general.Contract') }} {{ __('general.Number') }}</label>
 				<input type="text" name="contract_number" value="{{ $contract->contract_number  }}" id="contractNumber" class="form-control" aria-label="contractNumber" disabled>
 			</div>
 
-			<div class="col-md-4 mb-3">
+			<div class="col-md-3 mb-3">
 				<label class="form-label" for="contractType">{{ __('general.Type') }}</label>
 		        <select class="form-select" name="contract_type" id="contractType" aria-label="contractType" disabled>
 					@php
@@ -43,58 +43,17 @@
 		        </select>
 			</div>
 
-			<div class="col-md-2 mb-3">
+			<div class="col-md-4 mb-3">
 				<label class="form-label" for="startDate">{{ __('general.Start_Date') }}</label>
 				<input type="date" name="start_date" value="{{ $contract->start_date  }}" id="startDate" class="form-control" aria-label="startDate" disabled>
 			</div>
 
-			<div class="col-md-2 mb-3">
+			<div class="col-md-4 mb-3">
 				<label class="form-label" for="endDate">{{ __('general.End_Date') }}</label>
 				<input type="date" name="end_date" value="{{ $contract->end_date  }}" id="endDate" class="form-control" aria-label="endDate" disabled>
 			</div>
 
-			<div class="col-md-2 mb-3">
-				<label class="form-label" for="userSalary">{{ __('general.Salary') }}</label>
-				<input type="number" min="0" step="0.01" name="base_salary" value="{{ $contract->base_salary }}" id="userSalary" class="form-control" aria-label="userSalary" disabled>
-			</div>
-
-			<div class="col-md-2 mb-3">
-				<label class="form-label" for="contractCurrency">{{ __('general.Currency') }}</label>
-				<input type="text" name="currency" value="{{ $currency->currencyname ?? '' }}" id="contractCurrency" class="form-control" aria-label="contractCurrency" disabled>
-				<input type="hidden" name="currency" value="{{ old('currency', $currency->id ?? '') }}">
-			</div>
-
-			<div class="col-md-2 mb-3">
-				<label class="form-label" for="hoursPerDay">{{ __('general.Hours_Per_Day') }}</label>
-				<input type="number" min="0" name="hours_per_day" value="{{ $contract->hours_per_day }}" id="hoursPerDay" class="form-control" aria-label="hoursPerDay" placeholder="1.5" disabled>
-			</div>
-
-			<div class="col-md-2 mb-3">
-				<label class="form-label" for="contractVacation">{{ __('general.Vacation') }}</label>
-				<input type="number" min="0" name="vacation" value="{{ $contract->vacation }}" id="contractVacation" class="form-control" aria-label="contractVacation" disabled>
-			</div>
-
-			<div class="col-md-2 mb-3">
-				<label class="form-label" for="contractPersonCare">{{ __('general.Person_Care') }}</label>
-				<input type="number" min="0" name="pers_care" value="{{ $contract->pers_care }}" id="contractPersonCare" class="form-control" aria-label="contractPersonCare" disabled>
-			</div>
-			
-        	<div class="col-md-2 mb-3">
-				<label class="form-label" for="contractChildStudy">{{ __('general.Child_Study') }}</label>
-				<input type="number" min="0" name="child_study" value="{{ $contract->child_study }}" id="contractChildStudy" class="form-control" aria-label="contractChildStudy" disabled>
-			</div>
-
-			<div class="col-md-2 mb-3">
-				<label class="form-label" for="increasedFidelity">{{ __('general.Bonus_Fidelity') }} (%)</label>
-				<input type="number" min="0" name="fidelity" value="{{ $contract->fidelity }}" id="increasedFidelity" class="form-control" aria-label="increasedFidelity" placeholder="" disabled>
-			</div>
-
-			<div class="col-md-2 mb-3">
-				<label class="form-label" for="increasedTransport">{{ __('general.Bonus_Transport') }}</label>
-				<input type="number" min="0" name="transport" value="{{ $contract->transport }}" id="increasedTransport" class="form-control" aria-label="increasedTransport" placeholder="" disabled>
-			</div>
-
-			<div class="col-md-2 mb-3">
+			<div class="col-md-4 mb-3">
 				<label class="form-label" for="contractStatus">{{ __('general.Status') }}</label>
 		        <select class="form-select" name="status" id="contractStatus" aria-label="contractStatus" disabled>
 					@php

@@ -147,7 +147,6 @@ Route::middleware('auth')->group(function () {
     Route::post('vacation_mass_destroy', [App\Http\Controllers\VacationsController::class, 'massDestroy'])->name('vacation.mass_destroy');
 
     //Artisan Commands
-    Route::resource('command', 'App\Http\Controllers\CommandsController');
     Route::post('cacheclear', function () {
         if (Auth::user()->roleid == 'Admin' || Auth::user()->roleid == 'HR') {
             Artisan::call('cache:clear');

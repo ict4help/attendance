@@ -57,12 +57,12 @@
             </div>
 
             <div class="col-md-2 mb-3">
-                <label class="input-group mb-1" for="payrollUderYearsOld">{{ __('general.Under_Years_Old_Long') }}  ({{ __('general.Value') }})</label>
+                <label class="input-group mb-1" for="payrollUderYearsOld">{{ __('general.Under_Years_Old') }}  ({{ __('general.Value') }})</label>
                 <input type="number" min="0" name="is_under_years" value="{{ $payrollsetting->is_under_years }}" id="payrollUderYearsOld" class="form-control" aria-label="payrollUderYearsOld" required placeholder="26">
             </div>
 
             <div class="col-md-2 mb-3">
-                <label class="input-group mb-1" for="payrollUderYearsTax">{{ __('general.Under_Years_Tax_Long') }}  (%)</label>
+                <label class="input-group mb-1" for="payrollUderYearsTax">{{ __('general.Under_Years_Tax') }}  (%)</label>
                 <input type="number" min="0" name="under_years_tax" value="{{ $payrollsetting->under_years_tax }}" id="payrollUderYearsTax" class="form-control" aria-label="payrollUderYearsTax" required placeholder="15">
             </div>
 
