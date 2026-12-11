@@ -50,24 +50,25 @@ class UsersController extends Controller
             ]
         );
 
-        $request = new User;
+        $user = new User;
 
-        $request->usercode = Request::get('usercode');
-        $request->name = Request::get('name');
-        $request->email = Request::get('email');
-        $request->password = Request::get('password');
-        $request->roleid = Request::get('roleid');
-        $request->status = Request::get('status');
-        $request->depid = Request::get('depid');
-        $request->salary = Request::get('salary');
-        $request->vacation = Request::get('vacation');
-        $request->birthday = Request::get('birthday');
-        $request->pers_care = Request::get('pers_care');
-        $request->child_study = Request::get('child_study');
-        $request->created_by = Auth::user()->id;
-        $request->updated_by = Auth::user()->id;
+        $user->usercode = Request::get('usercode');
+        $user->name = Request::get('name');
+        $user->email = Request::get('email');
+        $user->password = Request::get('password');
+        $user->roleid = Request::get('roleid');
+        $user->status = Request::get('status');
+        $user->depid = Request::get('depid');
+        $user->salary = Request::get('salary');
+        $user->vacation = Request::get('vacation');
+        $user->birthday = Request::get('birthday');
+        $user->pers_care = Request::get('pers_care');
+        $user->child_study = Request::get('child_study');
+        $user->language = 'en';
+        $user->created_by = Auth::user()->id;
+        $user->updated_by = Auth::user()->id;
 
-        $request->save();
+        $user->save();
 
         return redirect()->route('user.index')->with('success', __('general.Created_Successfully'));
     }
