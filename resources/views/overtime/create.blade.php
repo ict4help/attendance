@@ -17,7 +17,7 @@
         <div class="row">
 
             <div class="col-md-3 mb-3">
-                <label class="form-label" for="empCode">{{ __('general.Overtime') }}</label>
+                <label class="form-label" for="empCode">{{ __('general.Employee') }}</label>
                 <select class="form-select" name="emp_code" id="empCode" aria-label="empCode" required>
                     <option value="" disabled selected>{{ __('general.Placeholder') }}</option>
                     @foreach($employees as $employee) <option value="{{ $employee->usercode }}">{{ $employee->name }} - {{ $employee->departments->name }}</option>@endforeach
