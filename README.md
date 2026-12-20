@@ -16,4 +16,4 @@ DEMO: https://attendancedemo.allinsidemarket.eu
 
 HelpDesk: https://helpdesk.allinsidemarket.eu
 
-IMPORTANT: Please check the DEMO of the application before you buy. No money refund after, but you get support to install if error occurs.
+IMPORTANT: Please check the DEMO of the application before you buy. Download is free, bit support and updates are paid.
