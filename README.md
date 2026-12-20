@@ -18,4 +18,4 @@ DEMO: https://attendancedemo.allinsidemarket.eu
 
 HelpDesk: https://helpdesk.allinsidemarket.eu
 
-IMPORTANT: Please check the DEMO of the application before you buy. Download is free, bit support and updates are paid.
+IMPORTANT: Please check the DEMO of the application before you get it. Download is free, but support and updates are paid.
